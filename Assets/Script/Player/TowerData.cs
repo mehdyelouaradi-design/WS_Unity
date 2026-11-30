@@ -5,8 +5,13 @@ public class TowerData : ScriptableObject
 {
     
     [SerializeField] private string Tower_name;
+    [SerializeField] private string Tower_description;
+    
     [SerializeField] private float Damage;
+
     [SerializeField] private float FireRate;
+
     [SerializeField] private float Range;
-    [SerializeField] private int     Tower_cost;
+
+    [SerializeField] private int   Tower_cost;
 }
