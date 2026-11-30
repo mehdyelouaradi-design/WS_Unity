@@ -7,28 +7,26 @@ public class TowerPlacement : MonoBehaviour
 {
     [SerializeField] private Grid grid;
     [SerializeField] private GameObject CellInicator;
-
-    [SerializeField] private GameObject TowerPrefab;
-    [SerializeField] private GameObject GhostPrefab;
+    [SerializeField] private GameObject[] TowerPrefab;
+    [SerializeField] private GameObject[] GhostPrefab;
     [SerializeField] private LayerMask groundLayer;
 
     private GameObject GhostTower;
+    private int selectedIndex;
     private Camera cam;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         cam = Camera.main;
-        GhostTower = Instantiate(GhostPrefab);
-        GhostTower.SetActive(false);
+        
     }
 
     // Update is called once per frame
     void Update()
     {
-        
-        if (!GhostTower.activeSelf) return;
-     
+
+        if (GhostTower == null) return;
         Vector2 mousePosition = Mouse.current.position.ReadValue();
 
 
@@ -48,7 +46,7 @@ public class TowerPlacement : MonoBehaviour
             GhostTower.transform.position = cellCenter;
             if (Mouse.current.leftButton.wasPressedThisFrame)
             {
-                PlaceTower(TowerPrefab, cellCenter);
+                PlaceTower(selectedIndex, cellCenter);
             }
             if (Mouse.current.rightButton.wasPressedThisFrame) 
             {
@@ -57,16 +55,20 @@ public class TowerPlacement : MonoBehaviour
         }
 
     }
-    public void SelectTower()
+    public void SelectTower(int index)
     {
-        GhostTower.SetActive(true);
+        CancelPlacement();
+        GhostTower = Instantiate(GhostPrefab[index]);
+        selectedIndex = index;
     }
-    public void PlaceTower(GameObject TowerPrefab, Vector3 Pos)
+    public void PlaceTower(int index,Vector3 Pos)
     {
-        Instantiate(TowerPrefab, Pos, Quaternion.identity);
+        Instantiate(TowerPrefab[index], Pos, Quaternion.identity);
+        CancelPlacement();
     }
     public void CancelPlacement()
     {
-        GhostTower.SetActive(false);
+        if (GhostTower != null) Destroy(GhostTower);
+        GhostTower = null;
     }
 }
