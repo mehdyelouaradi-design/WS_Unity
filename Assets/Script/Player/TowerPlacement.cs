@@ -101,7 +101,7 @@ public class TowerPlacement : MonoBehaviour
         else GhostTower.GetComponent<Renderer>().material.color = red;
 
     }
-    public void SellTower(Vector3Int towerPos)
+   public void SellTower(Vector3Int towerPos)
     {
         if (!occupiedCells.TryGetValue(towerPos, out GameObject tower)) return;
         Destroy(occupiedCells[towerPos]);
