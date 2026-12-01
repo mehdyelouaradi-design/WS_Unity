@@ -1,0 +1,141 @@
+{
+    "version": 1,
+    "name": "CheatCodes",
+    "maps": [
+        {
+            "name": "CheatCodes",
+            "id": "b9e3e33c-1f7c-465a-8509-40695521f78d",
+            "actions": [
+                {
+                    "name": "AddConcrete",
+                    "type": "Button",
+                    "id": "35ba80c8-792c-4b5e-8d75-9fc357a49e5a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "AddMoxite",
+                    "type": "Button",
+                    "id": "35d89378-02c6-4ca5-8a1b-5efaaeeb491b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "AddPratanix",
+                    "type": "Button",
+                    "id": "8628db3b-1a22-46be-8800-8f3cefb2e02a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "AddPlaxtaphore",
+                    "type": "Button",
+                    "id": "043a6a1d-88a4-407e-9502-e0edfc53235f",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "AddCorbanium",
+                    "type": "Button",
+                    "id": "5dc547a0-38dc-447a-bf27-07c9c2030000",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "AddPhymbonium",
+                    "type": "Button",
+                    "id": "05ea2d63-161d-4ab1-943b-5a283db1c56f",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "c69b08bd-b0fb-425b-9065-adf5f8da11dd",
+                    "path": "<Keyboard>/numpad1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "AddConcrete",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1bc9c5a0-5d74-4e70-af54-c8149bf54b34",
+                    "path": "<Keyboard>/numpad2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "AddMoxite",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "41c7e2f7-1d15-46da-b1a7-1d2c3b4c80d7",
+                    "path": "<Keyboard>/numpad3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "AddPratanix",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "16cffae8-00a9-4ad3-b0d9-1f6d3a980511",
+                    "path": "<Keyboard>/numpad4",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "AddPlaxtaphore",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0332dd24-6611-4821-b8b0-a87480ff46d4",
+                    "path": "<Keyboard>/numpad5",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "AddCorbanium",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1d5f4b57-9fba-40f0-b8fa-5ee54d040923",
+                    "path": "<Keyboard>/numpad6",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "AddPhymbonium",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
