@@ -1,33 +1,39 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem.HID;
 
-public class EnemyManager : MonoBehaviour
-{
-    [Header("Path")]
-    [SerializeField] private WaypointPath[] _path;
 
-    [Header("Spawn")]
-    [SerializeField] private GameObject _prefabToSpawn;
-    [SerializeField] private int _enemyCount = 10;
-    [SerializeField] private float _spawnInterval = 2f;
-
-    private void Start()
+    public class EnemyManager : MonoBehaviour
     {
-        StartCoroutine(SpawnEnemiesCoroutine());
-    }
+        [Header("Path")]
+        [SerializeField] private WaypointPath[] _path;
 
-    private IEnumerator SpawnEnemiesCoroutine()
-    {
-        for (int i = 0; i < _enemyCount; i++)
+        [Header("Wave")]
+        [SerializeField] private WaveData _wave;
+
+       
+
+        private void Start()
         {
-            // Spawn enemy
-            GameObject instanceEnemy = Instantiate(_prefabToSpawn, Vector3.zero, Quaternion.identity);
-            Enemy enemy = instanceEnemy.GetComponent<Enemy>();
+            StartCoroutine(SpawnEnemiesCoroutine());
+        }
 
-            int randomIndex = Random.Range(0, _path.Length);
-            enemy.SetPath(_path[randomIndex]);
+        private IEnumerator SpawnEnemiesCoroutine()
+        {
+            for (int i = 0; i < _wave.NumberEnemyToSpawn; i++)
+            {
+                // Spawn enemy
+                GameObject instanceEnemy = Instantiate(_wave.PrefabToSpawn[i], Vector3.zero, Quaternion.identity);
+                Enemy enemy = instanceEnemy.GetComponent<Enemy>();
 
-            yield return new WaitForSeconds(_spawnInterval);
+                // Set random path
+                int randomIndex = Random.Range(0, _path.Length);
+                enemy.SetPath(_path[randomIndex]);
+
+               
+
+                yield return new WaitForSeconds(_wave.SpawnIntervalInSeconds);
+            }
         }
     }
-}
+

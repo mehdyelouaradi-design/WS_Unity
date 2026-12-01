@@ -350,9 +350,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
   _path:
   - {fileID: 1330831798}
-  _prefabToSpawn: {fileID: 1786378126976511204, guid: 1a128e7b87393284f8a2b25ef26f3a7f, type: 3}
-  _enemyCount: 10
-  _spawnInterval: 1
+  _wave: {fileID: 11400000, guid: 778d3e29f7c8c664f834cbce42c5ef34, type: 2}
 --- !u!4 &495586176
 Transform:
   m_ObjectHideFlags: 0

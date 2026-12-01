@@ -15,7 +15,7 @@ MonoBehaviour:
   Enemy_name: caca
   Enemy_description: 'gros caca de clement '
   Health: 10
-  Speed: 1
+  Speed: 2
   Damage: 1
   Gold_Drop: 1
   DistanceToStop: 0.1

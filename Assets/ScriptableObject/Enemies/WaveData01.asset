@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8270137e9ebb3f146b2259e12c79050b, type: 3}
+  m_Name: WaveData01
+  m_EditorClassIdentifier: Assembly-CSharp::GS.WaveData
+  _prefabToSpawn:
+  - {fileID: 1786378126976511204, guid: 1a128e7b87393284f8a2b25ef26f3a7f, type: 3}
+  - {fileID: 1786378126976511204, guid: 1a128e7b87393284f8a2b25ef26f3a7f, type: 3}
+  - {fileID: 1786378126976511204, guid: 1a128e7b87393284f8a2b25ef26f3a7f, type: 3}
+  - {fileID: 3617172457996500375, guid: 07d028ddcca8ffd43b0a2b41c839f24c, type: 3}
+  - {fileID: 3617172457996500375, guid: 07d028ddcca8ffd43b0a2b41c839f24c, type: 3}
+  - {fileID: 1786378126976511204, guid: 1a128e7b87393284f8a2b25ef26f3a7f, type: 3}
+  - {fileID: 1786378126976511204, guid: 1a128e7b87393284f8a2b25ef26f3a7f, type: 3}
+  _spawnIntervalInSeconds: 0.5
