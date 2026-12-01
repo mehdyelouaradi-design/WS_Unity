@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 017597594b0bd1c449e62449c9105c91, type: 3}
   m_Name: Default_TOwer
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
-  Tower_name: 
-  Tower_description: 
-  Damage: 0
-  FireRate: 0
-  Range: 0
-  Tower_cost: 0
+  _Tower_name: 
+  _Tower_description: 
+  _Damage: 0
+  _FireRate: 2
+  _Range: 0
+  _Tower_cost: 0

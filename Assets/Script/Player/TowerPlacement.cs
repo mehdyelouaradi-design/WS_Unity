@@ -65,7 +65,7 @@ public class TowerPlacement : MonoBehaviour
 
             Vector3 cellCenter = grid.GetCellCenterWorld(gridPosition);
             cellCenter.y = hit.point.y;
-
+            print(cellCenter.y);
             SetGhostColor(gridPosition);
 
             GhostTower.transform.position = cellCenter;
@@ -106,7 +106,7 @@ public class TowerPlacement : MonoBehaviour
     public void SetGhostColor(Vector3Int ghostPos)
     {
         Color color = occupiedCells.ContainsKey(ghostPos) ? red : green;
-        GhostTower.GetComponent<Renderer>().material.color = color;
+        GhostTower.GetComponentInChildren<Renderer>().material.color = color;
 
     }
     public void SellTower(Vector3Int towerPos)

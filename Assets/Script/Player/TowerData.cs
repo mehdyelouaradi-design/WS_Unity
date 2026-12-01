@@ -6,17 +6,22 @@ using UnityEngine;
 public class TowerData : ScriptableObject
 {
     [Header ("Tower Info")]
-    [SerializeField] private string Tower_name;
+    [SerializeField] private string _Tower_name;
 
-    [SerializeField] private string Tower_description;
+    [SerializeField] private string _Tower_description;
 
     [Header("Tower Stats")]
 
-    [SerializeField] private float Damage;
+    [SerializeField] private float _Damage;
 
-    [SerializeField] private float FireRate;
+    [SerializeField] private float _FireRate;
 
-    [SerializeField] private float Range;
+    [SerializeField] private float _Range;
 
-    [SerializeField] private int   Tower_cost;
+    [SerializeField] private int   _Tower_cost;
+
+    public float Damage => _Damage;
+    public float FireRate => _FireRate;
+    public float Range => _Range;
+    public int TowerCost => _Tower_cost;
 }
