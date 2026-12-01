@@ -15,8 +15,8 @@ public class TowerPlacement : MonoBehaviour
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private GridDisplay gridDisplay;
 
-    private Color green = new Color(0f, 1f, 0f, 0.5f);
-    private Color red = new Color(1f, 0f, 0f, 0.5f);
+    private Color green = new Color(0f, 1f, 0f, 0.9f);
+    private Color red = new Color(1f, 0f, 0f, 0.9f);
     private GameObject GhostTower;
     private int selectedIndex;
     private Camera cam;
@@ -65,7 +65,6 @@ public class TowerPlacement : MonoBehaviour
 
             Vector3 cellCenter = grid.GetCellCenterWorld(gridPosition);
             cellCenter.y = hit.point.y;
-            print(cellCenter.y);
             SetGhostColor(gridPosition);
 
             GhostTower.transform.position = cellCenter;

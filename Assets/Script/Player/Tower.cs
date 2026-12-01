@@ -1,3 +1,4 @@
+//Mehdy EL OUARADI
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
@@ -29,13 +30,7 @@ public class Tower : MonoBehaviour
 
     void Update()
     {
-        if (target == null) return;
-
-        Vector3 rot = target.position - transform.position;
-        rot.y = 0f; 
-
-        if (rot != Vector3.zero)
-            transform.rotation = Quaternion.LookRotation(rot);
+        
     }
     public void OnTriggerEnter(Collider other)
     {
@@ -64,7 +59,6 @@ public class Tower : MonoBehaviour
             }
             GameObject b = Instantiate(_bullet, _TowerMuzzle.position, Quaternion.identity);
             b.GetComponent<Bullet_Manager>().target = target;
-            print(target.name);
             yield return new WaitForSeconds(_fireRate);
             _enemies.RemoveAll(e => e == null); 
         }

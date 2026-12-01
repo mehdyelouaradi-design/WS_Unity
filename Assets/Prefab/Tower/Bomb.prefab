@@ -139,7 +139,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -157,4 +157,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bullet_Manager
   target: {fileID: 0}
   _speed: 5
-  _explosionRadius: 2
+  _explosionRadius: 0.1
+  _maxExplosionRadius: 3
+  explosionDuration: 1
+  arc: 1
+  arcHeight: 3
