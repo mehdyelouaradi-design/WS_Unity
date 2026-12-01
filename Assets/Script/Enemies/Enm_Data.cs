@@ -14,9 +14,13 @@ public class Enm_Data : ScriptableObject
 
     [SerializeField] private float Health;
 
-    [SerializeField] private float Speed;
+    [SerializeField] public int Speed;
 
     [SerializeField] private float Damage;
 
     [SerializeField] private int   Gold_Drop;
+
+    [SerializeField] public float DistanceToStop;
+
+
 }
