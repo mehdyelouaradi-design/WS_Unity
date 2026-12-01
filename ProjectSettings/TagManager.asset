@@ -5,6 +5,8 @@ TagManager:
   serializedVersion: 3
   tags:
   - Ennemis
+  - Enemy
+  - RessourceManager
   layers:
   - Default
   - TransparentFX

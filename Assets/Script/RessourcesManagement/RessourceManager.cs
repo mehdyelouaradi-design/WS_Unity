@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 
 public class RessourceManager : MonoBehaviour
 {
+    [Header("TextTarget")]
     [SerializeField] private TMP_Text _ConcreteValue;
     [SerializeField] private TMP_Text _MoxiteValue;
     [SerializeField] private TMP_Text _PratanixValue;
@@ -12,14 +13,16 @@ public class RessourceManager : MonoBehaviour
     [SerializeField] private TMP_Text _CorbaniumValue;
     [SerializeField] private TMP_Text _PhymboniumValue;
 
+    [Header("CheatCode")]
     [SerializeField] private float _CheatCodeRessourcesNumber;
 
-    private float _ConcreteNumber;
-    private float _MoxiteNumber;
-    private float _PratanixNumber;
-    private float _PlaxtaphoreNumber;
-    private float _CorbaniumNumber;
-    private float _PhymboniumNumber;
+    [Header("RessourceInStorage")]
+    public float _ConcreteNumber;
+    public float _MoxiteNumber;
+    public float _PratanixNumber;
+    public float _PlaxtaphoreNumber;
+    public float _CorbaniumNumber;
+    public float _PhymboniumNumber;
 
     void Start()
     {
