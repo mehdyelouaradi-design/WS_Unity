@@ -2,7 +2,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class NewMonoBehaviourScript : MonoBehaviour
+public class Mine : MonoBehaviour
 {
     [SerializeField] private int _MineLevel;
 
@@ -21,7 +21,6 @@ public class NewMonoBehaviourScript : MonoBehaviour
     {
         _MineLevel = 1;
         _RessourceManager = GameObject.FindWithTag("RessourceManager");
-        _RessourceManager.SendMessage("ConcreteModification", _Level1Ressources);
         StartCoroutine(RessourceProducton());
     }
 
