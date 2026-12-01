@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public class ButtonHotkey : MonoBehaviour
 {
     [SerializeField] private List<Button> towerButtons;
-
+    [SerializeField] private Button SellButton;
     void Update()
     {
         for (int i = 0; i < towerButtons.Count && i < 9; i++)
@@ -15,6 +15,8 @@ public class ButtonHotkey : MonoBehaviour
                     towerButtons[i].onClick.Invoke();
                 }
             }
+        if (InputSystem.actions["SellButton"].WasPressedThisFrame()) 
+            SellButton.onClick.Invoke();
     }
 }
 
