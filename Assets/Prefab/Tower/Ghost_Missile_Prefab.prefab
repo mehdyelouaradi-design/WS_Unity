@@ -122,7 +122,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2961740069399952594}
   m_Layer: 0
-  m_Name: 'Ghost_Mage_Prefab '
+  m_Name: Ghost_Missile_Prefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

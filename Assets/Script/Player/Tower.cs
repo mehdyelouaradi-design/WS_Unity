@@ -31,11 +31,11 @@ public class Tower : MonoBehaviour
     {
         if (target == null) return;
 
-        Vector3 dir = target.position - transform.position;
-        dir.y = 0f; 
+        Vector3 rot = target.position - transform.position;
+        rot.y = 0f; 
 
-        if (dir != Vector3.zero)
-            transform.rotation = Quaternion.LookRotation(dir);
+        if (rot != Vector3.zero)
+            transform.rotation = Quaternion.LookRotation(rot);
     }
     public void OnTriggerEnter(Collider other)
     {
@@ -63,8 +63,8 @@ public class Tower : MonoBehaviour
                 yield break;
             }
             GameObject b = Instantiate(_bullet, _TowerMuzzle.position, Quaternion.identity);
-            b.GetComponent<MissileBullet>().target = target;
-            
+            b.GetComponent<Bullet_Manager>().target = target;
+            print(target.name);
             yield return new WaitForSeconds(_fireRate);
             _enemies.RemoveAll(e => e == null); 
         }

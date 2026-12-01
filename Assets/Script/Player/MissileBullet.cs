@@ -1,19 +1,21 @@
+//Mehdy EL OUARADI
 using UnityEngine;
 
 public class MissileBullet : MonoBehaviour
 {
 
-    [System.NonSerialized] public Transform target;
-    private Tower TowerRef;
+    [HideInInspector] public Transform target;
     [SerializeField] private float BulletSpeed;
+    private Bullet_Manager _Bullet_Manager;
+
     private void Start()
     {
-        TowerRef = FindAnyObjectByType<Tower>();
+        _Bullet_Manager = GetComponent<Bullet_Manager>();
     }
     void Update()
     {
         if (target != null)
-            transform.position = Vector3.MoveTowards(transform.position, target.position, BulletSpeed * Time.deltaTime);
+            transform.position = Vector3.MoveTowards(transform.position, _Bullet_Manager.target.position, BulletSpeed * Time.deltaTime);
         else
         {
             print("détruits");
@@ -25,5 +27,6 @@ public class MissileBullet : MonoBehaviour
         if (other.gameObject.tag != "Ennemis") return;
         Destroy(gameObject);
     }
+    
 }
 

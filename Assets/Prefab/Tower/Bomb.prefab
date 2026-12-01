@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6732964501380262064}
   - component: {fileID: 2499179909060278873}
   - component: {fileID: -220898209682609078}
-  - component: {fileID: -4659148072428597542}
+  - component: {fileID: 4172079024411016600}
   m_Layer: 0
   m_Name: Bomb
   m_TagString: Untagged
@@ -143,7 +143,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &-4659148072428597542
+--- !u!114 &4172079024411016600
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -152,7 +152,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 900309568606943393}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2f88d69151aa66540b29f9b10ddb9eb1, type: 3}
+  m_Script: {fileID: 11500000, guid: 7e87c96123ec6d84f9c700138c5faf83, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BulletMvmt
-  BulletSpeed: 34.03
+  m_EditorClassIdentifier: Assembly-CSharp::Bullet_Manager
+  target: {fileID: 0}
+  _speed: 5
+  _explosionRadius: 2
