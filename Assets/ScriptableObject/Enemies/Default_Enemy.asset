@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24cb2b23ad721f44290736a9654aa6f2, type: 3}
   m_Name: Default_Enemy
   m_EditorClassIdentifier: Assembly-CSharp::Enm_Data
-  Tower_name: 
-  Tower_description: 
-  Health: 0
-  Speed: 0
-  Damage: 0
-  Gold_Drop: 0
+  Enemy_name: caca
+  Enemy_description: 'gros caca de clement '
+  Health: 10
+  Speed: 1
+  Damage: 1
+  Gold_Drop: 1
+  DistanceToStop: 0.1
