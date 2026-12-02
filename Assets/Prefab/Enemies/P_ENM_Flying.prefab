@@ -187,7 +187,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlyingEnemy
   _enemyData: {fileID: 11400000, guid: c5eec9a54ec023543afc37b5d8ff57e0, type: 2}
   _healthBarImage: {fileID: 567905754456696224}
-  _yOffset: 5
+  _yOffset: 4
 --- !u!1 &4139877780961644280
 GameObject:
   m_ObjectHideFlags: 0
