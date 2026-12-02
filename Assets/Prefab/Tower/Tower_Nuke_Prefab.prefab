@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2961740069399952594}
   m_Layer: 0
-  m_Name: Laser_prefab
+  m_Name: Tower_Nuke_Prefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -133,7 +133,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 02b7aac551af50c4f9c83daaff7850f4, type: 2}
+  - {fileID: 2100000, guid: f512a0dfd70ff4349827a56de452243f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

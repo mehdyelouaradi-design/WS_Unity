@@ -12,7 +12,7 @@ public class Enm_Data : ScriptableObject
 
     [Header("Enemy Stats")]
 
-    [SerializeField] private float Health;
+    [SerializeField] public float Health;
 
     [SerializeField] public int Speed;
 
