@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2961740069399952594}
   m_Layer: 0
-  m_Name: Nuke_Prefab
+  m_Name: Tower_Laser_prefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -57,13 +57,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3488467298512998223}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.739, z: 0}
+  m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0.739, z: -0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2961740069399952594}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
 --- !u!1 &6983678491565125615
 GameObject:
   m_ObjectHideFlags: 0
@@ -133,7 +133,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f512a0dfd70ff4349827a56de452243f, type: 2}
+  - {fileID: 2100000, guid: 02b7aac551af50c4f9c83daaff7850f4, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -212,5 +212,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tower
   _towerData: {fileID: 11400000, guid: 15da6faf033d5954691bfdcbd06e852f, type: 2}
-  _bullet: {fileID: 900309568606943393, guid: 0c470714d4d001f448aa6687ea7f0067, type: 3}
+  _bullet: {fileID: 1607629491727294656, guid: a6f5efaabda259e40915885f9fa8f06a, type: 3}
   _TowerMuzzle: {fileID: 7630577294935536402}
