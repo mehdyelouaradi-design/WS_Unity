@@ -28,8 +28,10 @@ public class Bullet_Manager : MonoBehaviour
 
         if (target != null)
             lastTargetPos = target.position;
-
-        startDistance = Vector3.Distance(startPos, lastTargetPos);
+        if (arc)
+            startDistance = GetArcLength();
+        else
+            startDistance = Vector3.Distance(startPos, lastTargetPos);
     }
     void Update()
     {
@@ -91,6 +93,26 @@ public class Bullet_Manager : MonoBehaviour
     private void ApplyDamage(Transform enemy, float damage)
     {
         Debug.Log(enemy.name + " prend " + damage + " degats");
+    }
+    private float GetArcLength()
+    {
+        const int steps = 20;
+        float length = 0f;
+        Vector3 StartPos = startPos;
+
+        for (int i = 1; i <= steps; i++) 
+        {
+            float t = i / (float)steps;
+            Vector3 pos = Vector3.Lerp(startPos, lastTargetPos, t);
+            pos.y += Mathf.Sin(t * Mathf.PI) * arcHeight ;
+
+            length += Vector3.Distance(StartPos, pos);
+            StartPos = pos;
+        }
+
+
+
+        return length;
     }
     private void MoveArc()
     {
