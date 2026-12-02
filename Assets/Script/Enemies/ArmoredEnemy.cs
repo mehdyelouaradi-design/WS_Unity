@@ -7,7 +7,7 @@ using UnityEngine;
         [Header("Armor")]
         [SerializeField][Range(0.1f, 0.75f)] private float _armorPercentage;
 
-        public override void TakeDamage(int damage)
+        public override void TakeDamage(float damage)
         {
             damage = Mathf.FloorToInt(damage * _armorPercentage);
             

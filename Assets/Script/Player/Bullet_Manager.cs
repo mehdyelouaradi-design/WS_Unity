@@ -17,10 +17,13 @@ public class Bullet_Manager : MonoBehaviour
     [SerializeField] private float arcHeight = 3f;
 
     [Header("Laser Info")]
+    [SerializeField] private float laserDuration = 2f;
     [SerializeField] private bool Laser = false;
     [SerializeField] private GameObject LaserTower;
     [SerializeField]private float LaserSpeed;
 
+
+    private float laserTimer;
     private SphereCollider MaxLaserLenght;
     private float LaserLenght;
     private float currentLength;
@@ -80,17 +83,20 @@ public class Bullet_Manager : MonoBehaviour
             MoveStraight();
     }
 
+   
     private void HitTarget()
     {
-        if (_explosionRadius > 0f)
+        if (arc)
         {
             StartCoroutine(Explode());
         }
         else
-            ApplyDamage(target, 20f);
+        {
+            ApplyDamage(target, 1f);
             Destroy(gameObject);
-    }
-    private void OnDrawGizmosSelected()
+        }
+    }   
+    private void OnDrawGizmos()
     {
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, _exploding ? currentRadius : _explosionRadius);
@@ -113,7 +119,7 @@ public class Bullet_Manager : MonoBehaviour
 
 
                 if (_alreadyHit.Add(collider.transform))
-                    ApplyDamage(collider.transform, 25f);
+                    ApplyDamage(collider.transform, 1f);
             }
 
             yield return null; 
@@ -123,7 +129,7 @@ public class Bullet_Manager : MonoBehaviour
     }
     private void ApplyDamage(Transform enemy, float damage)
     {
-        Enemy e = enemy.GetComponentInParent<Enemy>();
+        Enemy e = enemy.GetComponent<Enemy>();
         if (e != null)
             e.TakeDamage(Mathf.RoundToInt(damage));
     }
@@ -167,17 +173,29 @@ public class Bullet_Manager : MonoBehaviour
         if (Vector3.Distance(transform.position, target.position) < 0.1f)
             HitTarget();
     }
-    private void LaserWeapon()
+   
+       private void LaserWeapon()
     {
-        
-        Vector3 TargetPos = target.position - startPos;
-        TargetPos.y = 0f;
-        if (TargetPos.sqrMagnitude < 0.0001f) return;
-        TargetPos.Normalize();
-        Quaternion rot = Quaternion.LookRotation(TargetPos) * Quaternion.Euler(90f, 0f, 0f);
+        laserTimer += Time.deltaTime;
+        bool ending = laserTimer >= laserDuration;
 
-        currentLength = Mathf.MoveTowards(currentLength, LaserLenght, LaserSpeed * Time.deltaTime);
-        transform.localScale = new Vector3(startScale.x, currentLength / 2f, startScale.z); 
-        transform.rotation = rot;
+        // Pendant la durée : il grandit jusqu'à la portée. Ensuite : il rétrécit jusqu'à 0.
+        float goal = ending ? 0f : LaserLenght;
+        currentLength = Mathf.MoveTowards(currentLength, goal, LaserSpeed * Time.deltaTime);
+
+        if (ending && currentLength <= 0f)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Vector3 dir = target.position - startPos;
+        dir.y = 0f;
+        if (dir.sqrMagnitude < 0.0001f) return;
+        dir.Normalize();
+
+        transform.rotation = Quaternion.LookRotation(dir) * Quaternion.Euler(90f, 0f, 0f);
+        transform.localScale = new Vector3(startScale.x, currentLength / 2f, startScale.z);
+        transform.position = startPos + dir * (currentLength / 2f);
     }
 }   

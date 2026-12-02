@@ -157,8 +157,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bullet_Manager
   target: {fileID: 0}
   _speed: 15
-  _explosionRadius: 1
+  _explosionRadius: 0
   _maxExplosionRadius: 3
   explosionDuration: 0.2
   arc: 0
   arcHeight: 3
+  Laser: 0
+  LaserTower: {fileID: 0}
+  LaserSpeed: 0

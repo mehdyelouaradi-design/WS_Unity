@@ -14,8 +14,10 @@ using UnityEngine;
         // Waypoints
         private int _nextWayPointIndex;
         private int _waypointCount;
+        public int NextWayPointIndex => _nextWayPointIndex;
 
-        private void Start()
+    
+    private void Start()
         {
             // Set position at path start
             WayPoint firstWayPoint = _waypointPath.GetWayPoint(FIRST_WAYPOINT_INDEX);
@@ -68,5 +70,15 @@ using UnityEngine;
         {
             _waypointPath = waypointPath;
         }
-    }
+        public float DistanceToNextWaypoint()
+        {
+            if (_waypointPath == null || _nextWayPointIndex >= _waypointCount)
+                return 0f;
+
+            Vector3 next = _waypointPath.GetWayPoint(_nextWayPointIndex).transform.position;
+            Vector2 self = new Vector2(transform.position.x, transform.position.z);
+            Vector2 wp = new Vector2(next.x, next.z);
+            return Vector2.Distance(self, wp);
+        }
+}
 

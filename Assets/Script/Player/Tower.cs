@@ -13,6 +13,7 @@ public class Tower : MonoBehaviour
     [SerializeField] private GameObject _bullet;
     [SerializeField] private Transform _TowerMuzzle;
 
+    private SphereCollider Range;
     private float _fireRate;
     private float _Damage;
     private float _range;
@@ -25,6 +26,8 @@ public class Tower : MonoBehaviour
         _fireRate = _towerData.FireRate;
         _range = _towerData.Range;
         _Damage = _towerData.Damage;
+        Range = GetComponent<SphereCollider>();
+        Range.radius = _range;
     }
 
 
@@ -35,32 +38,60 @@ public class Tower : MonoBehaviour
     public void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.tag != "Ennemis") return;
-        _enemies.Add(other.transform);
-        if(shootRoutine == null) 
-            StartCoroutine(Shoot());
+        if (!_enemies.Contains(other.transform))
+            _enemies.Add(other.transform);
+        if(shootRoutine == null)
+            shootRoutine = StartCoroutine(Shoot());
     }
     private void OnTriggerExit(Collider other)
     {
         if (!other.CompareTag("Ennemis")) return;
-
         _enemies.Remove(other.transform);
     }
+    private Transform GetFirstEnemy()
+{
+    Transform best = null;
+    int bestIndex = -1;
+    float bestDist = float.MaxValue;
+
+    foreach (Transform t in _enemies)
+    {
+        if (t == null) continue;
+
+        WayPointFollower f = t.GetComponentInParent<WayPointFollower>();
+        if (f == null) continue;
+
+        float dist = f.DistanceToNextWaypoint();
+
+        if (f.NextWayPointIndex > bestIndex ||
+            (f.NextWayPointIndex == bestIndex && dist < bestDist))
+        {
+            bestIndex = f.NextWayPointIndex;
+            bestDist = dist;
+            best = t;
+        }
+    }
+    return best;
+}
     IEnumerator Shoot()
     {
         while (_enemies.Count > 0)
         {
             _enemies.RemoveAll(e => e == null);
-            target = _enemies[0];
 
-            if (target == null)
-            {
-                shootRoutine = null;
-                yield break;
-            }
+            if (_enemies.Count == 0)
+                break;
+
+            target = GetFirstEnemy();
+            if (target == null) break;
+
+            
             GameObject b = Instantiate(_bullet, _TowerMuzzle.position, Quaternion.identity);
             b.GetComponent<Bullet_Manager>().target = target;
+
             yield return new WaitForSeconds(_fireRate);
-            _enemies.RemoveAll(e => e == null); 
         }
+        shootRoutine = null;
+        target = null;
     }
 }

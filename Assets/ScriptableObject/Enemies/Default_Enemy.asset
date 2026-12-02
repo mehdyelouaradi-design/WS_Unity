@@ -15,7 +15,7 @@ MonoBehaviour:
   Enemy_name: 
   Enemy_description: ' '
   Health: 5
-  Speed: 2
+  Speed: 1
   Damage: 1
   Gold_Drop: 1
   DistanceToStop: 0.1

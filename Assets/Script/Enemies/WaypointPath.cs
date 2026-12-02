@@ -1,11 +1,13 @@
 //COUSIN Pierre
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 
 
     public class WaypointPath : MonoBehaviour
     {
         [SerializeField] private WayPoint[] _wayPoints;
+        
 
         public WayPoint GetWayPoint(int index)
         {
@@ -17,12 +19,12 @@ using UnityEngine;
             return _wayPoints.Length;
         }
 
-        private void OnDrawGizmos()
+    private void OnDrawGizmos()
+    {
+        for (int i = 0; i < _wayPoints.Length - 1; i++)
         {
-            for (int i = 0; i < _wayPoints.Length - 1; i++)
-            {
-                Gizmos.DrawLine(_wayPoints[i].transform.position, _wayPoints[i + 1].transform.position);
-            }
+            Gizmos.DrawLine(_wayPoints[i].transform.position, _wayPoints[i + 1].transform.position);
         }
     }
+}
 

@@ -8,23 +8,23 @@ using UnityEngine.UI;
     [RequireComponent(typeof(WayPointFollower))]
     public class Enemy : MonoBehaviour
     {
-    #region SerializeFields
-    [SerializeField] private Enm_Data _enemyData;
+        #region SerializeFields
+        [SerializeField] private Enm_Data _enemyData;
 
-    [Header("UI")]
+        [Header("UI")]
         [SerializeField] private Image _healthBarImage;
     #endregion
-      
     
-
-    // Health
-    private int _currentHealthPoint = 0;
+        // Health
+        private float _currentHealthPoint = 0;
         
         private WayPointFollower _wayPointFollower;
 
+    
+
         private void Awake()
         {
-           _currentHealthPoint = (int)_enemyData.Health;
+           _currentHealthPoint = _enemyData.Health;
             _wayPointFollower = GetComponent<WayPointFollower>();
             
             _wayPointFollower.SetEnemyData(_enemyData);
@@ -37,7 +37,7 @@ using UnityEngine.UI;
             _wayPointFollower.SetPath(waypointPath);
         }
 
-        public virtual void TakeDamage(int damage)
+        public virtual void TakeDamage(float damage)
         {
         Debug.Log($"{name} prend {damage} dégâts, vie restante : {_currentHealthPoint - damage}");
         _currentHealthPoint -= damage;
@@ -59,9 +59,9 @@ using UnityEngine.UI;
         {
             Destroy(gameObject);
         }
+    
 
-  
-        
+
 }
 
 
