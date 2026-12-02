@@ -4,15 +4,12 @@ using UnityEngine;
 
 public class Mine : MonoBehaviour
 {
+    [Tooltip("Level of the mine")]
     [SerializeField] private int _MineLevel;
 
     [Header("RessourcesBySecond")]
-    [SerializeField] private float _Level1Ressources;
-    [SerializeField] private float _Level2Ressources;
-    [SerializeField] private float _Level3Ressources;
-    [SerializeField] private float _Level4Ressources;
-    [SerializeField] private float _Level5Ressources;
-    [SerializeField] private float _Level6Ressources;
+    [Tooltip("Quantity of ressource produce each second")]
+    [SerializeField] private float _RessourcesValue;
 
     private GameObject _RessourceManager;
 
@@ -29,27 +26,27 @@ public class Mine : MonoBehaviour
         switch(_MineLevel)
         {
             case 1:
-                _RessourceManager.SendMessage("ConcreteModification", _Level1Ressources);
+                _RessourceManager.SendMessage("ConcreteModification", _RessourcesValue);
                 break;
 
             case 2:
-                _RessourceManager.SendMessage("MoxiteModification", _Level2Ressources);
+                _RessourceManager.SendMessage("MoxiteModification", _RessourcesValue);
                 break;
 
             case 3:
-                _RessourceManager.SendMessage("PratanixModification", _Level3Ressources);
+                _RessourceManager.SendMessage("PratanixModification", _RessourcesValue);
                 break;
 
             case 4:
-                _RessourceManager.SendMessage("PlaxtaphoreModification", _Level4Ressources);
+                _RessourceManager.SendMessage("PlaxtaphoreModification", _RessourcesValue);
                 break;
 
             case 5:
-                _RessourceManager.SendMessage("CorbaniumModification", _Level5Ressources);
+                _RessourceManager.SendMessage("CorbaniumModification", _RessourcesValue);
                 break;
 
             case 6:
-                _RessourceManager.SendMessage("PhymboniumModification", _Level6Ressources);
+                _RessourceManager.SendMessage("PhymboniumModification", _RessourcesValue);
                 break;
         }
 

@@ -4,10 +4,13 @@ using UnityEngine;
 
 public class Rafinery : MonoBehaviour
 {
+    [Tooltip("Level of the rafinery")]
     [SerializeField] private int _RafineryLevel;
 
     [Header("RessourcesBySecond")]
+    [Tooltip("Quantity of ressource produce each second")]
     [SerializeField] private float _RessourcesValue;
+    [Tooltip("Quantity of ressource spent each second")]
     [SerializeField] private float _ChangeValue;
     [SerializeField] private EnrichmenterSpecialization _EnrichmenterSpecialization;
 
