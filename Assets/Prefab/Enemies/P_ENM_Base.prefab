@@ -13,9 +13,9 @@ GameObject:
   - component: {fileID: 363366521016907535}
   - component: {fileID: 705947060656410505}
   - component: {fileID: -5181527481898553544}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: P_ENM_Base
-  m_TagString: Enemy
+  m_TagString: Ennemis
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -123,7 +123,7 @@ GameObject:
   - component: {fileID: 8204000287137184771}
   - component: {fileID: 8153293924138644686}
   - component: {fileID: 7200198207567459781}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: ImageBackground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -198,7 +198,7 @@ GameObject:
   - component: {fileID: 672826500271556753}
   - component: {fileID: 970505601036326785}
   - component: {fileID: 8773289906555174982}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: ImageFilling
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -273,7 +273,7 @@ GameObject:
   - component: {fileID: 7141818201690577474}
   - component: {fileID: 870751878420058256}
   - component: {fileID: 6128481013179859051}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: HealthCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -358,7 +358,7 @@ GameObject:
   - component: {fileID: 2850899524205438828}
   - component: {fileID: 9177271707608266302}
   - component: {fileID: 1152698494782898360}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: View
   m_TagString: Untagged
   m_Icon: {fileID: 0}
