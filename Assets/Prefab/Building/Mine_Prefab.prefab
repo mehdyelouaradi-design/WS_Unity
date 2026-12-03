@@ -346,6 +346,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2466386554839751912}
   - component: {fileID: 1689259707145766014}
+  - component: {fileID: 1174515573510088625}
   m_Layer: 0
   m_Name: Mine_Prefab
   m_TagString: Untagged
@@ -386,6 +387,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Mine
   _MineLevel: 0
   _RessourcesValue: 1
+--- !u!114 &1174515573510088625
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7348838790741880992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c29ce6904a276da48a257900a3fd0eef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tower
+  _towerData: {fileID: 11400000, guid: 0663b6fd1d2fc4f40b2660be40676da6, type: 2}
+  _bullet: {fileID: 0}
+  _TowerMuzzle: {fileID: 0}
+  currencyTower: 1
+  _TowerCost: 0
+  _Damage: 0
 --- !u!1 &8696770520195475009
 GameObject:
   m_ObjectHideFlags: 0

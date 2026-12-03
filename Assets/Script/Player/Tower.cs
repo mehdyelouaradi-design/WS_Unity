@@ -12,7 +12,7 @@ public class Tower : MonoBehaviour
     [SerializeField] private TowerData _towerData;
     [SerializeField] private GameObject _bullet;
     [SerializeField] private Transform _TowerMuzzle;
-
+    [SerializeField] private bool currencyTower;
     [HideInInspector] public int _TowerCost;
     private SphereCollider Range;
     private float _fireRate;
@@ -21,16 +21,20 @@ public class Tower : MonoBehaviour
     private Coroutine shootRoutine;
     private List<Transform> _enemies = new List<Transform>();
     private Transform target;
-
     
+
+
     void Start()
     {
         _fireRate = _towerData.FireRate;
         _range = _towerData.Range;
         _Damage = _towerData.Damage;
         _TowerCost = _towerData.TowerCost;
-        Range = GetComponent<SphereCollider>();
-        Range.radius = _range;
+        if (!currencyTower) 
+        { 
+            Range = GetComponent<SphereCollider>();
+            Range.radius = _range;
+        }
     }
 
 
@@ -40,7 +44,8 @@ public class Tower : MonoBehaviour
     }
     public void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.tag != "Ennemis") return;
+        if (currencyTower) return;
+            if (other.gameObject.tag != "Ennemis") return;
         if (!_enemies.Contains(other.transform))
             _enemies.Add(other.transform);
         if(shootRoutine == null)
@@ -78,6 +83,8 @@ public class Tower : MonoBehaviour
 }
     IEnumerator Shoot()
     {
+        if (currencyTower)
+            yield break;
         while (_enemies.Count > 0)
         {
             _enemies.RemoveAll(e => e == null);
