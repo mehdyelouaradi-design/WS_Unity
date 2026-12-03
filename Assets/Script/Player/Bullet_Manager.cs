@@ -19,14 +19,15 @@ public class Bullet_Manager : MonoBehaviour
     [Header("Laser Info")]
     [SerializeField] private float laserDuration = 2f;
     [SerializeField] private bool Laser = false;
-    [SerializeField] private GameObject LaserTower;
+    [SerializeField] private float laserWidth;
     [SerializeField]private float LaserSpeed;
 
-
+    [HideInInspector] public float damage;
+    private float LaserRange;
+    private SphereCollider towerRange;
     private float laserTimer;
-    private SphereCollider MaxLaserLenght;
-    private float LaserLenght;
     private float currentLength;
+    private float lastTime;
     private bool _exploding;
     private float currentRadius;
     private readonly HashSet<Transform> _alreadyHit = new HashSet<Transform>();
@@ -36,25 +37,27 @@ public class Bullet_Manager : MonoBehaviour
     private float progress;
     private Vector3 startScale;
 
+    private Tower tower;
+
     private void Start()
     {
-        if(LaserTower != null)
-        { 
-            MaxLaserLenght = LaserTower.GetComponentInChildren<SphereCollider>();
+        tower = GetComponentInParent<Tower>();
+        towerRange = GetComponentInParent<SphereCollider>();
+        damage = tower._Damage;
+        print(tower.gameObject.name + "fait " + damage);
+        if(Laser)
+        {
+            Vector3 s = towerRange.transform.lossyScale;
+            LaserRange = towerRange.radius * Mathf.Max(s.x, s.y, s.z);
+
+            transform.SetParent(null, true);
+            startScale = new Vector3(laserWidth, 0f, laserWidth);
+            transform.localScale = startScale;
             currentLength = 0f;
         }
         startScale = transform.localScale;
         startPos = transform.position;
         
-        if (Laser && LaserTower != null)
-        {
-            SphereCollider rangeCol = LaserTower.GetComponentInChildren<SphereCollider>();
-            if (rangeCol != null)
-            {
-                Transform t = rangeCol.transform;
-                LaserLenght = rangeCol.radius * Mathf.Max(t.lossyScale.x, t.lossyScale.y, t.lossyScale.z);
-            }
-        }
         if (target != null)
             lastTargetPos = target.position;
         if (arc)
@@ -69,7 +72,7 @@ public class Bullet_Manager : MonoBehaviour
         {
             lastTargetPos = target.position;
         }
-        else if(!arc) 
+        else if(!arc && !Laser) 
         {
             Destroy(gameObject);
             return;
@@ -92,7 +95,7 @@ public class Bullet_Manager : MonoBehaviour
         }
         else
         {
-            ApplyDamage(target, 1f);
+            ApplyDamage(target, damage);
             Destroy(gameObject);
         }
     }   
@@ -119,7 +122,7 @@ public class Bullet_Manager : MonoBehaviour
 
 
                 if (_alreadyHit.Add(collider.transform))
-                    ApplyDamage(collider.transform, 1f);
+                    ApplyDamage(collider.transform, damage);
             }
 
             yield return null; 
@@ -167,8 +170,7 @@ public class Bullet_Manager : MonoBehaviour
     private void MoveStraight()
     {
         transform.LookAt(target);
-        transform.position = Vector3.MoveTowards(
-            transform.position, target.position, _speed * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(transform.position, target.position, _speed * Time.deltaTime);
 
         if (Vector3.Distance(transform.position, target.position) < 0.1f)
             HitTarget();
@@ -179,9 +181,8 @@ public class Bullet_Manager : MonoBehaviour
         laserTimer += Time.deltaTime;
         bool ending = laserTimer >= laserDuration;
 
-        // Pendant la durée : il grandit jusqu'à la portée. Ensuite : il rétrécit jusqu'à 0.
-        float goal = ending ? 0f : LaserLenght;
-        currentLength = Mathf.MoveTowards(currentLength, goal, LaserSpeed * Time.deltaTime);
+        float targetHit = ending ? 0f : LaserRange;
+        currentLength = Mathf.MoveTowards(currentLength, targetHit, LaserSpeed * Time.deltaTime);
 
         if (ending && currentLength <= 0f)
         {
@@ -189,13 +190,13 @@ public class Bullet_Manager : MonoBehaviour
             return;
         }
 
-        Vector3 dir = target.position - startPos;
-        dir.y = 0f;
-        if (dir.sqrMagnitude < 0.0001f) return;
-        dir.Normalize();
+        Vector3 LaserRot = lastTargetPos - startPos;
+        LaserRot.y = 0f;
+        if (LaserRot.sqrMagnitude < 0.0001f) return;
+        LaserRot.Normalize();
 
-        transform.rotation = Quaternion.LookRotation(dir) * Quaternion.Euler(90f, 0f, 0f);
+        transform.rotation = Quaternion.LookRotation(LaserRot) * Quaternion.Euler(90f, 0f, 0f);
         transform.localScale = new Vector3(startScale.x, currentLength / 2f, startScale.z);
-        transform.position = startPos + dir * (currentLength / 2f);
+        //transform.position = startPos + LaserRot * (currentLength / 2f);
     }
 }   
