@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enm_Data
   Enemy_name: 
   Enemy_description: ' '
-  Health: 100
+  Health: 50
   Speed: 1
   Damage: 1
   Gold_Drop: 1

@@ -48,6 +48,8 @@ MonoBehaviour:
   _towerData: {fileID: 11400000, guid: a5f1dda6cad50f640b8cbfdded583e62, type: 2}
   _bullet: {fileID: 900309568606943393, guid: 943efdfeba9374d48a0cecef861cf744, type: 3}
   _TowerMuzzle: {fileID: 1922682897644838575}
+  currencyTower: 0
+  _TowerCost: 0
   _Damage: 0
 --- !u!135 &8409861212234824965
 SphereCollider:
@@ -96,12 +98,13 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 1, z: 0}
-  m_LocalScale: {x: 0.5127, y: 1.9785539, z: 0.42064452}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 41938795541758348}
   - {fileID: 1922682897644838575}
   - {fileID: 6302829939094693862}
+  - {fileID: 3088807739587422479}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5832442951761113615
@@ -184,7 +187,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6362248521059085454}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -243,7 +246,85 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1001 &3267114394540609252
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2961740069399952594}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: a32d397f2228a0c4b94d3ad595e96c70, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a32d397f2228a0c4b94d3ad595e96c70, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a32d397f2228a0c4b94d3ad595e96c70, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a32d397f2228a0c4b94d3ad595e96c70, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.15802611
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a32d397f2228a0c4b94d3ad595e96c70, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.5054197
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a32d397f2228a0c4b94d3ad595e96c70, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.5488958
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a32d397f2228a0c4b94d3ad595e96c70, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a32d397f2228a0c4b94d3ad595e96c70, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a32d397f2228a0c4b94d3ad595e96c70, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a32d397f2228a0c4b94d3ad595e96c70, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a32d397f2228a0c4b94d3ad595e96c70, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a32d397f2228a0c4b94d3ad595e96c70, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a32d397f2228a0c4b94d3ad595e96c70, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a32d397f2228a0c4b94d3ad595e96c70, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a32d397f2228a0c4b94d3ad595e96c70, type: 3}
+      propertyPath: m_Name
+      value: SM_BO_Tower_missile
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a32d397f2228a0c4b94d3ad595e96c70, type: 3}
+--- !u!4 &3088807739587422479 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a32d397f2228a0c4b94d3ad595e96c70, type: 3}
+  m_PrefabInstance: {fileID: 3267114394540609252}
+  m_PrefabAsset: {fileID: 0}
