@@ -52,6 +52,7 @@ MonoBehaviour:
   explosionDuration: 0.2
   arc: 0
   arcHeight: 3
+  explosionDamage: 0.2
   laserDuration: 2
   Laser: 1
   laserWidth: 2

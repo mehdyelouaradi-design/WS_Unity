@@ -15,6 +15,7 @@ public class Bullet_Manager : MonoBehaviour
     [SerializeField] private float explosionDuration = 0.2f;
     [SerializeField] private bool arc = false;
     [SerializeField] private float arcHeight = 3f;
+    [SerializeField] private float explosionDamage;
 
     [Header("Laser Info")]
     [SerializeField] private float laserDuration = 2f;
@@ -64,6 +65,7 @@ public class Bullet_Manager : MonoBehaviour
             startDistance = GetArcLength();
         else
             startDistance = Vector3.Distance(startPos, lastTargetPos);
+        print(target);
     }
     void Update()
     {
@@ -93,6 +95,7 @@ public class Bullet_Manager : MonoBehaviour
         {
             StartCoroutine(Explode());
         }
+        
         else
         {
             ApplyDamage(target, damage);
@@ -119,10 +122,18 @@ public class Bullet_Manager : MonoBehaviour
             foreach (Collider collider in colliders)
             {
                 if (!collider.CompareTag("Ennemis")) continue;
+                if (target != null)
+                if (target != null && !_alreadyHit.Contains(target))
+                {
+                    ApplyDamage(target.transform, damage);
+                    _alreadyHit.Add(target.transform);
+                }
 
-
-                if (_alreadyHit.Add(collider.transform))
-                    ApplyDamage(collider.transform, damage);
+                if (!_alreadyHit.Contains(collider.transform))
+                    {
+                        _alreadyHit.Add(collider.transform);
+                        ApplyDamage(collider.transform, damage * explosionDamage);
+                    }
             }
 
             yield return null; 

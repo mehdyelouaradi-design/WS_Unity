@@ -162,6 +162,9 @@ MonoBehaviour:
   explosionDuration: 0.4
   arc: 1
   arcHeight: 3
+  explosionDamage: 0.2
+  laserDuration: 2
   Laser: 0
-  LaserTower: {fileID: 0}
+  laserWidth: 0
   LaserSpeed: 0
+  damage: 0

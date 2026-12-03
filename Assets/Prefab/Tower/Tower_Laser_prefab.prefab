@@ -211,6 +211,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c29ce6904a276da48a257900a3fd0eef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tower
-  _towerData: {fileID: 11400000, guid: 15da6faf033d5954691bfdcbd06e852f, type: 2}
+  _towerData: {fileID: 11400000, guid: 1f81ecbd90e3be14ea46103120be494c, type: 2}
   _bullet: {fileID: 1607629491727294656, guid: a6f5efaabda259e40915885f9fa8f06a, type: 3}
   _TowerMuzzle: {fileID: 7630577294935536402}
+  _Damage: 0
