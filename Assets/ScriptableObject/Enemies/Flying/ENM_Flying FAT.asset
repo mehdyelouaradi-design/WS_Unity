@@ -15,7 +15,7 @@ MonoBehaviour:
   Enemy_name: Flying
   Enemy_description: 
   Health: 150
-  Speed: 0.5
+  Speed: 1
   Damage: 0
   Gold_Drop: 0
   DistanceToStop: 0.7
