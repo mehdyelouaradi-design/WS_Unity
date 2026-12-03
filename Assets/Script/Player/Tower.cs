@@ -15,12 +15,13 @@ public class Tower : MonoBehaviour
 
     private SphereCollider Range;
     private float _fireRate;
-    private float _Damage;
+    [HideInInspector] public float _Damage;
     private float _range;
     private Coroutine shootRoutine;
     private List<Transform> _enemies = new List<Transform>();
     private Transform target;
 
+    
     void Start()
     {
         _fireRate = _towerData.FireRate;
@@ -86,7 +87,7 @@ public class Tower : MonoBehaviour
             if (target == null) break;
 
             
-            GameObject b = Instantiate(_bullet, _TowerMuzzle.position, Quaternion.identity);
+            GameObject b = Instantiate(_bullet, _TowerMuzzle.position, Quaternion.identity, gameObject.transform);
             b.GetComponent<Bullet_Manager>().target = target;
 
             yield return new WaitForSeconds(_fireRate);

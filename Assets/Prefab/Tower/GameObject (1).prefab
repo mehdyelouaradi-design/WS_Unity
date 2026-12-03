@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4701871543153211439}
   - component: {fileID: 951858927785971329}
-  - component: {fileID: 9058801781317178087}
   m_Layer: 0
   m_Name: GameObject (1)
   m_TagString: Untagged
@@ -28,7 +27,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: -2.18741, y: 0.144, z: -3.741}
-  m_LocalScale: {x: 1, y: 0.458507, z: 1}
+  m_LocalScale: {x: 1, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9074111782524689476}
@@ -55,22 +54,9 @@ MonoBehaviour:
   arcHeight: 3
   laserDuration: 2
   Laser: 1
-  LaserTower: {fileID: 2193220286946706806, guid: ed991a46ecec1c84d98ea3c787fabc98, type: 3}
+  laserWidth: 2
   LaserSpeed: 10
---- !u!114 &9058801781317178087
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1607629491727294656}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 486b624872ff85b4fadd22875b8fccf0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LaserDamage
   damage: 0
-  tickRate: 0.2
 --- !u!1 &2926356181286234690
 GameObject:
   m_ObjectHideFlags: 0
@@ -83,6 +69,8 @@ GameObject:
   - component: {fileID: 2686853536110392927}
   - component: {fileID: 2838834751285811646}
   - component: {fileID: 3907160679947681059}
+  - component: {fileID: 1591597307668107866}
+  - component: {fileID: 4715849662008307978}
   m_Layer: 0
   m_Name: Cylinder
   m_TagString: Untagged
@@ -177,9 +165,49 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 1.0000004, y: 2.0000005, z: 1.0000002}
   m_Center: {x: 0.00000005960466, y: 0.00000020861626, z: -0.00000008940697}
+--- !u!54 &1591597307668107866
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2926356181286234690}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &4715849662008307978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2926356181286234690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 486b624872ff85b4fadd22875b8fccf0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LaserDamage
+  tickRate: 0.2

@@ -4,21 +4,30 @@ using UnityEngine;
 
 public class LaserDamage : MonoBehaviour
 {
-    [SerializeField] private float damage = 1;
     [SerializeField] private float tickRate = 0.2f;
 
     private readonly HashSet<Enemy> _inLaser = new HashSet<Enemy>();
-    private Coroutine _routine;
+    private Coroutine routine;
+
+    private Bullet_Manager bullet;
+    private float damage;
+
+    private void Start()
+    {
+        bullet = GetComponentInParent<Bullet_Manager>();
+        damage = bullet.damage;
+    }
     private void OnTriggerEnter(Collider other)
     {
+
         if (!other.CompareTag("Ennemis")) return;
 
         Enemy e = other.GetComponentInParent<Enemy>();
         if (e == null) return;
 
         _inLaser.Add(e);
-        if (_routine == null)
-            _routine = StartCoroutine(DamageRoutine());
+        if (routine == null)
+            routine = StartCoroutine(DamageRoutine());
     }
 
     private void OnTriggerExit(Collider other)
@@ -40,11 +49,11 @@ public class LaserDamage : MonoBehaviour
             foreach (Enemy e in new List<Enemy>(_inLaser))
             {
                 if (e != null)
-                    e.TakeDamage(0.2f);
+                    e.TakeDamage(damage);
             }
 
             yield return wait;
         }
-        _routine = null;
+        routine = null;
     }
 }
