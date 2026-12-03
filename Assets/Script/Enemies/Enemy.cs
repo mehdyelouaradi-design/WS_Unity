@@ -13,8 +13,11 @@ using UnityEngine.UI;
 
         [Header("UI")]
         [SerializeField] private Image _healthBarImage;
+
+
+
    
-    
+  
      
         private float _currentHealthPoint = 0;
         
@@ -46,7 +49,9 @@ using UnityEngine.UI;
 
             if (_currentHealthPoint <= 0)
             {
+
                 Die();
+
             }
         }
 
@@ -57,6 +62,7 @@ using UnityEngine.UI;
 
         private void Die()
         {
+
             Destroy(gameObject);
         }
     

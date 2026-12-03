@@ -15,22 +15,12 @@ MonoBehaviour:
   _prefabToSpawn:
   - {fileID: 1786378126976511204, guid: 1a128e7b87393284f8a2b25ef26f3a7f, type: 3}
   - {fileID: 1786378126976511204, guid: 1a128e7b87393284f8a2b25ef26f3a7f, type: 3}
+  - {fileID: 1786378126976511204, guid: 1a128e7b87393284f8a2b25ef26f3a7f, type: 3}
+  - {fileID: 1786378126976511204, guid: e473e07344a93eb4e81badc3fdd1d5e8, type: 3}
+  - {fileID: 1786378126976511204, guid: e473e07344a93eb4e81badc3fdd1d5e8, type: 3}
   - {fileID: 1786378126976511204, guid: e473e07344a93eb4e81badc3fdd1d5e8, type: 3}
   - {fileID: 1786378126976511204, guid: e473e07344a93eb4e81badc3fdd1d5e8, type: 3}
   - {fileID: 1786378126976511204, guid: e473e07344a93eb4e81badc3fdd1d5e8, type: 3}
   - {fileID: 1786378126976511204, guid: 9ffdf8cf83595cc40a2d995da81adf13, type: 3}
-  - {fileID: 3617172457996500375, guid: 07d028ddcca8ffd43b0a2b41c839f24c, type: 3}
-  - {fileID: 3617172457996500375, guid: 07d028ddcca8ffd43b0a2b41c839f24c, type: 3}
-  - {fileID: 3617172457996500375, guid: 05c7238f6a9551246a1c7f791fc5bac1, type: 3}
-  - {fileID: 3617172457996500375, guid: 05c7238f6a9551246a1c7f791fc5bac1, type: 3}
-  - {fileID: 1786378126976511204, guid: e473e07344a93eb4e81badc3fdd1d5e8, type: 3}
-  - {fileID: 1786378126976511204, guid: e473e07344a93eb4e81badc3fdd1d5e8, type: 3}
-  - {fileID: 3617172457996500375, guid: 07d028ddcca8ffd43b0a2b41c839f24c, type: 3}
-  - {fileID: 3617172457996500375, guid: 07d028ddcca8ffd43b0a2b41c839f24c, type: 3}
-  - {fileID: 1786378126976511204, guid: e473e07344a93eb4e81badc3fdd1d5e8, type: 3}
-  - {fileID: 1786378126976511204, guid: 1a128e7b87393284f8a2b25ef26f3a7f, type: 3}
   - {fileID: 1786378126976511204, guid: 9ffdf8cf83595cc40a2d995da81adf13, type: 3}
-  - {fileID: 3617172457996500375, guid: 07d028ddcca8ffd43b0a2b41c839f24c, type: 3}
-  - {fileID: 3617172457996500375, guid: 05c7238f6a9551246a1c7f791fc5bac1, type: 3}
-  - {fileID: 1786378126976511204, guid: 1a128e7b87393284f8a2b25ef26f3a7f, type: 3}
   _spawnIntervalInSeconds: 0.5

@@ -30,10 +30,12 @@ using UnityEngine.InputSystem.HID;
                 int randomIndex = Random.Range(0, _path.Length);
                 enemy.SetPath(_path[randomIndex]);
 
-               
 
-                yield return new WaitForSeconds(_wave.SpawnIntervalInSeconds);
+            yield return new WaitForSeconds(_wave.SpawnIntervalInSeconds);
             }
+
+
         }
-    }
+
+}
 
