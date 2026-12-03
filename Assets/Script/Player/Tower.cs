@@ -13,6 +13,7 @@ public class Tower : MonoBehaviour
     [SerializeField] private GameObject _bullet;
     [SerializeField] private Transform _TowerMuzzle;
 
+    [HideInInspector] public int _TowerCost;
     private SphereCollider Range;
     private float _fireRate;
     [HideInInspector] public float _Damage;
@@ -27,6 +28,7 @@ public class Tower : MonoBehaviour
         _fireRate = _towerData.FireRate;
         _range = _towerData.Range;
         _Damage = _towerData.Damage;
+        _TowerCost = _towerData.TowerCost;
         Range = GetComponent<SphereCollider>();
         Range.radius = _range;
     }

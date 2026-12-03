@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2961740069399952594}
+  - component: {fileID: -3698191393827313769}
   m_Layer: 0
   m_Name: Ghost_Laser_Prefab
   m_TagString: Untagged
@@ -32,6 +33,19 @@ Transform:
   - {fileID: 7644911610833625118}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-3698191393827313769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2193220286946706806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd21b5c2ac1c870499b4e5646ebb5af5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GetTowerCost
+  TowerData: {fileID: 11400000, guid: 1f81ecbd90e3be14ea46103120be494c, type: 2}
 --- !u!1 &6207547328716033366
 GameObject:
   m_ObjectHideFlags: 0

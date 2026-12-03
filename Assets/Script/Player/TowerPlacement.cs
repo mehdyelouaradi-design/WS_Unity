@@ -24,17 +24,19 @@ public class TowerPlacement : MonoBehaviour
     private GameObject Tower;
     private bool canSell;
 
+    private RessourceManager _Ressource;
+
     private GameObject towerCovered;
+
     void Start()
     {
         cam = Camera.main;
-
+        _Ressource = FindFirstObjectByType<RessourceManager>();
+        print(_Ressource._ConcreteNumber);
     }
 
     void Update()
     {
-
-
         if (Mouse.current.rightButton.wasPressedThisFrame)
         {
             CancelPlacement();
@@ -53,9 +55,8 @@ public class TowerPlacement : MonoBehaviour
             bool clicked = Mouse.current.leftButton.wasPressedThisFrame
                        && !EventSystem.current.IsPointerOverGameObject();
             if (canSell)
-            {
+            { 
                 SetTowerColor(obj);
-                print(obj);
                 if (clicked)
                 {
                     SellTower(gridPosition);
@@ -71,13 +72,12 @@ public class TowerPlacement : MonoBehaviour
 
             if (clicked && NotOccupied)
             {
+                Tower = null;
                 PlaceTower(selectedIndex, cellCenter);
-                occupiedCells.Add(gridPosition, Tower);
+                if(Tower != null)
+                    occupiedCells.Add(gridPosition, Tower);
             }
-            else
-            {
-                SetTowerColor(null); 
-            }
+          
         }
 
 
@@ -93,8 +93,16 @@ public class TowerPlacement : MonoBehaviour
     }
     public void PlaceTower(int index, Vector3 Pos)
     {
-        Tower = Instantiate(TowerPrefab[index], Pos, Quaternion.identity);
-        CancelPlacement();
+        GetTowerCost cost = GhostTower.GetComponent<GetTowerCost>();
+        print(cost._towerCost);
+        if (_Ressource._ConcreteNumber >= cost._towerCost)
+        {
+            Tower = Instantiate(TowerPrefab[index], Pos, Quaternion.identity);
+            GameObject.FindWithTag("RessourceManager").SendMessage("ConcreteModification", - cost._towerCost);
+            CancelPlacement();
+        }
+        else
+            print("pas assez de sous");
     }
     public void CancelPlacement()
     {
@@ -106,11 +114,17 @@ public class TowerPlacement : MonoBehaviour
     {
         Color color = occupiedCells.ContainsKey(ghostPos) ? red : green;
         GhostTower.GetComponentInChildren<Renderer>().material.color = color;
-
     }
     public void SellTower(Vector3Int towerPos)
     {
         if (!occupiedCells.TryGetValue(towerPos, out GameObject tower)) return;
+        Tower data = tower.GetComponentInChildren<Tower>();
+
+        int gain = Mathf.RoundToInt(data._TowerCost * 0.4f);
+
+        GameObject.FindWithTag("RessourceManager").SendMessage("ConcreteModification", gain);
+
+        SetTowerColor(null);
         Destroy(occupiedCells[towerPos]);
         occupiedCells.Remove(towerPos);
         LeaveSellMode();
@@ -134,9 +148,9 @@ public class TowerPlacement : MonoBehaviour
 
         if (towerCovered != null)
         {
-            foreach (Renderer r in towerCovered.GetComponentsInChildren<Renderer>())
+            foreach (Renderer renderer in towerCovered.GetComponentsInChildren<Renderer>())
             { 
-                r.SetPropertyBlock(null);
+                renderer.SetPropertyBlock(null);
             }
         }
             towerCovered = _tower;
