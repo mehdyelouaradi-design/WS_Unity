@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 017597594b0bd1c449e62449c9105c91, type: 3}
-  m_Name: Default_TOwer
+  m_Name: Missile_Data
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
   _Tower_name: 
   _Tower_description: 
   _Damage: 2
   _FireRate: 0.5
   _Range: 3
-  _Tower_cost: 0
+  _Tower_cost: 1

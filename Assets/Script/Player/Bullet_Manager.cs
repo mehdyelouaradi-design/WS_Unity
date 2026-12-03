@@ -208,6 +208,5 @@ public class Bullet_Manager : MonoBehaviour
 
         transform.rotation = Quaternion.LookRotation(LaserRot) * Quaternion.Euler(90f, 0f, 0f);
         transform.localScale = new Vector3(startScale.x, currentLength / 2f, startScale.z);
-        //transform.position = startPos + LaserRot * (currentLength / 2f);
     }
 }   

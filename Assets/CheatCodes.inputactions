@@ -71,7 +71,7 @@
                 {
                     "name": "",
                     "id": "c69b08bd-b0fb-425b-9065-adf5f8da11dd",
-                    "path": "<Keyboard>/numpad1",
+                    "path": "<Keyboard>/t",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -82,7 +82,7 @@
                 {
                     "name": "",
                     "id": "1bc9c5a0-5d74-4e70-af54-c8149bf54b34",
-                    "path": "<Keyboard>/numpad2",
+                    "path": "<Keyboard>/y",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -93,7 +93,7 @@
                 {
                     "name": "",
                     "id": "41c7e2f7-1d15-46da-b1a7-1d2c3b4c80d7",
-                    "path": "<Keyboard>/numpad3",
+                    "path": "<Keyboard>/u",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -104,7 +104,7 @@
                 {
                     "name": "",
                     "id": "16cffae8-00a9-4ad3-b0d9-1f6d3a980511",
-                    "path": "<Keyboard>/numpad4",
+                    "path": "<Keyboard>/i",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -115,7 +115,7 @@
                 {
                     "name": "",
                     "id": "0332dd24-6611-4821-b8b0-a87480ff46d4",
-                    "path": "<Keyboard>/numpad5",
+                    "path": "<Keyboard>/o",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -126,7 +126,7 @@
                 {
                     "name": "",
                     "id": "1d5f4b57-9fba-40f0-b8fa-5ee54d040923",
-                    "path": "<Keyboard>/numpad6",
+                    "path": "<Keyboard>/p",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

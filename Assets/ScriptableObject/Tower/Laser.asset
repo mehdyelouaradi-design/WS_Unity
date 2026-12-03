@@ -17,4 +17,4 @@ MonoBehaviour:
   _Damage: 0.2
   _FireRate: 7
   _Range: 6
-  _Tower_cost: 0
+  _Tower_cost: 2
