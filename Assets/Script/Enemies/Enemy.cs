@@ -8,14 +8,14 @@ using UnityEngine.UI;
     [RequireComponent(typeof(WayPointFollower))]
     public class Enemy : MonoBehaviour
     {
-        #region SerializeFields
+       
         [SerializeField] private Enm_Data _enemyData;
 
         [Header("UI")]
         [SerializeField] private Image _healthBarImage;
-    #endregion
+   
     
-        // Health
+     
         private float _currentHealthPoint = 0;
         
         private WayPointFollower _wayPointFollower;
