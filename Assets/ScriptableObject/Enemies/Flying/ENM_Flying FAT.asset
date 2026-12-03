@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 24cb2b23ad721f44290736a9654aa6f2, type: 3}
-  m_Name: Default_Enemy
-  m_EditorClassIdentifier: Assembly-CSharp::Enm_Data
-  Enemy_name: 
-  Enemy_description: ' '
-  Health: 5
-  Speed: 10
-  Damage: 1
-  Gold_Drop: 1
-  DistanceToStop: 0.1
+  m_Name: ENM_Flying FAT
+  m_EditorClassIdentifier: Assembly-CSharp::GS.EnemyData
+  Enemy_name: Flying
+  Enemy_description: 
+  Health: 150
+  Speed: 0.5
+  Damage: 0
+  Gold_Drop: 0
+  DistanceToStop: 0.7
