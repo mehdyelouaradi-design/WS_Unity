@@ -23,7 +23,6 @@ public class TowerPlacement : MonoBehaviour
     private Dictionary<Vector3Int, GameObject> occupiedCells = new Dictionary<Vector3Int, GameObject>();
     private GameObject Tower;
     private bool canSell;
-    private bool currencyTower;
     private RessourceManager _Ressource;
 
     private GameObject towerCovered;
