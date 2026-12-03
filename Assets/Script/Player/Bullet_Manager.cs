@@ -65,7 +65,6 @@ public class Bullet_Manager : MonoBehaviour
             startDistance = GetArcLength();
         else
             startDistance = Vector3.Distance(startPos, lastTargetPos);
-        print(target);
     }
     void Update()
     {

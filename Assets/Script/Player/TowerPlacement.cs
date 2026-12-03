@@ -13,8 +13,10 @@ public class TowerPlacement : MonoBehaviour
     [SerializeField] private GameObject[] TowerPrefab;
     [SerializeField] private GameObject[] GhostPrefab;
     [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private LayerMask playerLayer;
     [SerializeField] private GridDisplay gridDisplay;
 
+    private Upgrade_Tower upgrade_Tower;
     private Color green = new Color(0f, 1f, 0f, 0.9f);
     private Color red = new Color(1f, 0f, 0f, 0.9f);
     private GameObject GhostTower;
@@ -31,7 +33,6 @@ public class TowerPlacement : MonoBehaviour
     {
         cam = Camera.main;
         _Ressource = FindFirstObjectByType<RessourceManager>();
-        print(_Ressource._ConcreteNumber);
     }
 
     void Update()
@@ -40,12 +41,17 @@ public class TowerPlacement : MonoBehaviour
         {
             CancelPlacement();
             LeaveSellMode();
+            if(upgrade_Tower)
+                upgrade_Tower.CloseUpgradePannel();
             return;
         }
 
         Vector2 mousePosition = Mouse.current.position.ReadValue();
         Ray ray = cam.ScreenPointToRay(mousePosition);
-        if (Physics.Raycast(ray, out RaycastHit hit, 1000f, groundLayer))
+
+        LayerMask mask = GhostTower == null ? groundLayer | playerLayer : groundLayer;
+
+        if (Physics.Raycast(ray, out RaycastHit hit, 1000f, mask))
         {
 
             Vector3Int gridPosition = grid.WorldToCell(hit.point);
@@ -53,6 +59,15 @@ public class TowerPlacement : MonoBehaviour
             bool NotOccupied = !occupiedCells.TryGetValue(gridPosition, out GameObject obj);
             bool clicked = Mouse.current.leftButton.wasPressedThisFrame
                        && !EventSystem.current.IsPointerOverGameObject();
+            foreach (var getTower in occupiedCells)
+            {
+                if (hit.collider.transform.IsChildOf(getTower.Value.transform))
+                {
+                    gridPosition = getTower.Key;
+                    obj = getTower.Value;
+                    break;
+                }
+            }
             if (canSell)
             { 
                 SetTowerColor(obj);
@@ -60,8 +75,23 @@ public class TowerPlacement : MonoBehaviour
                 {
                     SellTower(gridPosition);
                 }
+                return;
             }
-            if (GhostTower == null) return;
+            else if (GhostTower == null)
+            {
+                
+                if (clicked) 
+                {
+                    if (upgrade_Tower) upgrade_Tower.CloseUpgradePannel();
+                    upgrade_Tower = obj != null ? obj.GetComponentInChildren<Upgrade_Tower>() : null;
+
+                    Debug.Log($"Script trouvé : {upgrade_Tower}");
+
+                    if (upgrade_Tower) upgrade_Tower.Select(obj);
+                }
+                return;
+            }
+            
 
             Vector3 cellCenter = grid.GetCellCenterWorld(gridPosition);
             cellCenter.y = hit.point.y;
@@ -93,7 +123,6 @@ public class TowerPlacement : MonoBehaviour
     public void PlaceTower(int index, Vector3 Pos)
     {
         GetTowerCost cost = GhostTower.GetComponent<GetTowerCost>();
-        print(cost._towerCost);
         if (_Ressource._ConcreteNumber >= cost._towerCost)
         {
             Tower = Instantiate(TowerPrefab[index], Pos, Quaternion.identity);
@@ -107,6 +136,7 @@ public class TowerPlacement : MonoBehaviour
     {
         if (GhostTower != null) Destroy(GhostTower);
         GhostTower = null;
+        if (upgrade_Tower) upgrade_Tower.CloseUpgradePannel();
         gridDisplay.DisableGrid();
     }
     public void SetGhostColor(Vector3Int ghostPos)
@@ -130,7 +160,6 @@ public class TowerPlacement : MonoBehaviour
     }
     public void SellMode()
     {
-        
         CancelPlacement();
         gridDisplay.EnableGrid();
         canSell = true;
