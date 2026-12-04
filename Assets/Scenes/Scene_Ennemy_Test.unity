@@ -1193,7 +1193,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 622845445873654174, guid: c8f811dfd5f85b749a68695a30b04087, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -10.23676
+      value: -9.98676
       objectReference: {fileID: 0}
     - target: {fileID: 622845445873654174, guid: c8f811dfd5f85b749a68695a30b04087, type: 3}
       propertyPath: m_LocalRotation.w
@@ -5875,7 +5875,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
   _path:
   - {fileID: 1330831798}
-  _wave: {fileID: 11400000, guid: 778d3e29f7c8c664f834cbce42c5ef34, type: 2}
+  _waves:
+  - {fileID: 11400000, guid: 778d3e29f7c8c664f834cbce42c5ef34, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  _timeBetweenWaves: 3
 --- !u!4 &495586176
 Transform:
   m_ObjectHideFlags: 0
@@ -19380,7 +19383,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
   _path:
   - {fileID: 349946989}
-  _wave: {fileID: 11400000, guid: 8f1245b431d8c1a459f040373dc9b675, type: 2}
+  _waves: []
+  _timeBetweenWaves: 3
 --- !u!4 &1598875470
 Transform:
   m_ObjectHideFlags: 0
@@ -24832,7 +24836,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 622845445873654174, guid: c8f811dfd5f85b749a68695a30b04087, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -10.236759
+      value: -9.98676
       objectReference: {fileID: 0}
     - target: {fileID: 622845445873654174, guid: c8f811dfd5f85b749a68695a30b04087, type: 3}
       propertyPath: m_LocalRotation.w
