@@ -1,7 +1,18 @@
 //AINE Noe
-using UnityEngine;
+using NUnit.Framework;
+using System.Collections.Generic;
 using TMPro;
+using UnityEngine;
 using UnityEngine.InputSystem;
+
+public enum RessourceType { Concrete, Moxite, Pratanix, Plaxtaphore, Corbanium, Phymbonium }
+
+[System.Serializable]
+public class RessourceCost
+{
+    public RessourceType type;  
+    [Min(0)] public float amount;
+}
 
 public class RessourceManager : MonoBehaviour
 {
@@ -40,7 +51,7 @@ public class RessourceManager : MonoBehaviour
         _PhymboniumValue.text = _PhymboniumNumber.ToString();
     }
 
-    void ConcreteModification(float _ConcreteModification)
+  /*  void ConcreteModification(float _ConcreteModification)
     {
         _ConcreteNumber += _ConcreteModification;
         _ConcreteValue.text = _ConcreteNumber.ToString();
@@ -74,42 +85,91 @@ public class RessourceManager : MonoBehaviour
     {
         _PhymboniumNumber += _PhymboniumModification;
         _PhymboniumValue.text = _PhymboniumNumber.ToString();
+    }*/
+
+    public float GetRessourcestAmount(RessourceType type)
+    {
+        switch (type)
+        {
+            case RessourceType.Concrete: return _ConcreteNumber;
+            case RessourceType.Moxite: return _MoxiteNumber;
+            case RessourceType.Pratanix: return _PratanixNumber;
+            case RessourceType.Plaxtaphore: return _PlaxtaphoreNumber;
+            case RessourceType.Corbanium: return _CorbaniumNumber;
+            case RessourceType.Phymbonium: return _PhymboniumNumber;
+            default: return 0;
+        }
+    }
+    public void Modify(RessourceType type, float value)
+    {
+        switch (type)
+        {
+            case RessourceType.Concrete: _ConcreteNumber += value; break;
+            case RessourceType.Moxite: _MoxiteNumber += value; break;
+            case RessourceType.Pratanix: _PratanixNumber += value; break;
+            case RessourceType.Plaxtaphore: _PlaxtaphoreNumber += value; break;
+            case RessourceType.Corbanium: _CorbaniumNumber += value; break;
+            case RessourceType.Phymbonium: _PhymboniumNumber += value; break;
+                
+        }
+        UpdateUI();
+    }
+
+    public void UpdateUI()
+    {
+        _ConcreteValue.text = _ConcreteNumber.ToString();
+        _MoxiteValue.text = _MoxiteNumber.ToString();
+        _PratanixValue.text = _PratanixNumber.ToString();
+        _PlaxtaphoreValue.text = _PlaxtaphoreNumber.ToString();
+        _CorbaniumValue.text = _CorbaniumNumber.ToString();
+        _PhymboniumValue.text = _PhymboniumNumber.ToString();
+        
+    }
+    public bool TrySpend(List<RessourceCost> costs)
+    {
+        foreach (RessourceCost c in costs)
+            if (GetRessourcestAmount(c.type) < c.amount) return false;
+
+        foreach (RessourceCost c in costs)
+            Modify(c.type, -c.amount);  
+        return true;
     }
 
     //CheatCode
     public void OnAddConcrete()
     {
         _ConcreteNumber += _CheatCodeRessourcesNumber;
-        _ConcreteValue.text = _ConcreteNumber.ToString();
+        UpdateUI();
+
     }
 
     public void OnAddMoxite()
     {
         _MoxiteNumber += _CheatCodeRessourcesNumber;
-        _MoxiteValue.text = _MoxiteNumber.ToString();
+        UpdateUI();
     }
 
     public void OnAddPratanix()
     {
         _PratanixNumber += _CheatCodeRessourcesNumber;
-        _PratanixValue.text = _PratanixNumber.ToString();
+        UpdateUI();
     }
 
     public void OnAddPlaxtaphore()
     {
         _PlaxtaphoreNumber += _CheatCodeRessourcesNumber;
-        _PlaxtaphoreValue.text = _PlaxtaphoreNumber.ToString();
+        UpdateUI();
     }
-
+     
     public void OnAddCorbanium()
     {
         _CorbaniumNumber += _CheatCodeRessourcesNumber;
-        _CorbaniumValue.text = _CorbaniumNumber.ToString();
+        UpdateUI();
     }
 
     public void OnAddPhymbonium()
     {
         _PhymboniumNumber += _CheatCodeRessourcesNumber;
-        _PhymboniumValue.text = _PhymboniumNumber.ToString();
+        UpdateUI();
     }
 }

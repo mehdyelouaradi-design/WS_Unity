@@ -45,7 +45,6 @@ public class Bullet_Manager : MonoBehaviour
         tower = GetComponentInParent<Tower>();
         towerRange = GetComponentInParent<SphereCollider>();
         damage = tower._Damage;
-        print(tower.gameObject.name + "fait " + damage);
         if(Laser)
         {
             Vector3 s = towerRange.transform.lossyScale;

@@ -1,6 +1,7 @@
 //Mehdy ELOUARADI
 
 using System.Collections.Generic;
+using System.Resources;
 using System.Runtime.InteropServices.WindowsRuntime;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -85,7 +86,6 @@ public class TowerPlacement : MonoBehaviour
                     if (upgrade_Tower) upgrade_Tower.CloseUpgradePannel();
                     upgrade_Tower = obj != null ? obj.GetComponentInChildren<Upgrade_Tower>() : null;
 
-                    Debug.Log($"Script trouvé : {upgrade_Tower}");
 
                     if (upgrade_Tower) upgrade_Tower.Select(obj);
                 }
@@ -122,15 +122,18 @@ public class TowerPlacement : MonoBehaviour
     }
     public void PlaceTower(int index, Vector3 Pos)
     {
-        GetTowerCost cost = GhostTower.GetComponent<GetTowerCost>();
-        if (_Ressource._ConcreteNumber >= cost._towerCost)
+        GetTowerCost cost = GhostPrefab[index].GetComponentInChildren<GetTowerCost>(true);
+
+        if (cost == null) return;
+
+        if (!_Ressource.TrySpend(cost.Costs))
         {
-            Tower = Instantiate(TowerPrefab[index], Pos, Quaternion.identity);
-            GameObject.FindWithTag("RessourceManager").SendMessage("ConcreteModification", - cost._towerCost);
-            CancelPlacement();
+            print("baaah t'es brock");
+            return;
         }
-        else
-            print("pas assez de sous");
+        
+        Tower = Instantiate(TowerPrefab[index], Pos, Quaternion.identity);
+        CancelPlacement();
     }
     public void CancelPlacement()
     {
@@ -153,7 +156,7 @@ public class TowerPlacement : MonoBehaviour
 
         GameObject.FindWithTag("RessourceManager").SendMessage("ConcreteModification", gain);
 
-        SetTowerColor(null);
+        
         Destroy(occupiedCells[towerPos]);
         occupiedCells.Remove(towerPos);
         LeaveSellMode();

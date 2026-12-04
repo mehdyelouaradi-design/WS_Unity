@@ -42,7 +42,6 @@ using UnityEngine.UI;
 
         public virtual void TakeDamage(float damage)
         {
-        Debug.Log($"{name} prend {damage} dégâts, vie restante : {_currentHealthPoint - damage}");
         _currentHealthPoint -= damage;
             
             UpdateHealthBarUI();

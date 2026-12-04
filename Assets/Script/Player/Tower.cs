@@ -13,19 +13,23 @@ public class Tower : MonoBehaviour
     [SerializeField] private GameObject _bullet;
     [SerializeField] private Transform _TowerMuzzle;
     [SerializeField] private bool currencyTower;
-    [HideInInspector] public int _TowerCost;
-    private SphereCollider Range;
-    private float _fireRate;
-    [HideInInspector] public float _Damage;
-    private float _range;
+    
     private Coroutine shootRoutine;
     private List<Transform> _enemies = new List<Transform>();
     private Transform target;
-    
+    private Upgrade_Tower upgradeTower;
+    private GameObject selectedTower;
 
+    [Header("Tower Stats")]
+    [HideInInspector] public int _TowerCost;
+    [HideInInspector] public SphereCollider Range;
+    [HideInInspector] public float _fireRate;
+    [HideInInspector] public float _Damage;
+    [HideInInspector] public float _range;
 
     void Start()
     {
+        upgradeTower = GetComponent<Upgrade_Tower>();
         _fireRate = _towerData.FireRate;
         _range = _towerData.Range;
         _Damage = _towerData.Damage;
@@ -103,5 +107,14 @@ public class Tower : MonoBehaviour
         }
         shootRoutine = null;
         target = null;
+    }
+    public void ApplyUpgradeDefenseStats(UpgradeData up)
+    {
+        Range.radius = up.range;
+        _Damage = up.damage;
+        _fireRate = up.fireRate;
+
+        print(gameObject.name + " " + _Damage);
+        
     }
 }

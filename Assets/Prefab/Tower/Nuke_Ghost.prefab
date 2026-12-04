@@ -45,8 +45,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd21b5c2ac1c870499b4e5646ebb5af5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GetTowerCost
-  TowerData: {fileID: 11400000, guid: 15da6faf033d5954691bfdcbd06e852f, type: 2}
-  _towerCost: 0
+  costs:
+  - type: 0
+    amount: 25
+  - type: 1
+    amount: 10
 --- !u!1 &6207547328716033366
 GameObject:
   m_ObjectHideFlags: 0
