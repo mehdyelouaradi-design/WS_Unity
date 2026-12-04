@@ -35,6 +35,7 @@ Transform:
   m_Children:
   - {fileID: 2850899524205438828}
   - {fileID: 7141818201690577474}
+  - {fileID: 2884277650366108648}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &3867932331177466614
@@ -298,7 +299,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: -90, y: 90, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 1.24}
+  m_AnchoredPosition: {x: 0, y: 2}
   m_SizeDelta: {x: 3.5, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &870751878420058256
@@ -395,7 +396,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7301895317469764998}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -437,3 +438,65 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1001 &3426599678510560259
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5761681848090278228}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: a7d51947964eb11499fe938816b8d07e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.02866
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a7d51947964eb11499fe938816b8d07e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.0268022
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a7d51947964eb11499fe938816b8d07e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.00224
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a7d51947964eb11499fe938816b8d07e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.10469026
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a7d51947964eb11499fe938816b8d07e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.10469021
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a7d51947964eb11499fe938816b8d07e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.69931394
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a7d51947964eb11499fe938816b8d07e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.69931394
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a7d51947964eb11499fe938816b8d07e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a7d51947964eb11499fe938816b8d07e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a7d51947964eb11499fe938816b8d07e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a7d51947964eb11499fe938816b8d07e, type: 3}
+      propertyPath: m_Name
+      value: SM_FastWalking_Blockout_V1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a7d51947964eb11499fe938816b8d07e, type: 3}
+--- !u!4 &2884277650366108648 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a7d51947964eb11499fe938816b8d07e, type: 3}
+  m_PrefabInstance: {fileID: 3426599678510560259}
+  m_PrefabAsset: {fileID: 0}

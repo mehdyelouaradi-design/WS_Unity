@@ -5878,6 +5878,19 @@ MonoBehaviour:
   _waves:
   - {fileID: 11400000, guid: 778d3e29f7c8c664f834cbce42c5ef34, type: 2}
   - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
   _timeBetweenWaves: 3
 --- !u!4 &495586176
 Transform:
