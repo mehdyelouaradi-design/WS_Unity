@@ -3,8 +3,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-
-
     [RequireComponent(typeof(WayPointFollower))]
     public class Enemy : MonoBehaviour
     {
@@ -14,16 +12,9 @@ using UnityEngine.UI;
         [Header("UI")]
         [SerializeField] private Image _healthBarImage;
 
-
-
-   
-  
-     
         private float _currentHealthPoint = 0;
         
         private WayPointFollower _wayPointFollower;
-
-    
 
         private void Awake()
         {
@@ -65,8 +56,6 @@ using UnityEngine.UI;
 
             Destroy(gameObject);
         }
-    
-
 
 }
 
