@@ -1,41 +1,88 @@
+
+//COUSIN Pierre
+
+using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem.HID;
 
+public class EnemyManager : MonoBehaviour
+{
+    [Header("Path")]
+    [SerializeField] private WaypointPath[] _path;
 
-    public class EnemyManager : MonoBehaviour
+    [Header("Waves")]
+    [Tooltip("Waves are played in order: WaveData01, WaveData02...")]
+    [SerializeField] private WaveData[] _waves;
+    [SerializeField] private float _timeBetweenWaves = 3f;
+
+    public int CurrentWaveNumber { get; private set; }   
+    public int EnemiesAlive { get; private set; }
+
+    
+    public event Action<int> OnWaveStarted;     
+    public event Action<int> OnWaveCleared;     
+    public event Action OnAllWavesCompleted;
+
+    private void Start()
     {
-        [Header("Path")]
-        [SerializeField] private WaypointPath[] _path;
+        StartCoroutine(WavesCoroutine());
+    }
 
-        [Header("Wave")]
-        [SerializeField] private WaveData _wave;
-
-       
-
-        private void Start()
+    private IEnumerator WavesCoroutine()
+    {
+        for (int i = 0; i < _waves.Length; i++)
         {
-            StartCoroutine(SpawnEnemiesCoroutine());
+            if (_waves[i] == null) continue;
+
+            CurrentWaveNumber = i + 1;
+            OnWaveStarted?.Invoke(CurrentWaveNumber);
+            Debug.Log($"Wave {CurrentWaveNumber} : {_waves[i].NumberEnemyToSpawn} enemies");
+
+            
+            yield return StartCoroutine(SpawnEnemiesCoroutine(_waves[i]));
+
+            
+            yield return new WaitUntil(() => EnemiesAlive <= 0);
+
+            OnWaveCleared?.Invoke(CurrentWaveNumber);
+            Debug.Log($"Wave {CurrentWaveNumber} cleared!");
+
+            
+            if (i < _waves.Length - 1)
+                yield return new WaitForSeconds(_timeBetweenWaves);
         }
 
-        private IEnumerator SpawnEnemiesCoroutine()
+        OnAllWavesCompleted?.Invoke();
+        Debug.Log("All waves completed!");
+    }
+
+    private IEnumerator SpawnEnemiesCoroutine(WaveData wave)
+    {
+        for (int i = 0; i < wave.NumberEnemyToSpawn; i++)
         {
-            for (int i = 0; i < _wave.NumberEnemyToSpawn; i++)
-            {
-                // Spawn enemy
-                GameObject instanceEnemy = Instantiate(_wave.PrefabToSpawn[i], Vector3.zero, Quaternion.identity);
-                Enemy enemy = instanceEnemy.GetComponent<Enemy>();
+            GameObject prefab = wave.PrefabToSpawn[i];
+            if (prefab == null) continue;
 
-                // Set random path
-                int randomIndex = Random.Range(0, _path.Length);
-                enemy.SetPath(_path[randomIndex]);
+            
+            GameObject instanceEnemy = Instantiate(prefab, Vector3.zero, Quaternion.identity);
+            Enemy enemy = instanceEnemy.GetComponent<Enemy>();
 
+            
+            int randomIndex = UnityEngine.Random.Range(0, _path.Length);
+            enemy.SetPath(_path[randomIndex]);
 
-            yield return new WaitForSeconds(_wave.SpawnIntervalInSeconds);
-            }
+            
+            WaveEnemy tracker = instanceEnemy.GetComponent<WaveEnemy>();
+            if (tracker == null) tracker = instanceEnemy.AddComponent<WaveEnemy>();
+            tracker.Init(this);
+            EnemiesAlive++;
 
-
+            yield return new WaitForSeconds(wave.SpawnIntervalInSeconds);
         }
+    }
 
+    public void NotifyEnemyDied()
+    {
+        EnemiesAlive = Mathf.Max(0, EnemiesAlive - 1);
+    }
 }
-

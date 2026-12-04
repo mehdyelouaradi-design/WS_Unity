@@ -1193,7 +1193,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 622845445873654174, guid: c8f811dfd5f85b749a68695a30b04087, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -10.23676
+      value: -9.98676
       objectReference: {fileID: 0}
     - target: {fileID: 622845445873654174, guid: c8f811dfd5f85b749a68695a30b04087, type: 3}
       propertyPath: m_LocalRotation.w
@@ -5875,7 +5875,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
   _path:
   - {fileID: 1330831798}
-  _wave: {fileID: 11400000, guid: 778d3e29f7c8c664f834cbce42c5ef34, type: 2}
+  _waves:
+  - {fileID: 11400000, guid: 778d3e29f7c8c664f834cbce42c5ef34, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
+  _timeBetweenWaves: 3
 --- !u!4 &495586176
 Transform:
   m_ObjectHideFlags: 0
@@ -10950,7 +10966,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 90
+  field of view: 25
   orthographic: 0
   orthographic size: 28.87
   m_Depth: -1
@@ -10976,8 +10992,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 767133586}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.5, y: -0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: 7.25, y: 25.5, z: 1.25}
+  m_LocalRotation: {x: 0.35355353, y: -0.35355365, z: 0.14644675, w: 0.85355324}
+  m_LocalPosition: {x: 50.18, y: 57.41, z: -41.35}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -17865,7 +17881,7 @@ Transform:
   m_GameObject: {fileID: 1495669833}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.884328, y: -0.2468183, z: -2.0893822}
+  m_LocalPosition: {x: -4.884328, y: -0.2468183, z: -2.0000005}
   m_LocalScale: {x: 0.32863, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19380,7 +19396,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
   _path:
   - {fileID: 349946989}
-  _wave: {fileID: 11400000, guid: 8f1245b431d8c1a459f040373dc9b675, type: 2}
+  _waves: []
+  _timeBetweenWaves: 3
 --- !u!4 &1598875470
 Transform:
   m_ObjectHideFlags: 0
@@ -24832,7 +24849,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 622845445873654174, guid: c8f811dfd5f85b749a68695a30b04087, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -10.236759
+      value: -9.98676
       objectReference: {fileID: 0}
     - target: {fileID: 622845445873654174, guid: c8f811dfd5f85b749a68695a30b04087, type: 3}
       propertyPath: m_LocalRotation.w
