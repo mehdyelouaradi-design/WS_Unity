@@ -171,8 +171,11 @@ MonoBehaviour:
   _bullet: {fileID: 900309568606943393, guid: 943efdfeba9374d48a0cecef861cf744, type: 3}
   _TowerMuzzle: {fileID: 1922682897644838575}
   currencyTower: 0
-  _TowerCost: 0
+  Range: {fileID: 0}
+  _fireRate: 0
   _Damage: 0
+  _range: 0
+  _ressourcesDrain: 0
 --- !u!135 &8409861212234824965
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -206,7 +209,49 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2b4519c8c90cca498cfb398cc96f1bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Upgrade_Tower
+  upgradesStatsLevel:
+  - range: 5
+    fireRate: 1
+    upCosts:
+    - type: 0
+      amount: 50
+  - range: 7
+    fireRate: 2
+    upCosts:
+    - type: 0
+      amount: 50
+  - range: 7
+    fireRate: 4
+    upCosts:
+    - type: 0
+      amount: 50
+  - range: 7
+    fireRate: 2
+    upCosts:
+    - type: 0
+      amount: 50
+  upgradesRessourcesLevel:
+  - RessourceDrain: 0.5
+    upCosts:
+    - type: 0
+      amount: 50
+  - RessourceDrain: 10
+    upCosts:
+    - type: 0
+      amount: 50
+  - RessourceDrain: 10
+    upCosts:
+    - type: 0
+      amount: 50
+  - RessourceDrain: 10
+    upCosts:
+    - type: 0
+      amount: 50
   upgradePanel: {fileID: 5651156713123647964}
+  CurrentLevel: 0
+  MaxLevel: 5
+  gainDamage: 1.2
+  lossDamage: 0.9
 --- !u!1 &2162714462431862198
 GameObject:
   m_ObjectHideFlags: 0
@@ -656,7 +701,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 6922901284626580456}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8175196073944049093}
+        m_TargetAssemblyTypeName: Upgrade_Tower, Assembly-CSharp
+        m_MethodName: UpgradeRessourcesDrain
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &6250669623716713435
 GameObject:
   m_ObjectHideFlags: 0
@@ -968,7 +1025,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2034755448662456550}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8175196073944049093}
+        m_TargetAssemblyTypeName: Upgrade_Tower, Assembly-CSharp
+        m_MethodName: UpgradeDefenseStats
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &3267114394540609252
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1059,7 +1128,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: a32d397f2228a0c4b94d3ad595e96c70, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2012134458023669475, guid: a32d397f2228a0c4b94d3ad595e96c70, type: 3}
       propertyPath: m_Layer

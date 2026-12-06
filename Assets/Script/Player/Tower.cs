@@ -21,19 +21,18 @@ public class Tower : MonoBehaviour
     private GameObject selectedTower;
 
     [Header("Tower Stats")]
-    [HideInInspector] public int _TowerCost;
     [HideInInspector] public SphereCollider Range;
     [HideInInspector] public float _fireRate;
     [HideInInspector] public float _Damage;
     [HideInInspector] public float _range;
-
+    [HideInInspector] public float _ressourcesDrain;
     void Start()
     {
         upgradeTower = GetComponent<Upgrade_Tower>();
         _fireRate = _towerData.FireRate;
         _range = _towerData.Range;
         _Damage = _towerData.Damage;
-        _TowerCost = _towerData.TowerCost;
+        _ressourcesDrain = _towerData.RessourcesDrain;
         if (!currencyTower) 
         { 
             Range = GetComponent<SphereCollider>();
@@ -49,9 +48,12 @@ public class Tower : MonoBehaviour
     public void OnTriggerEnter(Collider other)
     {
         if (currencyTower) return;
-            if (other.gameObject.tag != "Ennemis") return;
+
+        if (other.gameObject.tag != "Ennemis") return;
+
         if (!_enemies.Contains(other.transform))
             _enemies.Add(other.transform);
+
         if(shootRoutine == null)
             shootRoutine = StartCoroutine(Shoot());
     }
@@ -108,13 +110,26 @@ public class Tower : MonoBehaviour
         shootRoutine = null;
         target = null;
     }
+    public void DrainCurrency(RessourceManager currency)
+    {
+
+    }
     public void ApplyUpgradeDefenseStats(UpgradeData up)
     {
         Range.radius = up.range;
-        _Damage = up.damage;
+        _Damage *= upgradeTower.gainDamage;
         _fireRate = up.fireRate;
 
+        print("fire " + _fireRate);
         print(gameObject.name + " " + _Damage);
         
+    }
+    public void ApplyRessourcesUpgrade(UpgradeRessourceDrain up)
+    {
+        _Damage *= upgradeTower.lossDamage;
+        
+        _ressourcesDrain = up.RessourceDrain;
+        print(gameObject.name + " " + _Damage);
+
     }
 }

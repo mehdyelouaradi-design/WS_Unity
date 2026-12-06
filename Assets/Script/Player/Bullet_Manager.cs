@@ -24,6 +24,7 @@ public class Bullet_Manager : MonoBehaviour
     [SerializeField]private float LaserSpeed;
 
     [HideInInspector] public float damage;
+    private float RessourcesDrain;
     private float LaserRange;
     private SphereCollider towerRange;
     private float laserTimer;
@@ -37,14 +38,17 @@ public class Bullet_Manager : MonoBehaviour
     private float startDistance;
     private float progress;
     private Vector3 startScale;
+    private RessourceManager ressourceManager;
 
     private Tower tower;
 
     private void Start()
     {
+        ressourceManager = FindFirstObjectByType<RessourceManager>();
         tower = GetComponentInParent<Tower>();
         towerRange = GetComponentInParent<SphereCollider>();
         damage = tower._Damage;
+        RessourcesDrain = tower._ressourcesDrain;
         if(Laser)
         {
             Vector3 s = towerRange.transform.lossyScale;
@@ -143,7 +147,11 @@ public class Bullet_Manager : MonoBehaviour
     {
         Enemy e = enemy.GetComponent<Enemy>();
         if (e != null)
+        {
             e.TakeDamage(Mathf.RoundToInt(damage));
+            ressourceManager.Modify(e.type, RessourcesDrain);
+        }
+          
     }
     private float GetArcLength()
     {

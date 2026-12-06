@@ -17,6 +17,7 @@ public class TowerPlacement : MonoBehaviour
     [SerializeField] private LayerMask playerLayer;
     [SerializeField] private GridDisplay gridDisplay;
 
+    
     private Upgrade_Tower upgrade_Tower;
     private Color green = new Color(0f, 1f, 0f, 0.9f);
     private Color red = new Color(1f, 0f, 0f, 0.9f);
@@ -27,7 +28,7 @@ public class TowerPlacement : MonoBehaviour
     private GameObject Tower;
     private bool canSell;
     private RessourceManager _Ressource;
-
+    private Dictionary<Vector3Int, List<RessourceCost>> paidCosts = new Dictionary<Vector3Int, List<RessourceCost>>();
     private GameObject towerCovered;
 
     void Start()
@@ -104,7 +105,12 @@ public class TowerPlacement : MonoBehaviour
                 Tower = null;
                 PlaceTower(selectedIndex, cellCenter);
                 if(Tower != null)
+                {
                     occupiedCells.Add(gridPosition, Tower);
+                    GetTowerCost cost = GhostPrefab[selectedIndex].GetComponentInChildren<GetTowerCost>(true);
+                    paidCosts[gridPosition] = cost.Costs;
+                }
+                    
             }
           
         }
@@ -150,13 +156,19 @@ public class TowerPlacement : MonoBehaviour
     public void SellTower(Vector3Int towerPos)
     {
         if (!occupiedCells.TryGetValue(towerPos, out GameObject tower)) return;
-        Tower data = tower.GetComponentInChildren<Tower>();
+        if(paidCosts.TryGetValue(towerPos, out List<RessourceCost> costs))
+        {
+            foreach(RessourceCost cost in costs)
+            {
+                RessourceType type = cost.type;
+                float amount = cost.amount;
 
-        int gain = Mathf.RoundToInt(data._TowerCost * 0.4f);
+                int gain = Mathf.FloorToInt(amount * 0.4f);
+                _Ressource.Modify(type, gain);
+            }
+            paidCosts.Remove(towerPos);
+        }
 
-        GameObject.FindWithTag("RessourceManager").SendMessage("ConcreteModification", gain);
-
-        
         Destroy(occupiedCells[towerPos]);
         occupiedCells.Remove(towerPos);
         LeaveSellMode();

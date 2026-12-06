@@ -1,4 +1,5 @@
 //COUSIN Pierre
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -6,7 +7,9 @@ using UnityEngine.UI;
     [RequireComponent(typeof(WayPointFollower))]
     public class Enemy : MonoBehaviour
     {
-       
+        public RessourceType type;
+
+
         [SerializeField] private Enm_Data _enemyData;
 
         [Header("UI")]
@@ -18,7 +21,7 @@ using UnityEngine.UI;
 
         private void Awake()
         {
-           _currentHealthPoint = _enemyData.Health;
+            _currentHealthPoint = _enemyData.Health;
             _wayPointFollower = GetComponent<WayPointFollower>();
             
             _wayPointFollower.SetEnemyData(_enemyData);

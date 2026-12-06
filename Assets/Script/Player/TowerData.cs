@@ -20,8 +20,10 @@ public class TowerData : ScriptableObject
 
     [SerializeField] private int   _Tower_cost;
 
+    [SerializeField] private float _RessourcesDrain;
     public float Damage => _Damage;
     public float FireRate => _FireRate;
     public float Range => _Range;
     public int TowerCost => _Tower_cost;
+    public float RessourcesDrain => _RessourcesDrain;
 }

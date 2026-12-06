@@ -51,41 +51,6 @@ public class RessourceManager : MonoBehaviour
         _PhymboniumValue.text = _PhymboniumNumber.ToString();
     }
 
-  /*  void ConcreteModification(float _ConcreteModification)
-    {
-        _ConcreteNumber += _ConcreteModification;
-        _ConcreteValue.text = _ConcreteNumber.ToString();
-    }
-
-    void MoxiteModification(float _MoxiteModification)
-    {
-        _MoxiteNumber += _MoxiteModification;
-        _MoxiteValue.text = _MoxiteNumber.ToString();
-    }
-
-    void PratanixModification(float _PratanixModification)
-    {
-        _PratanixNumber += _PratanixModification;
-        _PratanixValue.text = _PratanixNumber.ToString();
-    }
-
-    void PlaxtaphoreModification(float _PlaxtaphoreModification)
-    {
-        _PlaxtaphoreNumber += _PlaxtaphoreModification;
-        _PlaxtaphoreValue.text = _PlaxtaphoreNumber.ToString();
-    }
-
-    void CorbaniumModification(float _CorbaniumModification)
-    {
-        _CorbaniumNumber += _CorbaniumModification;
-        _CorbaniumValue.text = _CorbaniumNumber.ToString();
-    }
-
-    void PhymboniumModification(float _PhymboniumModification)
-    {
-        _PhymboniumNumber += _PhymboniumModification;
-        _PhymboniumValue.text = _PhymboniumNumber.ToString();
-    }*/
 
     public float GetRessourcestAmount(RessourceType type)
     {
@@ -117,21 +82,22 @@ public class RessourceManager : MonoBehaviour
 
     public void UpdateUI()
     {
-        _ConcreteValue.text = _ConcreteNumber.ToString();
-        _MoxiteValue.text = _MoxiteNumber.ToString();
-        _PratanixValue.text = _PratanixNumber.ToString();
-        _PlaxtaphoreValue.text = _PlaxtaphoreNumber.ToString();
-        _CorbaniumValue.text = _CorbaniumNumber.ToString();
-        _PhymboniumValue.text = _PhymboniumNumber.ToString();
+        _ConcreteValue.text = ((int)_ConcreteNumber).ToString();
+        _MoxiteValue.text = ((int)_MoxiteNumber).ToString();
+        _PratanixValue.text = ((int)_PratanixNumber).ToString();
+        _PlaxtaphoreValue.text = ((int)_PlaxtaphoreNumber).ToString();
+        _CorbaniumValue.text = ((int)_CorbaniumNumber).ToString();
+        _PhymboniumValue.text = ((int)_PhymboniumNumber).ToString();
         
     }
     public bool TrySpend(List<RessourceCost> costs)
     {
+        print("spend");
         foreach (RessourceCost c in costs)
             if (GetRessourcestAmount(c.type) < c.amount) return false;
 
         foreach (RessourceCost c in costs)
-            Modify(c.type, -c.amount);  
+            Modify(c.type, - c.amount);  
         return true;
     }
 

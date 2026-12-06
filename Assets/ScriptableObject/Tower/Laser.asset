@@ -18,3 +18,4 @@ MonoBehaviour:
   _FireRate: 7
   _Range: 6
   _Tower_cost: 2
+  _RessourcesDrain: 5
