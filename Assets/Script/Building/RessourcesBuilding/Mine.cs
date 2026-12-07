@@ -28,34 +28,7 @@ public class Mine : MonoBehaviour
     IEnumerator RessourceProducton()
     {
         if (_MineLevel > type.Count) _MineLevel = type.Count;
-        switch(_MineLevel)
-        {
-            case 1:
-                print("produit frrrr");
-                _RessourceManager.Modify(type[_MineLevel -1],  _RessourcesValue);
-                break;
-
-            case 2:
-                _RessourceManager.Modify(type[_MineLevel - 1], _RessourcesValue);
-                break;
-
-            case 3:
-                _RessourceManager.Modify(type[_MineLevel - 1], _RessourcesValue);
-                break;
-
-            case 4:
-                _RessourceManager.Modify(type[_MineLevel - 1], _RessourcesValue);
-                break;
-
-            case 5:
-                _RessourceManager.Modify(type[_MineLevel - 1], _RessourcesValue);
-                break;
-
-            case 6:
-                _RessourceManager.Modify(type[_MineLevel - 1], _RessourcesValue);
-                break;
-        }
-
+        _RessourceManager.Modify(type[_MineLevel - 1], _RessourcesValue);
         yield return new WaitForSeconds(_ProductionCD);
         StartCoroutine(RessourceProducton());
     }
