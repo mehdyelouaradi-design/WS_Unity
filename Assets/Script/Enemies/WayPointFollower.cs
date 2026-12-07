@@ -11,15 +11,30 @@ using UnityEngine;
 
         private Enm_Data _enemyData;
 
-        // Waypoints
+        
         private int _nextWayPointIndex;
         private int _waypointCount;
         public int NextWayPointIndex => _nextWayPointIndex;
 
-    
+    [Header("Orientation")]
+    [SerializeField] private Transform _visual;
+    [SerializeField] private float _rotationSpeed = 10f;
+
+    private Quaternion _visualRotationOffset;
+
+
+    private void Awake()
+    {
+        if (_visual != null)
+        {
+            
+            _visualRotationOffset = _visual.localRotation;
+        }
+    }
+
     private void Start()
         {
-            // Set position at path start
+           
             WayPoint firstWayPoint = _waypointPath.GetWayPoint(FIRST_WAYPOINT_INDEX);
             transform.position = firstWayPoint.transform.position;
 
@@ -44,19 +59,14 @@ using UnityEngine;
                 _nextWayPointIndex++;
             }
 
-            // If path is over
+            
             if (_nextWayPointIndex >= _waypointCount)
             {
                 Destroy(this.gameObject);
             }
         }
 
-        private void MoveAtNextWayPoint(Vector3 nextWaypointPosition)
-        {
-            Vector3 direction = nextWaypointPosition - transform.position;
-            Vector3 normalizedDirection = direction.normalized;
-            transform.position += normalizedDirection * (_enemyData.Speed * Time.deltaTime);
-        }
+       
 
         private bool IsAtWaypoint(Vector3 nextWaypointPosition)
         {
@@ -80,5 +90,26 @@ using UnityEngine;
             Vector2 wp = new Vector2(next.x, next.z);
             return Vector2.Distance(self, wp);
         }
+
+    private void MoveAtNextWayPoint(Vector3 nextWaypointPosition)
+    {
+        Vector3 direction = nextWaypointPosition - transform.position;
+        Vector3 normalizedDirection = direction.normalized;
+        transform.position += normalizedDirection * (_enemyData.Speed * Time.deltaTime);
+
+        RotateVisual(direction);
+    }
+
+    private void RotateVisual(Vector3 direction)
+    {
+        if (_visual == null) return;
+
+        direction.y = 0f;
+        if (direction.sqrMagnitude < 0.0001f) return;
+
+        
+        Quaternion targetRotation = Quaternion.LookRotation(direction.normalized, Vector3.up) * _visualRotationOffset;
+        _visual.rotation = Quaternion.Slerp(_visual.rotation, targetRotation, _rotationSpeed * Time.deltaTime);
+    }
 }
 
