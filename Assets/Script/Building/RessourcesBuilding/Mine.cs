@@ -1,56 +1,67 @@
 //AINE Noe
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Mine : MonoBehaviour
 {
     [Tooltip("Level of the mine")]
-    [SerializeField] private int _MineLevel;
+    public int _MineLevel;
 
     [Header("RessourcesBySecond")]
     [Tooltip("Quantity of ressource produce each second")]
-    [SerializeField] private float _RessourcesValue;
+    public float _RessourcesValue;
+    public float _ProductionCD;
+    [Header("Ressource Quality")]
+    public List<RessourceType> type;
 
-    private GameObject _RessourceManager;
+    private RessourceManager _RessourceManager;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         _MineLevel = 1;
-        _RessourceManager = GameObject.FindWithTag("RessourceManager");
+        _RessourceManager = FindFirstObjectByType<RessourceManager>();
         StartCoroutine(RessourceProducton());
     }
 
     IEnumerator RessourceProducton()
     {
+        if (_MineLevel > type.Count) _MineLevel = type.Count;
         switch(_MineLevel)
         {
             case 1:
-                _RessourceManager.SendMessage("ConcreteModification", _RessourcesValue);
+                print("produit frrrr");
+                _RessourceManager.Modify(type[_MineLevel -1],  _RessourcesValue);
                 break;
 
             case 2:
-                _RessourceManager.SendMessage("MoxiteModification", _RessourcesValue);
+                _RessourceManager.Modify(type[_MineLevel - 1], _RessourcesValue);
                 break;
 
             case 3:
-                _RessourceManager.SendMessage("PratanixModification", _RessourcesValue);
+                _RessourceManager.Modify(type[_MineLevel - 1], _RessourcesValue);
                 break;
 
             case 4:
-                _RessourceManager.SendMessage("PlaxtaphoreModification", _RessourcesValue);
+                _RessourceManager.Modify(type[_MineLevel - 1], _RessourcesValue);
                 break;
 
             case 5:
-                _RessourceManager.SendMessage("CorbaniumModification", _RessourcesValue);
+                _RessourceManager.Modify(type[_MineLevel - 1], _RessourcesValue);
                 break;
 
             case 6:
-                _RessourceManager.SendMessage("PhymboniumModification", _RessourcesValue);
+                _RessourceManager.Modify(type[_MineLevel - 1], _RessourcesValue);
                 break;
         }
 
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(_ProductionCD);
         StartCoroutine(RessourceProducton());
+    }
+    public void ApplyUpgrade(UpgradeQuantityCost up)
+    {
+        _RessourcesValue = up.ressourcesValue;
+        print(_RessourcesValue);
     }
 }

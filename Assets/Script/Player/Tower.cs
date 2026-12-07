@@ -117,7 +117,7 @@ public class Tower : MonoBehaviour
     public void ApplyUpgradeDefenseStats(UpgradeData up)
     {
         Range.radius = up.range;
-        _Damage *= upgradeTower.gainDamage;
+        _Damage *= up.gainDamage;
         _fireRate = up.fireRate;
 
         print("fire " + _fireRate);
@@ -126,7 +126,7 @@ public class Tower : MonoBehaviour
     }
     public void ApplyRessourcesUpgrade(UpgradeRessourceDrain up)
     {
-        _Damage *= upgradeTower.lossDamage;
+        _Damage *= up.lossDamage;
         
         _ressourcesDrain = up.RessourceDrain;
         print(gameObject.name + " " + _Damage);

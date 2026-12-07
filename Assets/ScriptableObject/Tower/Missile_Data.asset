@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
   _Tower_name: 
   _Tower_description: 
-  _Damage: 2
+  _Damage: 1
   _FireRate: 0.5
   _Range: 3
   _Tower_cost: 1
