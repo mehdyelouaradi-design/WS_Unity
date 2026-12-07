@@ -85,4 +85,12 @@ public class EnemyManager : MonoBehaviour
     {
         EnemiesAlive = Mathf.Max(0, EnemiesAlive - 1);
     }
-}
+
+    public WaypointPath GetNextPath(WaypointPath current)
+    {
+        int i = Array.IndexOf(_path, current);
+        if (i < 0 || i + 1 >= _path.Length) return null;
+        return _path[i + 1];
+    }
+
+}    

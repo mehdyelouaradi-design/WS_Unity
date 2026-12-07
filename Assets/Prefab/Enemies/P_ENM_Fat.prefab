@@ -116,6 +116,8 @@ MonoBehaviour:
   _waypointPath: {fileID: 0}
   _visual: {fileID: 2410740677602710880}
   _rotationSpeed: 2
+  _canDig: 1
+  _hideWhileDigging: 1
 --- !u!1 &5457168072098850629
 GameObject:
   m_ObjectHideFlags: 0
