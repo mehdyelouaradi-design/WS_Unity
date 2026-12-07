@@ -7,13 +7,16 @@ public class UpgradeData
 {
     public float range;
     public float fireRate;
-    public List<RessourceCost> upCosts = new List<RessourceCost>();
+    public float gainDamage;
+
+    public List<RessourceCost> upStatCosts = new List<RessourceCost>();
 }
 [System.Serializable]
 public class UpgradeRessourceDrain
 {
     public float RessourceDrain;
-    public List<RessourceCost> upCosts = new List<RessourceCost>();
+    public float lossDamage;
+    public List<RessourceCost> upResCosts = new List<RessourceCost>();
 }
 public class Upgrade_Tower : MonoBehaviour
 {
@@ -24,10 +27,7 @@ public class Upgrade_Tower : MonoBehaviour
     [SerializeField] [Min(0)] private int CurrentLevel;
     [SerializeField] int MaxLevel;
 
-    public float gainDamage;
-    public float lossDamage;
-    private UpgradeData UpData;
-    private UpgradeData upCost;
+
     private RessourceManager ressourceManager;
     private Tower selectedTower;
     private Tower TowerToUpgrade;
@@ -64,15 +64,13 @@ public class Upgrade_Tower : MonoBehaviour
             return;
         }
         UpgradeRessourceDrain nextLevel = upgradesRessourcesLevel[ressourceLevel];
-        if (ressourceLevel >= upgradesRessourcesLevel.Count -1) return;
-        if (!ressourceManager.TrySpend(nextLevel.upCosts))
+        if (!ressourceManager.TrySpend(nextLevel.upResCosts))
         {
             print("pas de sous");
             return;
         }
         ressourceLevel++;
         CurrentLevel++;
-        print("ressource level " + ressourceLevel);
         TowerToUpgrade.ApplyRessourcesUpgrade(nextLevel);
     }
 
@@ -85,9 +83,9 @@ public class Upgrade_Tower : MonoBehaviour
             return;
         }
         UpgradeData nextLevel = upgradesStatsLevel[DefenseLevel];
-        if (DefenseLevel >= upgradesStatsLevel.Count -1) return;
+        if (DefenseLevel >= MaxLevel) return;
 
-        if (!ressourceManager.TrySpend(nextLevel.upCosts))
+        if (!ressourceManager.TrySpend(nextLevel.upStatCosts))
         {
             print("pas de sous");
             return;

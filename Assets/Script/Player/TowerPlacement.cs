@@ -19,6 +19,7 @@ public class TowerPlacement : MonoBehaviour
 
     
     private Upgrade_Tower upgrade_Tower;
+    private UpgradeMine upMine;
     private Color green = new Color(0f, 1f, 0f, 0.9f);
     private Color red = new Color(1f, 0f, 0f, 0.9f);
     private GameObject GhostTower;
@@ -85,10 +86,17 @@ public class TowerPlacement : MonoBehaviour
                 if (clicked) 
                 {
                     if (upgrade_Tower) upgrade_Tower.CloseUpgradePannel();
+                    if(upMine) upMine.CloseUpgradePannel();
+
                     upgrade_Tower = obj != null ? obj.GetComponentInChildren<Upgrade_Tower>() : null;
+                    upMine = obj != null ? obj.GetComponentInChildren<UpgradeMine>() : null;
 
-
+                    if (upMine) upMine.Select(obj);
+                    
                     if (upgrade_Tower) upgrade_Tower.Select(obj);
+
+                    
+
                 }
                 return;
             }
