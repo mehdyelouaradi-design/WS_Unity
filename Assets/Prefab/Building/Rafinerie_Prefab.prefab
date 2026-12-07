@@ -387,7 +387,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fdab7a1a046e914f85626949e67dd84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rafinery
-  _RafineryLevel: 0
+  _RafineryLevel: 1
   _RessourcesValue: 1
   _ChangeValue: 3
   _EnrichmenterSpecialization: 0
@@ -407,8 +407,11 @@ MonoBehaviour:
   _bullet: {fileID: 0}
   _TowerMuzzle: {fileID: 0}
   currencyTower: 1
-  _TowerCost: 0
+  Range: {fileID: 0}
+  _fireRate: 0
   _Damage: 0
+  _range: 0
+  _ressourcesDrain: 0
 --- !u!1001 &6387048966942278358
 PrefabInstance:
   m_ObjectHideFlags: 0

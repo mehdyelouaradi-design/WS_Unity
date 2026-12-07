@@ -98,6 +98,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c4624feb8200a346b2a831261ddaacb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  type: 0
   _enemyData: {fileID: 11400000, guid: 828f87cb0d977b14cb448e20257ad3d1, type: 2}
   _healthBarImage: {fileID: 8773289906555174982}
 --- !u!114 &-5181527481898553544
@@ -113,6 +114,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WayPointFollower
   _waypointPath: {fileID: 0}
+  _visual: {fileID: 2410740677602710880}
+  _rotationSpeed: 2
 --- !u!1 &5457168072098850629
 GameObject:
   m_ObjectHideFlags: 0
@@ -299,7 +302,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: -90, y: 90, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 3}
+  m_AnchoredPosition: {x: 0, y: 3.25}
   m_SizeDelta: {x: 3.5, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &870751878420058256
@@ -448,31 +451,31 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: c1e4fbded2a27a24d93e5d0d2c0055f1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.5207064
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: c1e4fbded2a27a24d93e5d0d2c0055f1, type: 3}
-      propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c1e4fbded2a27a24d93e5d0d2c0055f1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c1e4fbded2a27a24d93e5d0d2c0055f1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.00224
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c1e4fbded2a27a24d93e5d0d2c0055f1, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7031804
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c1e4fbded2a27a24d93e5d0d2c0055f1, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.074414246
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c1e4fbded2a27a24d93e5d0d2c0055f1, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.7031802
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c1e4fbded2a27a24d93e5d0d2c0055f1, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.07441423
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c1e4fbded2a27a24d93e5d0d2c0055f1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
