@@ -5,39 +5,51 @@ public class YellowZone : MonoBehaviour
 {
     [SerializeField] private EnemyManager _enemyManager;
 
-    [Header("Path sur lequel se trouve cette zone")]
-    [SerializeField] private WaypointPath _belongsTo;
-
-    [Header("Destination (optionnel)")]
-    [Tooltip("Vide = Path suivant dans la liste de l'EnemyManager")]
-    [SerializeField] private WaypointPath _destinationOverride;
-
     [Header("Creusage")]
     [SerializeField] private float _digDuration = 2f;
     [SerializeField] private Transform _exitPoint;      // optionnel
     [SerializeField] private GameObject _tunnelVisual;  // optionnel
+    [SerializeField] private GameObject _tunnelVisualOut;
+
+    private WaypointPath _openedDestination; // non vide = le tunnel est creusé
 
     public float DigDuration => _digDuration;
     public Transform ExitPoint => _exitPoint;
+    public bool IsOpen => _openedDestination != null;
 
-    public void OpenTunnel()
+    // Appelé par l'ennemi lourd quand il a fini de creuser
+    public void OpenTunnel(WaypointPath destination)
     {
+        _openedDestination = destination;
+
         if (_tunnelVisual != null) _tunnelVisual.SetActive(true);
+        if (_tunnelVisualOut != null) _tunnelVisualOut.SetActive(true);
     }
 
     private void OnTriggerEnter(Collider other)
     {
         WayPointFollower follower = other.GetComponentInParent<WayPointFollower>();
-        if (follower == null || !follower.CanDig || follower.IsDigging) return;
+        if (follower == null || follower.IsDigging || follower.HasUsedZone(this)) return;
 
-        // Ne réagit que si l'ennemi est sur le Path de cette zone
-        if (follower.CurrentPath != _belongsTo) return;
+        // Tunnel déjà creusé : tous les ennemis l'empruntent
+        if (IsOpen)
+        {
+            if (follower.CurrentPath != _openedDestination)
+                follower.UseShortcut(this, _openedDestination);
+            return;
+        }
 
-        WaypointPath destination = _destinationOverride != null
-            ? _destinationOverride
-            : _enemyManager.GetNextPath(_belongsTo);
+        // Tunnel pas encore creusé : seul l'ennemi lourd creuse
+        if (!follower.CanDig) return;
 
-        if (destination == null) return; // plus de Path suivant
+        if (_enemyManager == null) { Debug.LogError("[YellowZone] Enemy Manager non assigné !", this); return; }
+
+        WaypointPath destination = _enemyManager.GetShortcutPath(follower.ShortcutIndex);
+        if (destination == null)
+        {
+            Debug.Log($"[YellowZone] Pas de Path : index {follower.ShortcutIndex}, la liste contient {_enemyManager.ShortcutCount} élément(s)", this);
+            return;
+        }
 
         follower.StartDigging(this, destination);
     }
