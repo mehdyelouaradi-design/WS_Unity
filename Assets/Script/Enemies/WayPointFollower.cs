@@ -1,6 +1,7 @@
 //COUSIN Pierre
 using System.Collections;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class WayPointFollower : MonoBehaviour
 {
@@ -20,17 +21,21 @@ public class WayPointFollower : MonoBehaviour
 
     private Quaternion _visualRotationOffset;
 
-    
+
     [Header("Digging")]
-    [SerializeField] private bool _canDig = false;          
-    [SerializeField] private bool _hideWhileDigging = true; 
+    [SerializeField] private bool _canDig = false;
+    [SerializeField] private bool _hideWhileDigging = true;
 
     private bool _isDigging;
+    private int _shortcutIndex = 0;                                  
+    private readonly HashSet<YellowZone> _usedZones = new HashSet<YellowZone>();
 
     public WaypointPath CurrentPath => _waypointPath;
     public bool CanDig => _canDig;
     public bool IsDigging => _isDigging;
-   
+    public int ShortcutIndex => _shortcutIndex;
+    public bool HasUsedZone(YellowZone zone) => _usedZones.Contains(zone);
+
 
     private void Awake()
     {
@@ -128,22 +133,41 @@ public class WayPointFollower : MonoBehaviour
     {
         _isDigging = true;
         if (_hideWhileDigging && _visual != null) _visual.gameObject.SetActive(false);
-        
+        // Ici : particules / son de creusage
 
         yield return new WaitForSeconds(zone.DigDuration);
 
-        
         if (zone.ExitPoint != null)
             transform.position = zone.ExitPoint.position;
 
-        
+        SwitchPath(destination);
+        _shortcutIndex++;
+        _usedZones.Add(zone);
+
+        zone.OpenTunnel(destination); // le tunnel ouvert
+
+        if (_hideWhileDigging && _visual != null) _visual.gameObject.SetActive(true);
+        _isDigging = false;
+    }
+
+    
+    public void UseShortcut(YellowZone zone, WaypointPath destination)
+    {
+        if (_isDigging) return;
+
+        if (zone.ExitPoint != null)
+            transform.position = zone.ExitPoint.position;
+
+        SwitchPath(destination);
+        _shortcutIndex++;
+        _usedZones.Add(zone);
+    }
+
+    private void SwitchPath(WaypointPath destination)
+    {
         _waypointPath = destination;
         _waypointCount = destination.GetWaypointCount();
         _nextWayPointIndex = NearestWaypointIndex(destination, transform.position);
-
-        zone.OpenTunnel();
-        if (_hideWhileDigging && _visual != null) _visual.gameObject.SetActive(true);
-        _isDigging = false;
     }
 
     private int NearestWaypointIndex(WaypointPath path, Vector3 pos)

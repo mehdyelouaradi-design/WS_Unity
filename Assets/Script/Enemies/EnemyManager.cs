@@ -86,11 +86,15 @@ public class EnemyManager : MonoBehaviour
         EnemiesAlive = Mathf.Max(0, EnemiesAlive - 1);
     }
 
-    public WaypointPath GetNextPath(WaypointPath current)
-    {
-        int i = Array.IndexOf(_path, current);
-        if (i < 0 || i + 1 >= _path.Length) return null;
-        return _path[i + 1];
-    }
+    [Header("Shortcut Paths (Enemy lourd)")]
+    [Tooltip("Ordre de passage : 1er zone jaune -> Element 0, 2ème zone -> Element 1...")]
+    [SerializeField] private WaypointPath[] _shortcutPaths;
 
+    public int ShortcutCount => _shortcutPaths == null ? 0 : _shortcutPaths.Length;
+    public WaypointPath GetShortcutPath(int index)
+    {
+        if (_shortcutPaths == null || index < 0 || index >= _shortcutPaths.Length) return null;
+        return _shortcutPaths[index];
+    }
+    
 }    
