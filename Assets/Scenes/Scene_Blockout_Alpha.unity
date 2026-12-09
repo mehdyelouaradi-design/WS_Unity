@@ -7731,7 +7731,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5742747446548055902, guid: c36c47dcdd8e62641b7594dfb5563a38, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.35455036
+      value: -4.67
       objectReference: {fileID: 0}
     - target: {fileID: 5742747446548055902, guid: c36c47dcdd8e62641b7594dfb5563a38, type: 3}
       propertyPath: m_LocalRotation.w
@@ -14320,6 +14320,7 @@ MonoBehaviour:
   - {fileID: 1330831798}
   _waves: []
   _timeBetweenWaves: 3
+  _shortcutPaths: []
 --- !u!4 &495586176
 Transform:
   m_ObjectHideFlags: 0
@@ -39477,7 +39478,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 113244603}
+  m_Mesh: {fileID: 2068761279}
 --- !u!33 &1466483006
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -43435,6 +43436,7 @@ MonoBehaviour:
   - {fileID: 349946989}
   _waves: []
   _timeBetweenWaves: 3
+  _shortcutPaths: []
 --- !u!4 &1598875470
 Transform:
   m_ObjectHideFlags: 0
