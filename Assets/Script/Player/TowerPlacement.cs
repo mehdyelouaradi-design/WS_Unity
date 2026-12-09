@@ -20,6 +20,7 @@ public class TowerPlacement : MonoBehaviour
     
     private Upgrade_Tower upgrade_Tower;
     private UpgradeMine upMine;
+    private Rafinery_Upgrade upRaf;
     private Color green = new Color(0f, 1f, 0f, 0.9f);
     private Color red = new Color(1f, 0f, 0f, 0.9f);
     private GameObject GhostTower;
@@ -44,8 +45,13 @@ public class TowerPlacement : MonoBehaviour
         {
             CancelPlacement();
             LeaveSellMode();
-            if(upgrade_Tower)
+           /* if(upgrade_Tower || upMine || upRaf )
+            {
                 upgrade_Tower.CloseUpgradePannel();
+                upMine.CloseUpgradePannel();
+                upRaf.CloseUpgradePannel();
+            }*/
+                
             return;
         }
 
@@ -87,12 +93,14 @@ public class TowerPlacement : MonoBehaviour
                 {
                     if (upgrade_Tower) upgrade_Tower.CloseUpgradePannel();
                     if(upMine) upMine.CloseUpgradePannel();
+                    if(upRaf) upRaf.CloseUpgradePannel();
 
                     upgrade_Tower = obj != null ? obj.GetComponentInChildren<Upgrade_Tower>() : null;
                     upMine = obj != null ? obj.GetComponentInChildren<UpgradeMine>() : null;
+                    upRaf = obj != null ? obj.GetComponentInChildren<Rafinery_Upgrade>() : null;
 
                     if (upMine) upMine.Select(obj);
-                    
+                    if(upRaf) upRaf.Select(obj);
                     if (upgrade_Tower) upgrade_Tower.Select(obj);
 
                     
@@ -154,6 +162,8 @@ public class TowerPlacement : MonoBehaviour
         if (GhostTower != null) Destroy(GhostTower);
         GhostTower = null;
         if (upgrade_Tower) upgrade_Tower.CloseUpgradePannel();
+        if (upRaf) upRaf.CloseUpgradePannel();
+        if (upMine) upMine.CloseUpgradePannel();
         gridDisplay.DisableGrid();
     }
     public void SetGhostColor(Vector3Int ghostPos)
