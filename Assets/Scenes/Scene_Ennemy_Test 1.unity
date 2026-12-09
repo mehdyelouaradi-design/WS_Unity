@@ -12427,7 +12427,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.45274, y: 0.25, z: 2.23676}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 576362577}
   - {fileID: 1275443012}
@@ -24199,6 +24199,7 @@ GameObject:
   - component: {fileID: 767133588}
   - component: {fileID: 767133587}
   - component: {fileID: 767133590}
+  - component: {fileID: 767133591}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -24324,6 +24325,25 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &767133591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 767133586}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 446e1b86b997ea647b561860176ab4bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraZoomPan
+  minFov: 5
+  zoomStep: 5
+  zoomSmoothTime: 0.12
+  panButton: 1
+  groundHeight: 0
+  minXZ: {x: -30, y: -30}
+  maxXZ: {x: 30, y: 37.8}
 --- !u!4 &774864076 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5742747446548055902, guid: c36c47dcdd8e62641b7594dfb5563a38, type: 3}
@@ -35472,7 +35492,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.45274, y: 0.25, z: 2.23676}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 325834238}
   - {fileID: 1881549565}
@@ -39420,7 +39440,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.45274, y: 0, z: 2.23676}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1414645235}
   - {fileID: 2120549021}
@@ -41198,7 +41218,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.45274, y: 0.25, z: 2.23676}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 356785797}
   - {fileID: 1090719667}
@@ -44239,7 +44259,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.45274, y: 0.25, z: 2.23676}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1880788310}
   - {fileID: 884714184}
@@ -60676,11 +60696,15 @@ PrefabInstance:
       objectReference: {fileID: 495586175}
     - target: {fileID: 4065205356059172364, guid: a52aa3ecc2900394f9a8fe08a29ba4c9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.36315718
+      value: -0.044503182
       objectReference: {fileID: 0}
     - target: {fileID: 5966077405791521237, guid: a52aa3ecc2900394f9a8fe08a29ba4c9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.044503182
+      value: -0.04450322
+      objectReference: {fileID: 0}
+    - target: {fileID: 5966077405791521237, guid: a52aa3ecc2900394f9a8fe08a29ba4c9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.8248101
       objectReference: {fileID: 0}
     - target: {fileID: 7368375837722391898, guid: a52aa3ecc2900394f9a8fe08a29ba4c9, type: 3}
       propertyPath: m_LocalScale.x
