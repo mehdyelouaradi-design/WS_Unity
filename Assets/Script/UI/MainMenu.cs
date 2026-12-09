@@ -20,7 +20,7 @@ public class MainMenu : MonoBehaviour
 
     public void PlayButton()
     {
-        SceneManager.LoadScene("SampleScene");
+        SceneManager.LoadScene("Scene_Ennemy_Test");
     }
     public static void QuitButton()
     {

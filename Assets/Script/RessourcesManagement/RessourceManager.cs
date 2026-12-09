@@ -37,7 +37,7 @@ public class RessourceManager : MonoBehaviour
 
     void Start()
     {
-        _ConcreteNumber = 500;
+        _ConcreteNumber = 25;
         _ConcreteValue.text = _ConcreteNumber.ToString();
         _MoxiteNumber = 0;
         _MoxiteValue.text = _MoxiteNumber.ToString();

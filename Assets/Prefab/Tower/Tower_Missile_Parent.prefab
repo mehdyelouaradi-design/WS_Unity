@@ -225,23 +225,33 @@ MonoBehaviour:
   - range: 5
     fireRate: 1
     gainDamage: 2.5
-    upStatCosts: []
+    upStatCosts:
+    - type: 0
+      amount: 50
   - range: 7
     fireRate: 2
     gainDamage: 1.6
-    upStatCosts: []
+    upStatCosts:
+    - type: 0
+      amount: 50
   - range: 7
     fireRate: 4
     gainDamage: 1.28
-    upStatCosts: []
+    upStatCosts:
+    - type: 0
+      amount: 50
   - range: 7
     fireRate: 2
     gainDamage: 1.2
-    upStatCosts: []
+    upStatCosts:
+    - type: 0
+      amount: 50
   - range: 7
     fireRate: 2
     gainDamage: 1.07
-    upStatCosts: []
+    upStatCosts:
+    - type: 0
+      amount: 50
   upgradesRessourcesLevel:
   - RessourceDrain: 0.5
     lossDamage: 0.9

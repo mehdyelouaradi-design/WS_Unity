@@ -161,8 +161,6 @@ MonoBehaviour:
   costs:
   - type: 0
     amount: 25
-  - type: 1
-    amount: 10
 --- !u!1001 &6325574033332029715
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -859,7 +859,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2b4519c8c90cca498cfb398cc96f1bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Upgrade_Tower
-  upgradesStatsLevel: []
+  upgradesStatsLevel:
+  - range: 0
+    fireRate: 0
+    gainDamage: 0
+    upStatCosts: []
+  - range: 0
+    fireRate: 0
+    gainDamage: 0
+    upStatCosts: []
   upgradesRessourcesLevel: []
   upgradePanel: {fileID: 8217935222462377708}
   CurrentLevel: 0
