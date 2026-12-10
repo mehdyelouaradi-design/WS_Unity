@@ -1,13 +1,11 @@
+//COUSIN Pierre
 using System;
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
 
-/// <summary>
-/// Gère la vitesse du jeu (×0.5 / ×1 / ×2 / Max), la pause et le chrono de partie.
-/// À placer sur un objet unique de la scène (le générateur d'UI le fait pour toi).
-/// </summary>
+
 public class GameSpeedController : MonoBehaviour
 {
     public enum SpeedPreset { Half, Normal, Double, Max }
@@ -29,10 +27,10 @@ public class GameSpeedController : MonoBehaviour
     public bool IsPaused { get; private set; }
     public SpeedPreset CurrentPreset { get; private set; }
 
-    /// <summary>Temps de jeu écoulé (tient compte de la vitesse, figé en pause).</summary>
+   
     public float ElapsedGameTime { get; private set; }
 
-    /// <summary>Déclenché à chaque changement de pause ou de vitesse.</summary>
+   
     public event Action Changed;
 
     private void Awake()
@@ -50,7 +48,7 @@ public class GameSpeedController : MonoBehaviour
 
     private void Update()
     {
-        // Time.deltaTime est déjà multiplié par Time.timeScale
+       
         if (!IsPaused)
             ElapsedGameTime += Time.deltaTime;
 
@@ -67,7 +65,7 @@ public class GameSpeedController : MonoBehaviour
         Instance = null;
     }
 
-    // ---------- API publique ----------
+    
 
     public void TogglePause() => SetPaused(!IsPaused);
 
@@ -77,7 +75,6 @@ public class GameSpeedController : MonoBehaviour
         Apply();
     }
 
-    /// <summary>Choisit une vitesse (et reprend la partie si elle était en pause).</summary>
     public void SetPreset(SpeedPreset preset)
     {
         CurrentPreset = preset;
@@ -98,7 +95,7 @@ public class GameSpeedController : MonoBehaviour
         }
     }
 
-    // ---------- Interne ----------
+   
 
     private void Apply()
     {
