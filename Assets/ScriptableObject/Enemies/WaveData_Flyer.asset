@@ -18,7 +18,4 @@ MonoBehaviour:
   - {fileID: 3617172457996500375, guid: 07d028ddcca8ffd43b0a2b41c839f24c, type: 3}
   - {fileID: 3617172457996500375, guid: 07d028ddcca8ffd43b0a2b41c839f24c, type: 3}
   - {fileID: 3617172457996500375, guid: 07d028ddcca8ffd43b0a2b41c839f24c, type: 3}
-  - {fileID: 3617172457996500375, guid: 05c7238f6a9551246a1c7f791fc5bac1, type: 3}
-  - {fileID: 3617172457996500375, guid: 05c7238f6a9551246a1c7f791fc5bac1, type: 3}
-  - {fileID: 3617172457996500375, guid: 05c7238f6a9551246a1c7f791fc5bac1, type: 3}
   _spawnIntervalInSeconds: 1.5
