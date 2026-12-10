@@ -25,7 +25,7 @@ public class UpgradeMine : MonoBehaviour
     private RessourceManager _ressourceManager;
     private int currentLevel;
     private int QualityLevel;
-    private int QuantityLevel;
+    private int QuantityLevel = 1;
 
     
     [Header("Upgrade quality")]

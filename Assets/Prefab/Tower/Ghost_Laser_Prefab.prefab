@@ -49,7 +49,7 @@ MonoBehaviour:
   costs:
   - type: 0
     amount: 25
-  - type: 0
+  - type: 2
     amount: 15
 --- !u!1 &6207547328716033366
 GameObject:

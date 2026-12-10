@@ -1166,7 +1166,14 @@ MonoBehaviour:
   - UpCosts:
     - type: 0
       amount: 50
+  - UpCosts:
+    - type: 0
+      amount: 50
   upQuantity:
+  - costs:
+    - type: 0
+      amount: 50
+    ressourcesValue: 1
   - costs:
     - type: 0
       amount: 50
@@ -1174,11 +1181,19 @@ MonoBehaviour:
   - costs:
     - type: 0
       amount: 50
+    ressourcesValue: 3
+  - costs:
+    - type: 0
+      amount: 50
+    ressourcesValue: 4
+  - costs:
+    - type: 0
+      amount: 50
     ressourcesValue: 5
   - costs:
     - type: 0
       amount: 50
-    ressourcesValue: 10
+    ressourcesValue: 6
   maxLevel: 5
   upgradePanel: {fileID: 5573055300845171841}
 --- !u!1 &8696770520195475009
