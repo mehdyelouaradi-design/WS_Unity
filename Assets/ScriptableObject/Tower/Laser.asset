@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
   _Tower_name: Laser
   _Tower_description: 
-  _Damage: 0.2
+  _Damage: 0.5
   _FireRate: 7
   _Range: 6
   _Tower_cost: 2
