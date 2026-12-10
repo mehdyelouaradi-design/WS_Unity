@@ -24,7 +24,7 @@ public class GameSpeedController : MonoBehaviour
     [SerializeField] private bool pauseAudioWhenPaused = true;
     [SerializeField] private bool enableSpaceHotkey = true;
     [SerializeField] private GameObject MenuPause;
-
+    [SerializeField] private GameObject Hud;
     public bool IsPaused { get; private set; }
     public SpeedPreset CurrentPreset { get; private set; }
 
@@ -54,12 +54,7 @@ public class GameSpeedController : MonoBehaviour
 
         if (enableSpaceHotkey && SpacePressed())
         {
-            if (IsPaused)
-            {
-
-            }
-            else
-                TogglePause();
+           TogglePause();
         }
             
     }
@@ -80,7 +75,9 @@ public class GameSpeedController : MonoBehaviour
     public void SetPaused(bool paused)
     {
         IsPaused = paused;
-        MenuPause.SetActive(true);
+        if(MenuPause!= null) 
+            MenuPause.SetActive(paused);
+        if(Hud != null) Hud.SetActive(!paused);
         Apply();
     }
 
