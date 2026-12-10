@@ -8,6 +8,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
+using static Unity.Collections.AllocatorManager;
 public class TowerPlacement : MonoBehaviour
 {
     [SerializeField] private Grid grid;
@@ -41,16 +42,12 @@ public class TowerPlacement : MonoBehaviour
 
     void Update()
     {
+
         if (Mouse.current.rightButton.wasPressedThisFrame)
         {
             CancelPlacement();
             LeaveSellMode();
-           /* if(upgrade_Tower || upMine || upRaf )
-            {
-                upgrade_Tower.CloseUpgradePannel();
-                upMine.CloseUpgradePannel();
-                upRaf.CloseUpgradePannel();
-            }*/
+           
                 
             return;
         }
@@ -60,6 +57,7 @@ public class TowerPlacement : MonoBehaviour
 
         LayerMask mask = GhostTower == null ? groundLayer | playerLayer : groundLayer;
 
+
         if (Physics.Raycast(ray, out RaycastHit hit, 1000f, mask))
         {
 
@@ -68,6 +66,7 @@ public class TowerPlacement : MonoBehaviour
             bool NotOccupied = !occupiedCells.TryGetValue(gridPosition, out GameObject obj);
             bool clicked = Mouse.current.leftButton.wasPressedThisFrame
                        && !EventSystem.current.IsPointerOverGameObject();
+
             foreach (var getTower in occupiedCells)
             {
                 if (hit.collider.transform.IsChildOf(getTower.Value.transform))
@@ -112,9 +111,9 @@ public class TowerPlacement : MonoBehaviour
 
             Vector3 cellCenter = grid.GetCellCenterWorld(gridPosition);
             cellCenter.y = hit.point.y;
-            SetGhostColor(gridPosition);
 
             GhostTower.transform.position = cellCenter;
+            SetGhostColor(gridPosition);
 
             if (clicked && NotOccupied)
             {
@@ -169,7 +168,11 @@ public class TowerPlacement : MonoBehaviour
     public void SetGhostColor(Vector3Int ghostPos)
     {
         Color color = occupiedCells.ContainsKey(ghostPos) ? red : green;
-        GhostTower.GetComponentInChildren<Renderer>().material.color = color;
+        foreach (Renderer r in GhostTower.GetComponentsInChildren<Renderer>())
+        {
+            r.GetComponent<Renderer>().material.color = color;
+        }
+
     }
     public void SellTower(Vector3Int towerPos)
     {

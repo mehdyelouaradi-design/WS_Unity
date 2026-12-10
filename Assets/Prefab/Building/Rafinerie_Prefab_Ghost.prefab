@@ -366,7 +366,7 @@ Transform:
   m_GameObject: {fileID: 3585612934630632691}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -386,8 +386,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd21b5c2ac1c870499b4e5646ebb5af5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GetTowerCost
-  TowerData: {fileID: 11400000, guid: 15da6faf033d5954691bfdcbd06e852f, type: 2}
-  _towerCost: 0
+  costs: []
 --- !u!1001 &1542155255392890342
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -410,15 +409,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d7e358417625b61458c00963d64a9b7d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d7e358417625b61458c00963d64a9b7d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.5
+      value: -0.061
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d7e358417625b61458c00963d64a9b7d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.5
+      value: 0.666
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d7e358417625b61458c00963d64a9b7d, type: 3}
       propertyPath: m_LocalRotation.w
