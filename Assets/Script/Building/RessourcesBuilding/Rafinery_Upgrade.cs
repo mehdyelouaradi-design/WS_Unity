@@ -51,7 +51,8 @@ public class Rafinery_Upgrade : MonoBehaviour
         CloseUpgradePannel();
     }
 
-    public void UpgradeRessourcesNeed() // reduis le nombre de ressources necessaire pouur craft et si ressource arrive a 0 ressource d'en dessous pour craft
+    // reduis le nombre de ressources necessaire pouur craft et si ressource arrive a 0 ressource d'en dessous pour craft
+    public void UpgradeRessourcesNeed() 
     {
         if (currentLevel >= maxLevel) return;
         RessourceNeeded nextLevel = _RessCost[_RessLevel];

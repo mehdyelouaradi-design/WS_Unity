@@ -18,6 +18,7 @@ public class ButtonHotkey : MonoBehaviour
             }
         if (InputSystem.actions["SellButton"].WasPressedThisFrame()) 
             SellButton.onClick.Invoke();
+        
     }
 }
 

@@ -23,6 +23,7 @@ public class GameSpeedController : MonoBehaviour
     [SerializeField] private SpeedPreset startPreset = SpeedPreset.Normal;
     [SerializeField] private bool pauseAudioWhenPaused = true;
     [SerializeField] private bool enableSpaceHotkey = true;
+    [SerializeField] private GameObject MenuPause;
 
     public bool IsPaused { get; private set; }
     public SpeedPreset CurrentPreset { get; private set; }
@@ -30,7 +31,6 @@ public class GameSpeedController : MonoBehaviour
    
     public float ElapsedGameTime { get; private set; }
 
-   
     public event Action Changed;
 
     private void Awake()
@@ -53,7 +53,15 @@ public class GameSpeedController : MonoBehaviour
             ElapsedGameTime += Time.deltaTime;
 
         if (enableSpaceHotkey && SpacePressed())
-            TogglePause();
+        {
+            if (IsPaused)
+            {
+
+            }
+            else
+                TogglePause();
+        }
+            
     }
 
     private void OnDestroy()
@@ -72,6 +80,7 @@ public class GameSpeedController : MonoBehaviour
     public void SetPaused(bool paused)
     {
         IsPaused = paused;
+        MenuPause.SetActive(true);
         Apply();
     }
 
@@ -110,7 +119,7 @@ public class GameSpeedController : MonoBehaviour
     private static bool SpacePressed()
     {
 #if ENABLE_INPUT_SYSTEM
-        return Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
+        return InputSystem.actions != null && InputSystem.actions["Pause"].WasPressedThisFrame();
 #elif ENABLE_LEGACY_INPUT_MANAGER
         return Input.GetKeyDown(KeyCode.Space);
 #else

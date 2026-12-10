@@ -32,6 +32,7 @@ public class Mine : MonoBehaviour
         yield return new WaitForSeconds(_ProductionCD);
         StartCoroutine(RessourceProducton());
     }
+
     public void ApplyUpgrade(UpgradeQuantityCost up)
     {
         _RessourcesValue = up.ressourcesValue;
