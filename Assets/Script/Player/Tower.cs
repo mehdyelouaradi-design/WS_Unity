@@ -119,17 +119,10 @@ public class Tower : MonoBehaviour
         Range.radius = up.range;
         _Damage *= up.gainDamage;
         _fireRate = up.fireRate;
-
-        print("fire " + _fireRate);
-        print(gameObject.name + " " + _Damage);
-        
     }
     public void ApplyRessourcesUpgrade(UpgradeRessourceDrain up)
     {
         _Damage *= up.lossDamage;
-        
         _ressourcesDrain = up.RessourceDrain;
-        print(gameObject.name + " " + _Damage);
-
     }
 }

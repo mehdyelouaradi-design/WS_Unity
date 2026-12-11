@@ -140,7 +140,7 @@ MonoBehaviour:
   upgradePanel: {fileID: 5115620659606174150}
   CurrentLevel: 1
   MaxLevel: 6
-  Damage_Txt: {fileID: 1757860145228730370}
+  Damage_Txt: {fileID: 8709069833746980367}
   FireRate_Txt: {fileID: 3190321740407786179}
   Range_Text: {fileID: 7883796734982878780}
   CurrentLevel_Text: {fileID: 5340026951056801642}
