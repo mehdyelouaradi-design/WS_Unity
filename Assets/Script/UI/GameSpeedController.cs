@@ -1,6 +1,8 @@
 //COUSIN Pierre
 using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
+
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -25,6 +27,7 @@ public class GameSpeedController : MonoBehaviour
     [SerializeField] private bool enableSpaceHotkey = true;
     [SerializeField] private GameObject MenuPause;
     [SerializeField] private GameObject Hud;
+    [SerializeField] private EventSystem _eventSystem;
     public bool IsPaused { get; private set; }
     public SpeedPreset CurrentPreset { get; private set; }
 

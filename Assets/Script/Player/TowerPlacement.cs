@@ -33,17 +33,21 @@ public class TowerPlacement : MonoBehaviour
     private RessourceManager _Ressource;
     private Dictionary<Vector3Int, List<RessourceCost>> paidCosts = new Dictionary<Vector3Int, List<RessourceCost>>();
     private GameObject towerCovered;
+    private InputAction pointerPos, pointerClick, pointerCancel;
 
     void Start()
     {
         cam = Camera.main;
         _Ressource = FindFirstObjectByType<RessourceManager>();
+        pointerPos = InputSystem.actions["Player/MousePosition"];
+        pointerClick = InputSystem.actions["Player/PointerInterract"];
+        pointerCancel = InputSystem.actions["Player/PointerCancel"];
     }
 
     void Update()
     {
 
-        if (Mouse.current.rightButton.wasPressedThisFrame)
+        if (pointerCancel.WasPressedThisFrame())
         {
             CancelPlacement();
             LeaveSellMode();
@@ -52,21 +56,20 @@ public class TowerPlacement : MonoBehaviour
             return;
         }
 
-        Vector2 mousePosition = Mouse.current.position.ReadValue();
+        Vector2 mousePosition = pointerPos.ReadValue<Vector2>();
         Ray ray = cam.ScreenPointToRay(mousePosition);
 
         LayerMask mask = GhostTower == null ? groundLayer | playerLayer : groundLayer;
 
-
+        
         if (Physics.Raycast(ray, out RaycastHit hit, 1000f, mask))
         {
 
             Vector3Int gridPosition = grid.WorldToCell(hit.point);
             gridPosition.z = 0;
             bool NotOccupied = !occupiedCells.TryGetValue(gridPosition, out GameObject obj);
-            bool clicked = Mouse.current.leftButton.wasPressedThisFrame
-                       && !EventSystem.current.IsPointerOverGameObject();
-
+            bool clicked = pointerClick.WasPressedThisFrame() && !EventSystem.current.IsPointerOverGameObject();
+            
             foreach (var getTower in occupiedCells)
             {
                 if (hit.collider.transform.IsChildOf(getTower.Value.transform))
