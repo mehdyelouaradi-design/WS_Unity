@@ -1,6 +1,9 @@
 //Mehdy EL OUARADI
 using System.Collections.Generic;
+using TMPro;
+using Unity.Jobs;
 using UnityEngine;
+using UnityEngine.UI;
 
 [System.Serializable]
 public class UpgradeData
@@ -27,7 +30,25 @@ public class Upgrade_Tower : MonoBehaviour
     [SerializeField] [Min(0)] private int CurrentLevel;
     [SerializeField] int MaxLevel;
 
+    [Header ("Affichage des Stats")]
+    [SerializeField] private TextMeshProUGUI Damage_Txt;
+    [SerializeField] private TextMeshProUGUI FireRate_Txt;
+    [SerializeField] private TextMeshProUGUI Range_Text;
+    [SerializeField] private TextMeshProUGUI CurrentLevel_Text;
+    [SerializeField] private Button _upgradeButton;
+    [SerializeField] private GameObject _UpgradedStatPannel;
 
+    [Header("Affichage des Stats apres Upgrade")]
+    [SerializeField] private TextMeshProUGUI Upgrade_Damage_Txt;
+    [SerializeField] private TextMeshProUGUI Upgrade_FireRate_Txt;
+    [SerializeField] private TextMeshProUGUI Upgrade_Range_Text;
+    [SerializeField] private TextMeshProUGUI NextLevel_text;
+
+    private float getNextDamage;
+    private float getNextRange;
+    private float getNextFireRate;
+
+    private UpgradeData getData;
     private RessourceManager ressourceManager;
     private Tower selectedTower;
     private Tower TowerToUpgrade;
@@ -35,10 +56,16 @@ public class Upgrade_Tower : MonoBehaviour
     private int DefenseLevel = 0;
     void Start()
     {
+        DontShowNextLevelStats();
         ressourceManager = FindFirstObjectByType<RessourceManager>();
         CloseUpgradePannel();
         TowerToUpgrade = GetComponent<Tower>();
+        print(CurrentLevel);
+        SetStat(getData, 0);
+        print(DefenseLevel);
     }
+
+    
     public void Select(GameObject towerObject)
     {
         
@@ -64,6 +91,7 @@ public class Upgrade_Tower : MonoBehaviour
             return;
         }
         UpgradeRessourceDrain nextLevel = upgradesRessourcesLevel[ressourceLevel];
+        
         if (!ressourceManager.TrySpend(nextLevel.upResCosts))
         {
             print("pas de sous");
@@ -76,22 +104,61 @@ public class Upgrade_Tower : MonoBehaviour
 
     public void UpgradeDefenseStats()
     {
-        
         if (CurrentLevel >= MaxLevel)
         {
-            print("nv max");
             return;
         }
+
         UpgradeData nextLevel = upgradesStatsLevel[DefenseLevel];
+       
         if (DefenseLevel >= MaxLevel) return;
 
         if (!ressourceManager.TrySpend(nextLevel.upStatCosts))
         {
-            print("pas de sous");
             return;
         }
         DefenseLevel++;
+        
         CurrentLevel++;
+        
+
         TowerToUpgrade.ApplyUpgradeDefenseStats(nextLevel);
+        SetStat(nextLevel, DefenseLevel);
+
+    }
+    public void SetStat(UpgradeData data , int index)
+    {
+        
+        Damage_Txt.text = TowerToUpgrade._Damage.ToString("F1");
+        FireRate_Txt.text = TowerToUpgrade._fireRate.ToString();
+        Range_Text.text = TowerToUpgrade.Range.radius.ToString();
+        CurrentLevel_Text.text = CurrentLevel.ToString();
+
+        if(CurrentLevel < MaxLevel && index < upgradesStatsLevel.Count)
+        {
+            data = upgradesStatsLevel[index];
+            float getDamage = TowerToUpgrade._Damage * data.gainDamage;
+            Upgrade_Damage_Txt.text = getDamage.ToString("0.0");
+            Upgrade_FireRate_Txt.text = data.fireRate.ToString();
+            Upgrade_Range_Text.text = data.range.ToString();
+            int nextLevel = CurrentLevel;
+            nextLevel++;
+            NextLevel_text.text = nextLevel++.ToString();
+        }
+        else
+        {
+            DontShowNextLevelStats();
+        }
+    }
+    public void ShowNextLevelStats()
+    {
+        if(CurrentLevel < MaxLevel)
+            _UpgradedStatPannel.SetActive(true);
+        else 
+            DontShowNextLevelStats();
+    }
+    public void DontShowNextLevelStats()
+    {
+        _UpgradedStatPannel.SetActive(false);
     }
 }

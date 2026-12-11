@@ -273,6 +273,16 @@ MonoBehaviour:
   upgradePanel: {fileID: 5651156713123647964}
   CurrentLevel: 0
   MaxLevel: 5
+  Damage_Txt: {fileID: 0}
+  FireRate_Txt: {fileID: 0}
+  Range_Text: {fileID: 0}
+  CurrentLevel_Text: {fileID: 0}
+  _upgradeButton: {fileID: 0}
+  _UpgradedStatPannel: {fileID: 0}
+  Upgrade_Damage_Txt: {fileID: 0}
+  Upgrade_FireRate_Txt: {fileID: 0}
+  Upgrade_Range_Text: {fileID: 0}
+  NextLevel_text: {fileID: 0}
 --- !u!1 &2162714462431862198
 GameObject:
   m_ObjectHideFlags: 0
@@ -825,6 +835,7 @@ GameObject:
   - component: {fileID: 429889017767827356}
   - component: {fileID: 2034755448662456550}
   - component: {fileID: 8446005641859701804}
+  - component: {fileID: 8261926486536399870}
   m_Layer: 6
   m_Name: UpgradeAttack
   m_TagString: Untagged
@@ -946,6 +957,51 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &8261926486536399870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9190565738843644058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 8175196073944049093}
+          m_TargetAssemblyTypeName: Upgrade_Tower, Assembly-CSharp
+          m_MethodName: ShowNextLevelStats
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 1
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 8175196073944049093}
+          m_TargetAssemblyTypeName: Upgrade_Tower, Assembly-CSharp
+          m_MethodName: DontShowNextLevelStats
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1001 &3267114394540609252
 PrefabInstance:
   m_ObjectHideFlags: 0

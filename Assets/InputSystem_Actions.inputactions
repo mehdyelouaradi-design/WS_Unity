@@ -101,6 +101,17 @@
                 },
                 {
                     "name": "",
+                    "id": "942aa389-7603-473d-a173-734c3648c03c",
+                    "path": "<Gamepad>/buttonWest",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SellButton",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "e89bad3b-fe54-4c3a-9b18-11e2ace783df",
                     "path": "<Mouse>/position",
                     "interactions": "",
