@@ -72054,10 +72054,10 @@ MonoBehaviour:
   - {fileID: 1117990580}
   - {fileID: 623135521}
   SellButton: {fileID: 655541837}
-  Missile_TowerButton: {fileID: 0}
-  Laser_TowerButton: {fileID: 0}
-  Mine_TowerButton: {fileID: 0}
-  Rafinery_TowerButton: {fileID: 0}
+  Missile_TowerButton: {fileID: 1824730522}
+  Laser_TowerButton: {fileID: 493321542}
+  Mine_TowerButton: {fileID: 1117990580}
+  Rafinery_TowerButton: {fileID: 623135521}
 --- !u!4 &2014349664
 Transform:
   m_ObjectHideFlags: 0
