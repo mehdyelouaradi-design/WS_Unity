@@ -2,6 +2,8 @@
 using NUnit.Framework;
 using System.Collections.Generic;
 using System.Resources;
+using TMPro;
+using UnityEditor.Search;
 using UnityEngine;
 
 [System.Serializable]
@@ -23,7 +25,7 @@ public class UpgradeMine : MonoBehaviour
     
 
     private RessourceManager _ressourceManager;
-    private int currentLevel;
+    [SerializeField] private int currentLevel;
     private int QualityLevel;
     private int QuantityLevel = 1;
 
@@ -37,13 +39,30 @@ public class UpgradeMine : MonoBehaviour
     [SerializeField] private int maxLevel;
     [SerializeField] private GameObject upgradePanel;
 
+    [Header("Affichage des Stats")]
+    [SerializeField] private TextMeshProUGUI Ressource_Mined;
+    [SerializeField] private TextMeshProUGUI Quantity_Mined;
+    [SerializeField] private TextMeshProUGUI Level;
+
+    [Header("Affichage des Stats apres Upgrade")]
+    [SerializeField] private TextMeshProUGUI Upgrade_Ressource_Mined;
+    [SerializeField] private TextMeshProUGUI Upgrade_Quantity_Mined;
+    [SerializeField] private GameObject _UpgradedQuantityStatPannel;
+    [SerializeField] private GameObject _UpgradedQualityStatPannel;
+    [SerializeField] private GameObject _NextLevel;
+
+    [SerializeField] private TextMeshProUGUI NextLevel;
+
     void Start()
     {
         mine = GetComponent<Mine>();
         CloseUpgradePannel();
         _ressourceManager = FindFirstObjectByType<RessourceManager>();
 
-        
+        dontShowNextLevel();
+        DontShowNextQualityLevelStats();
+        DontShowNextQuantityLevelStats();
+        SetStat();
     }
     public void UpgradeCurrencyQuantity()
     {
@@ -57,6 +76,7 @@ public class UpgradeMine : MonoBehaviour
         mine.ApplyUpgrade(nextLevel);
         QuantityLevel++;
         currentLevel++;
+        SetStat();
     }
     public void UpgradeCurrencyQuality()
     {
@@ -70,6 +90,7 @@ public class UpgradeMine : MonoBehaviour
         QualityLevel++; 
         currentLevel++;
         mine._MineLevel++;
+        SetStat();
     }
 
     public void CloseUpgradePannel()
@@ -87,4 +108,72 @@ public class UpgradeMine : MonoBehaviour
         }
         upgradePanel.SetActive(towerObject != null);
     }
+    public void SetStat()
+    {
+        Quantity_Mined.text = mine._RessourcesValue.ToString() + " /s";
+        Ressource_Mined.text = mine.type[QualityLevel].ToString();
+        Level.text = currentLevel.ToString();
+
+        if (currentLevel <= maxLevel && QualityLevel +1 < mine.type.Count)
+        {
+            Upgrade_Quantity_Mined.text = upQuantity[QuantityLevel].ressourcesValue.ToString() + " /s";
+            Upgrade_Ressource_Mined.text = mine.type[QualityLevel + 1].ToString();
+            int nextLevel = currentLevel;
+            nextLevel++;
+            NextLevel.text = nextLevel.ToString();
+        }
+        else
+            DontShowNextQualityLevelStats();
+            DontShowNextQuantityLevelStats();
+            dontShowNextLevel();
+
+    }
+
+
+    public void ShowNextQualityLevelStats()
+    {
+        if (currentLevel < maxLevel)
+        {
+            _UpgradedQualityStatPannel.SetActive(true);
+            showNextLevel();
+        }
+        else
+            DontShowNextQualityLevelStats();
+            dontShowNextLevel();
+    }
+    public void DontShowNextQualityLevelStats()
+    {
+        _UpgradedQualityStatPannel.SetActive(false);
+        dontShowNextLevel();
+
+    }
+
+
+    public void ShowNextQuantityLevelStats()
+    {
+        if (currentLevel < maxLevel)
+        {
+            _UpgradedQuantityStatPannel.SetActive(true);
+            showNextLevel();
+        }
+
+        else
+            DontShowNextQuantityLevelStats();
+            dontShowNextLevel();
+
+    }
+    public void DontShowNextQuantityLevelStats()
+    {
+        _UpgradedQuantityStatPannel.SetActive(false);
+        dontShowNextLevel();
+    }
+    public void showNextLevel()
+    {
+        _NextLevel.SetActive(true);
+    }
+    public void dontShowNextLevel()
+    {
+        _NextLevel.SetActive(false);
+    }
 }
+

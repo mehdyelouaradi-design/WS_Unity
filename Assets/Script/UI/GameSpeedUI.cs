@@ -29,6 +29,9 @@ public class GameSpeedUI : MonoBehaviour
     [SerializeField] private Button doubleButton;
     [SerializeField] private Button maxButton;
 
+    [SerializeField] private GameObject SoundPannel;
+    
+
     [Header("Couleurs")]
     [SerializeField] private Color idleColor = new Color(0.16f, 0.20f, 0.27f, 1f);
     [SerializeField] private Color selectedColor = new Color(0.00f, 0.53f, 0.80f, 1f);
@@ -99,7 +102,11 @@ public class GameSpeedUI : MonoBehaviour
 
     private void ToggleSpeedPanel()
     {
-        if (speedPanel != null) speedPanel.SetActive(!speedPanel.activeSelf);
+        if (speedPanel != null)
+        {
+            speedPanel.SetActive(!speedPanel.activeSelf);
+            SoundPannel.SetActive(false);
+        }
     }
 
     private void Quit()
@@ -124,4 +131,11 @@ public class GameSpeedUI : MonoBehaviour
         int s = totalSeconds % 60;
         return h > 0 ? $"{h:00}:{m:00}:{s:00}" : $"{m:00}:{s:00}";
     }
+
+    public void SoundButton()
+    {
+        SoundPannel.SetActive(true);
+        speedPanel.SetActive(false);
+    }
+
 }

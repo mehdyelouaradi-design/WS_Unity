@@ -9,11 +9,14 @@ public class PauseMenu : MonoBehaviour
 {
     [SerializeField] private GameObject firstButton;
     [SerializeField] private GameObject Codex;
+    [SerializeField] private GameObject Option;
+
 
     private InputAction navigate;
     private InputAction pointerMove;
     private InputActionReference navigateRef;
     private InputActionReference submitRef;
+    public bool InPauseMenu;
 
     private void Awake()
     {
@@ -25,14 +28,17 @@ public class PauseMenu : MonoBehaviour
     }
     private void OnEnable()
     {
-        if(EventSystem.current.TryGetComponent(out InputSystemUIInputModule module))
+        if (EventSystem.current.TryGetComponent(out InputSystemUIInputModule module))
         {
             module.move = navigateRef;
             module.submit = submitRef;
         }
+        InPauseMenu = true;
+        GameSpeedController.Instance.SetPaused(true);
     }
     private void OnDisable()
     {
+
         if (EventSystem.current == null) return;
 
         if (EventSystem.current.TryGetComponent(out InputSystemUIInputModule module))
@@ -42,6 +48,7 @@ public class PauseMenu : MonoBehaviour
 
         }
         EventSystem.current.SetSelectedGameObject(null);
+        InPauseMenu = false;
     }
     private void Update()
     {
@@ -67,12 +74,14 @@ public class PauseMenu : MonoBehaviour
     }
     public void OptionButton()
     {
-
+        Option.SetActive(true);
+        gameObject.SetActive(false);
     }
 
     public void CodexButton()
     {
-
+        Codex.SetActive(true);
+        gameObject.SetActive(false);
     }
     public void ContinueButton()
     {
