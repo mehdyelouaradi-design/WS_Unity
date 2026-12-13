@@ -8,6 +8,7 @@ using UnityEngine.SceneManagement;
 public class PauseMenu : MonoBehaviour
 {
     [SerializeField] private GameObject firstButton;
+    [SerializeField] private GameObject Codex;
 
     private InputAction navigate;
     private InputAction pointerMove;
@@ -65,6 +66,11 @@ public class PauseMenu : MonoBehaviour
         Application.Quit();
     }
     public void OptionButton()
+    {
+
+    }
+
+    public void CodexButton()
     {
 
     }
