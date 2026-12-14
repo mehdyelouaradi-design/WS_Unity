@@ -27,9 +27,11 @@ public class PlayerHealthPoint : MonoBehaviour
     }
     public void OnDeath()
     {
-        GameOverScreen.SetActive(true);
+        
         speedController.SetPaused(true);
         AliveCanva.SetActive(false);
+        
+        GameOverScreen.SetActive(true);
     }
     
 }

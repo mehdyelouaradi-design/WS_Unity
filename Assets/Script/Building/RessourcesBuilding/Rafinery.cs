@@ -1,5 +1,7 @@
-//AINE Noe
+//AINE Noe 
 using System.Collections;
+using UnityEditor.U2D;
+using UnityEditor.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,19 +16,25 @@ public class Rafinery : MonoBehaviour
     [SerializeField] private float _currencyNeeded;
     [SerializeField] private EnrichmenterSpecialization _EnrichmenterSpecialization;
     [SerializeField] private Button Start_Button;
+    public Canvas canvas;
     [SerializeField] private bool RafineryIsStart;
     private Rafinery_Upgrade upRaf;
     private RessourceManager _RessourceManager;
     [SerializeField] private RessourceType ressourceToUse;
     [SerializeField] private RessourceType ressourcToGet;
     [SerializeField] private float ProductionSpeed = 1f;
-    
+    [SerializeField] private Sprite startIcon;
+    [SerializeField] private Sprite PauseIcon;
+
     private Coroutine _productionCoroutine;
+    private Camera cam;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        cam = Camera.main;
         _RessourceManager = FindFirstObjectByType<RessourceManager>();
         upRaf = GetComponent<Rafinery_Upgrade>();
+        StartRafinery();
     }
 
     public enum EnrichmenterSpecialization
@@ -65,16 +73,13 @@ public class Rafinery : MonoBehaviour
     }
     public void StartRafinery()
     {
-        /*if(_RessourceManager.GetRessourcestAmount(ressourceToUse) >= _currencyNeeded)
-        {
-            StopRafinery();
-            return;
-        }*/
+       
         if (!RafineryIsStart)
         {
             _productionCoroutine = StartCoroutine(RessourceProducton());
-            Start_Button.GetComponent<Image>().color = Color.red;
-            Start_Button.GetComponentInChildren<Text>().text = "turn Off";
+
+            Start_Button.image.sprite = startIcon;
+
             RafineryIsStart = true;
         }
         else
@@ -87,11 +92,9 @@ public class Rafinery : MonoBehaviour
         if (_productionCoroutine != null)
         {
             StopCoroutine(_productionCoroutine);
+            Start_Button.image.sprite = PauseIcon;
             _productionCoroutine = null;
         }
-
-        Start_Button.GetComponent<Image>().color = Color.green;
-        Start_Button.GetComponentInChildren<Text>().text = "turn On";
         RafineryIsStart = false;
     }
 }
