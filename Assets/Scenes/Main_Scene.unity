@@ -9262,6 +9262,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 1299127842}
     m_Modifications:
     - target: {fileID: 1096803098984731631, guid: a52aa3ecc2900394f9a8fe08a29ba4c9, type: 3}
+      propertyPath: _digDuration
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1096803098984731631, guid: a52aa3ecc2900394f9a8fe08a29ba4c9, type: 3}
       propertyPath: _enemyManager
       value: 
       objectReference: {fileID: 495586175}
