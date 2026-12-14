@@ -5,11 +5,13 @@ public class GameOver : MonoBehaviour
 {
     public void QuiteButton()
     {
-        Application.Quit();
         print("leave");
+
+        Application.Quit();
     }
     public void RetryButton()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        SceneManager.LoadScene("Main_Scene");
     }
+
 }
