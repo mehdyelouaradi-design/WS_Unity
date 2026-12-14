@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerHealthPoint : MonoBehaviour
 {
@@ -9,7 +10,6 @@ public class PlayerHealthPoint : MonoBehaviour
     [SerializeField] private GameObject GameOverScreen;
     void Start()
     {
-        GameOverScreen.SetActive(false);
         speedController = FindFirstObjectByType<GameSpeedController>();
     }
 
@@ -30,8 +30,8 @@ public class PlayerHealthPoint : MonoBehaviour
         
         speedController.SetPaused(true);
         AliveCanva.SetActive(false);
-        
-        GameOverScreen.SetActive(true);
+        print("dead");
+        SceneManager.LoadScene("GameOverScene");
     }
     
 }

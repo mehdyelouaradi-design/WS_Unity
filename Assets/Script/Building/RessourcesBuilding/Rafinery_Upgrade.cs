@@ -160,28 +160,19 @@ public class Rafinery_Upgrade : MonoBehaviour
             return;
         }
 
-        if (showQuality && qualityGet + 1 < _ressourceproduce.Count)
+        if (showQuality && qualityGet + 1 < _ressourceproduce.Count && _ressourceNeedIndex + 1 < _ressourceNeeded.Count)
         {
             Upgraded_Quality_Rafine.text = _ressourceproduce[qualityGet + 1].ToString() + " x1";
             Upgraded_Quantity_Used.text = _ressourceNeeded[_ressourceNeedIndex + 1].ToString() + " x" + ressourcesUse.ToString();
         }
         if (showQuantity)
         {
-            float resUse = ressourcesUse - 1;
-            Upgraded_Quantity_Used.text = TypeToUse.ToString() + " x" + resUse.ToString();
             Upgraded_Quality_Rafine.text = Quality_Rafine.text;
-            if (resUse<= 1 && _ressourceNeedIndex < _ressourceNeeded.Count) 
-            {
-                resUse = 1;
-                Upgraded_Quantity_Used.text = TypeToUse.ToString() + " x" + resUse.ToString();
-                Upgraded_Quality_Rafine.text = Quality_Rafine.text;
-            }
-            if (resUse <= 1 && _ressourceNeedIndex < _ressourceNeeded.Count)
-            {
-                resUse = 3;
-                Upgraded_Quantity_Used.text = _ressourceNeeded[_ressourceNeedIndex - 1].ToString() + " x" + resUse.ToString();
-                Upgraded_Quality_Rafine.text = Quality_Rafine.text;
-            }
+
+            if (ressourcesUse > 1)
+                Upgraded_Quantity_Used.text = TypeToUse + " x" + (ressourcesUse - 1);
+            else if (_ressourceNeedIndex > 0)
+                Upgraded_Quantity_Used.text = _ressourceNeeded[_ressourceNeedIndex - 1] + " x3";
         }
     }
     
