@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Scene_Ennemy_Test.unity
+    path: Assets/Scenes/Main_Scene.unity
     guid: 0ac687df4f6d6764eb21f441669839ae
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
