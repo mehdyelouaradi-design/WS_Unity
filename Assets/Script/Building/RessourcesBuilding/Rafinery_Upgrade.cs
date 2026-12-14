@@ -1,6 +1,7 @@
 //Mehdy EL OUARADI
 using NUnit.Framework;
 using System.Collections.Generic;
+using System.Transactions;
 using TMPro;
 using UnityEngine;
 
@@ -120,6 +121,7 @@ public class Rafinery_Upgrade : MonoBehaviour
         currentLevel++;
         _ressourceNeedIndex++;
         qualityGet++;
+        _qualityLevel++;
         _typeToUse = _ressourceNeeded[_ressourceNeedIndex];
         _typeToGet = _ressourceproduce[qualityGet];
         _rafinery.ApplyUpgrade();
@@ -128,6 +130,7 @@ public class Rafinery_Upgrade : MonoBehaviour
     public void CloseUpgradePannel()
     {
         UpgradePannel.SetActive(false);
+        _rafinery.canvas.enabled = false;
     }
 
     public void Select(GameObject towerObject)
@@ -139,46 +142,71 @@ public class Rafinery_Upgrade : MonoBehaviour
             return;
         }
         UpgradePannel.SetActive(towerObject != null);
+        _rafinery.canvas.enabled = true;
     }
+
     public void SetStat()
     {
         Level.text = currentLevel.ToString();
         Quantity_Used.text = TypeToUse.ToString() + " x" + ressourcesUse.ToString();
         Quality_Rafine.text = TypeToGet.ToString() + " x1";
-       
 
-        if (currentLevel < maxLevel && qualityGet +1 > _ressourceNeeded.Count )
+
+        if (currentLevel >= maxLevel)
         {
-            if (showQuality)
-            {
-                Upgraded_Quality_Rafine.text = _ressourceproduce[qualityGet + 1].ToString();
-                Upgraded_Quantity_Used.text = TypeToUse.ToString() + " x" + ressourcesUse.ToString();
-
-                int nextLevel = currentLevel;
-                nextLevel++;
-                NextLevel.text = nextLevel.ToString();
-            }
-            
+            showQuality = false;
+            showQuantity = false;
+            _UpgradedPannel.SetActive(false);
+            return;
         }
-        else
-            DontShowUpgradedQualityStat();
-       
+
+        if (showQuality && qualityGet + 1 < _ressourceproduce.Count && _ressourceNeedIndex + 1 < _ressourceNeeded.Count)
+        {
+            Upgraded_Quality_Rafine.text = _ressourceproduce[qualityGet + 1].ToString() + " x1";
+            Upgraded_Quantity_Used.text = _ressourceNeeded[_ressourceNeedIndex + 1].ToString() + " x" + ressourcesUse.ToString();
+        }
+        if (showQuantity)
+        {
+            Upgraded_Quality_Rafine.text = Quality_Rafine.text;
+
+            if (ressourcesUse > 1)
+                Upgraded_Quantity_Used.text = TypeToUse + " x" + (ressourcesUse - 1);
+            else if (_ressourceNeedIndex > 0)
+                Upgraded_Quantity_Used.text = _ressourceNeeded[_ressourceNeedIndex - 1] + " x3";
+        }
     }
     
     public void ShowUpgradedQualityStat()
     {
-        _UpgradedPannel.SetActive(true);
+        if(currentLevel >= maxLevel)
+        {
+            SetStat();
+            
+            return;
+        }
         showQuality = true;
+        SetStat();
+        _UpgradedPannel.SetActive(true);
     }
 
     public void DontShowUpgradedQualityStat()
     {
+        showQuality = false;
         _UpgradedPannel.SetActive(false);
     }
+
     public void ShowUpgradedQuantityStat()
     {
-        _UpgradedPannel.SetActive(true);
+        if(currentLevel >= maxLevel)
+        {
+            SetStat();
+            
+            return;
+        }
         showQuantity = true;
+        SetStat();
+
+        _UpgradedPannel.SetActive(true);
     }
 
     public void DontShowUpgradedQuantityStat()
