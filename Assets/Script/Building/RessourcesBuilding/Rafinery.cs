@@ -1,7 +1,7 @@
 //AINE Noe 
 using System.Collections;
-using UnityEditor.U2D;
-using UnityEditor.UI;
+//using UnityEditor.U2D;
+//using UnityEditor.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
