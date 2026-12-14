@@ -60,6 +60,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8bf480511be28fd49b4d910fdfe88198, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3a986eced1f0f1f4da8251df8d88f970, type: 2}
     - target: {fileID: 919132149155446097, guid: 8bf480511be28fd49b4d910fdfe88198, type: 3}
       propertyPath: m_Name
       value: SM_Crystal_02
@@ -122,6 +126,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 13.341995
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 204563c5c19553d47baf89ea08f5d60a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e04ed954e467e7245827e23daf2714b2, type: 2}
     - target: {fileID: 919132149155446097, guid: 204563c5c19553d47baf89ea08f5d60a, type: 3}
       propertyPath: m_Name
       value: SM_Crystal_03
@@ -196,6 +204,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 48975a646bf49db4582373c35e76800e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1240310e149d29d49aaafcc19baaa9db, type: 2}
     - target: {fileID: 919132149155446097, guid: 48975a646bf49db4582373c35e76800e, type: 3}
       propertyPath: m_Name
       value: SM_Crystals_01
@@ -270,6 +282,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 49.895004
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8bf480511be28fd49b4d910fdfe88198, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3a986eced1f0f1f4da8251df8d88f970, type: 2}
     - target: {fileID: 919132149155446097, guid: 8bf480511be28fd49b4d910fdfe88198, type: 3}
       propertyPath: m_Name
       value: SM_Crystal_02 (1)
@@ -332,6 +348,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8941ff419e159e54fb1347cb9f1d97e3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c2c6449f8ac71bb4f86dfc2bc452c554, type: 2}
     - target: {fileID: 919132149155446097, guid: 8941ff419e159e54fb1347cb9f1d97e3, type: 3}
       propertyPath: m_Name
       value: SM_Crystal_v1
@@ -424,6 +444,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -62.10199
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 48975a646bf49db4582373c35e76800e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1240310e149d29d49aaafcc19baaa9db, type: 2}
     - target: {fileID: 919132149155446097, guid: 48975a646bf49db4582373c35e76800e, type: 3}
       propertyPath: m_Name
       value: SM_Crystals_01 (1)
@@ -486,6 +510,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 6.804
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 204563c5c19553d47baf89ea08f5d60a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e04ed954e467e7245827e23daf2714b2, type: 2}
     - target: {fileID: 919132149155446097, guid: 204563c5c19553d47baf89ea08f5d60a, type: 3}
       propertyPath: m_Name
       value: SM_Crystal_03 (1)
