@@ -13,7 +13,9 @@ public class Tower : MonoBehaviour
     [SerializeField] private GameObject _bullet;
     [SerializeField] private Transform _TowerMuzzle;
     [SerializeField] private bool currencyTower;
-    
+
+    [Header("Audio")]
+    [SerializeField] private ShootSoundType shootSoundType = ShootSoundType.None;
     private Coroutine shootRoutine;
     private List<Transform> _enemies = new List<Transform>();
     private Transform target;
@@ -26,6 +28,7 @@ public class Tower : MonoBehaviour
     [HideInInspector] public float _Damage;
     [HideInInspector] public float _range;
     [HideInInspector] public float _ressourcesDrain;
+    public enum ShootSoundType { None, Missile, Laser }
     void Start()
     {
         upgradeTower = GetComponent<Upgrade_Tower>();
@@ -106,6 +109,7 @@ public class Tower : MonoBehaviour
             b.GetComponent<Bullet_Manager>().target = target;
 
             yield return new WaitForSeconds(_fireRate);
+            PlayShootSound();
         }
         shootRoutine = null;
         target = null;
@@ -124,5 +128,17 @@ public class Tower : MonoBehaviour
     {
         _Damage *= up.lossDamage;
         _ressourcesDrain = up.RessourceDrain;
+    }
+    public void PlayShootSound()
+    {
+        switch (shootSoundType)
+        {
+            case ShootSoundType.Missile:
+                AudioManager.Instance.PlayMissileShoot();
+                break;
+            case ShootSoundType.Laser:
+                AudioManager.Instance.PlayLaserShoot();
+                break;
+        }
     }
 }
