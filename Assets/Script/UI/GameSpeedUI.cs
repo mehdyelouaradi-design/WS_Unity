@@ -105,7 +105,6 @@ public class GameSpeedUI : MonoBehaviour
         if (speedPanel != null)
         {
             speedPanel.SetActive(!speedPanel.activeSelf);
-            SoundPannel.SetActive(false);
         }
     }
 
@@ -134,7 +133,6 @@ public class GameSpeedUI : MonoBehaviour
 
     public void SoundButton()
     {
-        SoundPannel.SetActive(true);
         speedPanel.SetActive(false);
     }
 

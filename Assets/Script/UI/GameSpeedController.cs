@@ -5,6 +5,7 @@ using UnityEngine.EventSystems;
 
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 #endif
 
 
@@ -28,6 +29,21 @@ public class GameSpeedController : MonoBehaviour
     [SerializeField] private GameObject MenuPause;
     [SerializeField] private GameObject Hud;
     [SerializeField] private EventSystem _eventSystem;
+
+    [SerializeField] private Button halfClicked;
+    [SerializeField] private Button normalClicked;
+    [SerializeField] private Button doubleClicked;
+    [SerializeField] private Button maxClicked;
+
+    [SerializeField] private Sprite spr_halfClicked;
+    [SerializeField] private Sprite spr_normalClicked;
+    [SerializeField] private Sprite spr_doubleClicked;
+    [SerializeField] private Sprite spr_maxClicked;
+
+    private Sprite halfbaseImage;
+    private Sprite normalImage;
+    private Sprite doubleImage;
+    private Sprite maxImage;
     public bool IsPaused { get; private set; }
     public SpeedPreset CurrentPreset { get; private set; }
 
@@ -38,6 +54,10 @@ public class GameSpeedController : MonoBehaviour
 
     private void Awake()
     {
+         halfbaseImage = halfClicked.image.sprite;
+         normalImage = normalClicked.image.sprite;
+         doubleImage = doubleClicked.image.sprite;
+         maxImage = maxClicked.image.sprite;
         if (Instance != null && Instance != this)
         {
             Destroy(this);
@@ -95,12 +115,34 @@ public class GameSpeedController : MonoBehaviour
 
     public float GetSpeed(SpeedPreset preset)
     {
+        
         switch (preset)
         {
-            case SpeedPreset.Half:   return halfSpeed;
-            case SpeedPreset.Double: return doubleSpeed;
-            case SpeedPreset.Max:    return maxSpeed;
-            default:                 return normalSpeed;
+            case SpeedPreset.Half:
+                halfClicked.image.sprite = spr_halfClicked;
+                normalClicked.image.sprite = normalImage;
+                doubleClicked.image.sprite = doubleImage;
+                maxClicked.image.sprite = maxImage;
+                return halfSpeed;
+                
+            case SpeedPreset.Double: 
+                doubleClicked.image.sprite = spr_doubleClicked;
+                normalClicked.image.sprite = normalImage;
+                halfClicked.image.sprite = halfbaseImage;
+                maxClicked.image.sprite = maxImage;
+                return doubleSpeed;
+            case SpeedPreset.Max:
+                maxClicked.image.sprite = spr_maxClicked;
+                normalClicked.image.sprite = normalImage;
+                halfClicked.image.sprite = halfbaseImage;
+                doubleClicked.image.sprite = doubleImage;
+                return maxSpeed;
+            default:
+                normalClicked.image.sprite = spr_normalClicked;
+                maxClicked.image.sprite = maxImage;
+                halfClicked.image.sprite = halfbaseImage;
+                doubleClicked.image.sprite = doubleImage;
+                return normalSpeed;
         }
     }
 
