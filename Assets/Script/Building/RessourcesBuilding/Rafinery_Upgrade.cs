@@ -1,4 +1,4 @@
-//Mehdy EL OUARADI
+//Mehdy EL OUARADI // cousin Pierre
 using NUnit.Framework;
 using System.Collections.Generic;
 using System.Transactions;
@@ -21,7 +21,9 @@ public class Rafinery_Upgrade : MonoBehaviour
     [SerializeField] private float test;
     [SerializeField] private int currentLevel;
     [SerializeField] private int maxLevel;
-    
+
+
+   
 
     [Header("Ressources Upgrade")]
     [SerializeField] private List<RessourceType> _ressourceNeeded = new List<RessourceType>();
@@ -65,11 +67,16 @@ public class Rafinery_Upgrade : MonoBehaviour
         _rafinery = GetComponent<Rafinery>();
         _typeToGet = _ressourceproduce[qualityGet];
         _rafinery.ApplyUpgrade();
+
+        
+
         DontShowUpgradedQualityStat();
         DontShowUpgradedQuantityStat();
         SetStat();
         CloseUpgradePannel();
     }
+
+    
 
     // reduis le nombre de ressources necessaire pouur craft et si ressource arrive a 0 ressource d'en dessous pour craft
     public void UpgradeRessourcesNeed() 
@@ -103,6 +110,7 @@ public class Rafinery_Upgrade : MonoBehaviour
         print(ressourcesUse);
         _rafinery.ApplyUpgrade();
         SetStat();
+        
     }
     public void UpgradeQuality()
     {
@@ -126,6 +134,7 @@ public class Rafinery_Upgrade : MonoBehaviour
         _typeToGet = _ressourceproduce[qualityGet];
         _rafinery.ApplyUpgrade();
         SetStat();
+        
     }
     public void CloseUpgradePannel()
     {
