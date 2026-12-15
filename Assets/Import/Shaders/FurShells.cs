@@ -1,11 +1,11 @@
 using UnityEngine;
 using UnityEngine.Rendering;
-
+[ExecuteAlways]
 [RequireComponent(typeof(MeshFilter))]
 public class FurShells : MonoBehaviour
 {
-    private Material furMaterial;
-    [Range(4, 64)] private int shellCount = 24;
+    public Material furMaterial;
+    [Range(4, 64)] public int shellCount = 24;
 
     Matrix4x4[] matrices;
     float[] indices;
@@ -32,9 +32,9 @@ public class FurShells : MonoBehaviour
     void Update()
     {
         var mesh = GetComponent<MeshFilter>().sharedMesh;
-        if (mesh == null || FurMaterial == null) return;
+        if (mesh == null || furMaterial == null) return;
 
-        if (Matrices == null || Matrices.Length != ShellCount)
+        if (Matrices == null || matrices.Length != ShellCount)
         {
             Matrices = new Matrix4x4[ShellCount];
             Indices = new float[ShellCount];
