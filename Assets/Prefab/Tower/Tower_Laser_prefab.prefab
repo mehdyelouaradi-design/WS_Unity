@@ -2706,6 +2706,7 @@ MonoBehaviour:
   _bullet: {fileID: 1607629491727294656, guid: a6f5efaabda259e40915885f9fa8f06a, type: 3}
   _TowerMuzzle: {fileID: 7630577294935536402}
   currencyTower: 0
+  shootSoundType: 2
   Range: {fileID: 0}
   _fireRate: 0
   _Damage: 0
