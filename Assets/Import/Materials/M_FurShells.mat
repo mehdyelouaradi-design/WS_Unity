@@ -82,7 +82,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _AOStrength: 0.6
+    - _AOStrength: 0.708
     - _AddPrecomputedVelocity: 0
     - _AlphaClip: 0
     - _AlphaToMask: 0
@@ -94,7 +94,7 @@ Material:
     - _Cull: 2
     - _Curvature: 1.5
     - _Cutoff: 0.5
-    - _Density: 227
+    - _Density: 577
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
@@ -104,34 +104,34 @@ Material:
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
-    - _Length: 0.06
+    - _Length: 0.111
     - _Metallic: 0
-    - _MinStrand: 0.25
+    - _MinStrand: 0.546
     - _OcclusionStrength: 1
     - _Parallax: 0.005
     - _QueueOffset: 0
     - _ReceiveShadows: 1
-    - _RimAmount: 0.85
-    - _RimPower: 2.47
-    - _ShellCount: 24
+    - _RimAmount: 0.711
+    - _RimPower: 1.38
+    - _ShellCount: 38
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
-    - _Speckle: 0.282
+    - _Speckle: 0.167
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
-    - _Thickness: 0.9
+    - _Thickness: 1.655
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BaseColor: {r: 0.6921057, g: 0.9716981, b: 0.7403113, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _Displacement: {r: 0, g: -0.03, b: 0, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
-    - _TipColor: {r: 0.92, g: 0.92, b: 0.9, a: 1}
+    - _TipColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &3519148883587083976

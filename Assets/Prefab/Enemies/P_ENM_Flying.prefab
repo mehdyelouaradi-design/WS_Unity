@@ -473,7 +473,7 @@ PrefabInstance:
     - target: {fileID: -1439730007547781893, guid: 1cc1139fe9775e84fb26d6f1891b1c66, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: b4c24d0c41bdf9149a1ff5d127d2655e, type: 2}
+      objectReference: {fileID: 2100000, guid: 8d5dacbd5d9fcaf4b93bd56c751acd0b, type: 2}
     - target: {fileID: 919132149155446097, guid: 1cc1139fe9775e84fb26d6f1891b1c66, type: 3}
       propertyPath: m_Name
       value: SM_Flying_ennemy
@@ -481,7 +481,7 @@ PrefabInstance:
     - target: {fileID: 1050135703514554785, guid: 1cc1139fe9775e84fb26d6f1891b1c66, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 213de3dfc6bb2c845ac2b5953aca0e1d, type: 2}
+      objectReference: {fileID: 2100000, guid: 8d5dacbd5d9fcaf4b93bd56c751acd0b, type: 2}
     - target: {fileID: 2915357609019638705, guid: 1cc1139fe9775e84fb26d6f1891b1c66, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -501,7 +501,7 @@ PrefabInstance:
     - target: {fileID: 7071182760956848314, guid: 1cc1139fe9775e84fb26d6f1891b1c66, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: b4c24d0c41bdf9149a1ff5d127d2655e, type: 2}
+      objectReference: {fileID: 2100000, guid: a06bbb3a312213f46830218738ed6bab, type: 2}
     - target: {fileID: 7202271454713460447, guid: 1cc1139fe9775e84fb26d6f1891b1c66, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -509,7 +509,7 @@ PrefabInstance:
     - target: {fileID: 7202271454713460447, guid: 1cc1139fe9775e84fb26d6f1891b1c66, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: b4c24d0c41bdf9149a1ff5d127d2655e, type: 2}
+      objectReference: {fileID: 2100000, guid: a06bbb3a312213f46830218738ed6bab, type: 2}
     - target: {fileID: 7790843065575244577, guid: 1cc1139fe9775e84fb26d6f1891b1c66, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -578,7 +578,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FurShells
   furMaterial: {fileID: 2100000, guid: 1bd4e36085321814d9a834a487d31f7c, type: 2}
-  shellCount: 24
+  shellCount: 38
 --- !u!1 &284070601069597074 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5914173764048766335, guid: 1cc1139fe9775e84fb26d6f1891b1c66, type: 3}
@@ -597,7 +597,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FurShells
   furMaterial: {fileID: 2100000, guid: 1bd4e36085321814d9a834a487d31f7c, type: 2}
-  shellCount: 24
+  shellCount: 38
 --- !u!1 &480056026274654244 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -2932998491564163895, guid: 1cc1139fe9775e84fb26d6f1891b1c66, type: 3}
@@ -616,7 +616,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FurShells
   furMaterial: {fileID: 2100000, guid: 1bd4e36085321814d9a834a487d31f7c, type: 2}
-  shellCount: 24
+  shellCount: 38
 --- !u!1 &2323469544243579771 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1018664272722485354, guid: 1cc1139fe9775e84fb26d6f1891b1c66, type: 3}
@@ -635,7 +635,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FurShells
   furMaterial: {fileID: 2100000, guid: 1bd4e36085321814d9a834a487d31f7c, type: 2}
-  shellCount: 24
+  shellCount: 38
 --- !u!1 &2995344190505533151 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8679558718761855538, guid: 1cc1139fe9775e84fb26d6f1891b1c66, type: 3}
@@ -654,7 +654,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FurShells
   furMaterial: {fileID: 2100000, guid: 1bd4e36085321814d9a834a487d31f7c, type: 2}
-  shellCount: 24
+  shellCount: 38
 --- !u!4 &6226468917344219910 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1cc1139fe9775e84fb26d6f1891b1c66, type: 3}
@@ -691,7 +691,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FurShells
   furMaterial: {fileID: 2100000, guid: 1bd4e36085321814d9a834a487d31f7c, type: 2}
-  shellCount: 24
+  shellCount: 38
 --- !u!1 &7213559497394768937 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5334000131640321852, guid: 1cc1139fe9775e84fb26d6f1891b1c66, type: 3}
@@ -710,7 +710,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FurShells
   furMaterial: {fileID: 2100000, guid: 1bd4e36085321814d9a834a487d31f7c, type: 2}
-  shellCount: 24
+  shellCount: 38
 --- !u!1 &7295035837347793530 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5413527474356003177, guid: 1cc1139fe9775e84fb26d6f1891b1c66, type: 3}
@@ -729,7 +729,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FurShells
   furMaterial: {fileID: 2100000, guid: 1bd4e36085321814d9a834a487d31f7c, type: 2}
-  shellCount: 24
+  shellCount: 38
 --- !u!1 &7819648054427524303 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4424396828587804706, guid: 1cc1139fe9775e84fb26d6f1891b1c66, type: 3}
@@ -748,7 +748,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FurShells
   furMaterial: {fileID: 2100000, guid: 1bd4e36085321814d9a834a487d31f7c, type: 2}
-  shellCount: 24
+  shellCount: 38
 --- !u!1 &9017233104809616161 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5998301319071483956, guid: 1cc1139fe9775e84fb26d6f1891b1c66, type: 3}
@@ -767,4 +767,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FurShells
   furMaterial: {fileID: 2100000, guid: 1bd4e36085321814d9a834a487d31f7c, type: 2}
-  shellCount: 24
+  shellCount: 38
