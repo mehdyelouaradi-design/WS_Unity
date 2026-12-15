@@ -1216,16 +1216,16 @@ MonoBehaviour:
     - type: 0
       amount: 50
   - costs:
-    - type: 0
+    - type: 1
       amount: 50
   - costs:
-    - type: 0
+    - type: 1
       amount: 50
   - costs:
-    - type: 0
+    - type: 1
       amount: 50
   - costs:
-    - type: 0
+    - type: 1
       amount: 50
   _ressourceproduce: 0100000002000000030000000400000005000000
   upQualityCost:

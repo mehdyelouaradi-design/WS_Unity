@@ -15,7 +15,7 @@ MonoBehaviour:
   _Tower_name: 
   _Tower_description: 
   _Damage: 1
-  _FireRate: 0.5
-  _Range: 3
+  _FireRate: 2
+  _Range: 2
   _Tower_cost: 1
   _RessourcesDrain: 5

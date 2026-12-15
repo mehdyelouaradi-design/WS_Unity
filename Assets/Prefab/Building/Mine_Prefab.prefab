@@ -2479,22 +2479,18 @@ MonoBehaviour:
     - type: 0
       amount: 50
   - UpCosts:
-    - type: 0
+    - type: 1
       amount: 50
   - UpCosts:
-    - type: 0
+    - type: 1
       amount: 50
   - UpCosts:
-    - type: 0
+    - type: 1
       amount: 50
   - UpCosts:
-    - type: 0
+    - type: 1
       amount: 50
   upQuantity:
-  - costs:
-    - type: 0
-      amount: 50
-    ressourcesValue: 1
   - costs:
     - type: 0
       amount: 50
@@ -2502,19 +2498,23 @@ MonoBehaviour:
   - costs:
     - type: 0
       amount: 50
-    ressourcesValue: 3
-  - costs:
-    - type: 0
-      amount: 50
     ressourcesValue: 4
   - costs:
     - type: 0
       amount: 50
-    ressourcesValue: 5
+    ressourcesValue: 6
   - costs:
     - type: 0
       amount: 50
-    ressourcesValue: 6
+    ressourcesValue: 8
+  - costs:
+    - type: 0
+      amount: 50
+    ressourcesValue: 10
+  - costs:
+    - type: 0
+      amount: 50
+    ressourcesValue: 12
   maxLevel: 6
   upgradePanel: {fileID: 8429839335250921445}
   Ressource_Mined: {fileID: 8814882968193139513}

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GS.EnemyData
   Enemy_name: Flying
   Enemy_description: 
-  Health: 80
-  Speed: 1.5
+  Health: 2
+  Speed: 1
   Damage: 0
   Gold_Drop: 0
   DistanceToStop: 0.1

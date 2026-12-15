@@ -13231,7 +13231,19 @@ MonoBehaviour:
   _waves:
   - {fileID: 11400000, guid: 778d3e29f7c8c664f834cbce42c5ef34, type: 2}
   - {fileID: 11400000, guid: 0a4152456f853a64e84a6b6b65ba2e7d, type: 2}
-  _timeBetweenWaves: 1
+  - {fileID: 11400000, guid: 04d266979bb34b74fb1ac750901b4fbb, type: 2}
+  - {fileID: 11400000, guid: e245d365b873595459725a16a97981ef, type: 2}
+  - {fileID: 11400000, guid: c463fea981efd0f4394f8fd81386078a, type: 2}
+  - {fileID: 11400000, guid: e10255a8a32784a4aba4f355a4b4eec6, type: 2}
+  - {fileID: 11400000, guid: 833042d81c823674db45da0aec652886, type: 2}
+  - {fileID: 11400000, guid: b17cf28574311584899879681cd09a4b, type: 2}
+  - {fileID: 11400000, guid: e0caed3d4fbfc2e4da8e041bbf475c5d, type: 2}
+  - {fileID: 11400000, guid: d8a139349f9d74840b2cfba4a81eb162, type: 2}
+  - {fileID: 11400000, guid: 40a33d2f00785ba48bba0842548bc2e7, type: 2}
+  - {fileID: 11400000, guid: 04f5f391c695ded4cb5b578961fd1e9f, type: 2}
+  - {fileID: 11400000, guid: 235c170c6fb4df04ca45870c9da9d905, type: 2}
+  - {fileID: 11400000, guid: 177b93c869e34f644a9dd22324947963, type: 2}
+  _timeBetweenWaves: 3
   _shortcutPaths:
   - {fileID: 896724637}
   - {fileID: 1116826099}
@@ -25786,7 +25798,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c27ac7da4cc88c49871f939ecfbeae6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthPoint
-  health: 3
+  health: 10000
   AliveCanva: {fileID: 1154759027}
   GameOverScreen: {fileID: 1727571836}
 --- !u!65 &921994565
@@ -25808,7 +25820,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 3.106362, y: 0.5063635, z: 0.9838869}
+  m_Size: {x: 3.106362, y: 0.5063635, z: 12.73}
   m_Center: {x: 0.00000047683716, y: 0, z: 0}
 --- !u!43 &933993904
 Mesh:
@@ -41774,7 +41786,11 @@ MonoBehaviour:
   - {fileID: 349946989}
   _waves:
   - {fileID: 11400000, guid: 8f1245b431d8c1a459f040373dc9b675, type: 2}
-  _timeBetweenWaves: 1
+  - {fileID: 11400000, guid: 5a712f440fd07a94f86795f319cca68d, type: 2}
+  - {fileID: 11400000, guid: 3dfc02d73359c3b41810a5d717c64aa8, type: 2}
+  - {fileID: 11400000, guid: aec7f9e1a578fb3489271d6f27eb0ba6, type: 2}
+  - {fileID: 11400000, guid: de7eecc8161693045b2d55fcc16d1c40, type: 2}
+  _timeBetweenWaves: 30
   _shortcutPaths: []
 --- !u!4 &1598875470
 Transform:
