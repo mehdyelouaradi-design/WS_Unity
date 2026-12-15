@@ -9,7 +9,6 @@ public class MainMenu : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        OptionMenu.enabled = false;
     }
 
     // Update is called once per frame
@@ -20,7 +19,7 @@ public class MainMenu : MonoBehaviour
 
     public void PlayButton()
     {
-        SceneManager.LoadScene("Scene_Ennemy_Test");
+        SceneManager.LoadScene("Main_Scene");
     }
     public static void QuitButton()
     {
@@ -29,7 +28,6 @@ public class MainMenu : MonoBehaviour
     public void OptionButton()
     {
         mainMenu.enabled = false;
-        OptionMenu.enabled = true;
     }
 
 }
