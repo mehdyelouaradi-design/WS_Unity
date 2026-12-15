@@ -1,4 +1,4 @@
-//Mehdy EL OUARADI
+//Mehdy EL OUARADI // COUSIN Pierre
 //using NUnit.Framework;
 using System.Collections.Generic;
 //using System.Resources;
@@ -29,7 +29,10 @@ public class UpgradeMine : MonoBehaviour
     private int QualityLevel;
     private int QuantityLevel = 1;
 
-    
+    [Header("Modèles par niveau")]
+    [SerializeField] private List<GameObject> levelModels = new List<GameObject>();
+
+  
     [Header("Upgrade quality")]
     [SerializeField] private List<UpgradeQualityCost> upQuality = new List<UpgradeQualityCost>();
 
@@ -59,14 +62,28 @@ public class UpgradeMine : MonoBehaviour
         CloseUpgradePannel();
         _ressourceManager = FindFirstObjectByType<RessourceManager>();
 
+        UpdateModel();
+
         dontShowNextLevel();
         DontShowNextQualityLevelStats();
         DontShowNextQuantityLevelStats();
         SetStat();
+        
     }
+
+    private void UpdateModel()
+    {
+        if (levelModels.Count == 0) return;
+
+        int index = Mathf.Clamp(currentLevel, -1, levelModels.Count - 1);
+
+        for (int i = 0; i < levelModels.Count; i++)
+            levelModels[i].SetActive(i == index);
+    }
+
     public void UpgradeCurrencyQuantity()
     {
-        if (currentLevel >= maxLevel) return;
+        if (currentLevel >= maxLevel || QuantityLevel >= upQuantity.Count) return;
         UpgradeQuantityCost nextLevel = upQuantity[QuantityLevel];
         if (!_ressourceManager.TrySpend(nextLevel.costs))
         {
@@ -77,10 +94,11 @@ public class UpgradeMine : MonoBehaviour
         QuantityLevel++;
         currentLevel++;
         SetStat();
+        UpdateModel();
     }
     public void UpgradeCurrencyQuality()
     {
-        if (currentLevel >= maxLevel) return;
+        if (currentLevel >= maxLevel || QualityLevel >= upQuality.Count) return;
         UpgradeQualityCost nextLevel = upQuality[QualityLevel];
         if (!_ressourceManager.TrySpend(nextLevel.UpCosts))
         {
@@ -91,6 +109,7 @@ public class UpgradeMine : MonoBehaviour
         currentLevel++;
         mine._MineLevel++;
         SetStat();
+        UpdateModel();
     }
 
     public void CloseUpgradePannel()
@@ -111,22 +130,26 @@ public class UpgradeMine : MonoBehaviour
     public void SetStat()
     {
         Quantity_Mined.text = mine._RessourcesValue.ToString() + " /s";
-        Ressource_Mined.text = mine.type[QualityLevel].ToString();
+        if (QualityLevel < mine.type.Count)
+            Ressource_Mined.text = mine.type[QualityLevel].ToString();
         Level.text = currentLevel.ToString();
 
-        if (currentLevel <= maxLevel && QualityLevel +1 < mine.type.Count)
+        bool hasNext = currentLevel < maxLevel
+            && QualityLevel + 1 < mine.type.Count
+            && QuantityLevel < upQuantity.Count;
+
+        if (hasNext)
         {
             Upgrade_Quantity_Mined.text = upQuantity[QuantityLevel].ressourcesValue.ToString() + " /s";
             Upgrade_Ressource_Mined.text = mine.type[QualityLevel + 1].ToString();
-            int nextLevel = currentLevel;
-            nextLevel++;
-            NextLevel.text = nextLevel.ToString();
+            NextLevel.text = (currentLevel + 1).ToString();
         }
         else
+        {
             DontShowNextQualityLevelStats();
             DontShowNextQuantityLevelStats();
             dontShowNextLevel();
-
+        }
     }
 
 
