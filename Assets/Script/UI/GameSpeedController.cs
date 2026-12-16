@@ -158,6 +158,7 @@ public class GameSpeedController : MonoBehaviour
     }
     public void PauseButton()
     {
+        Debug.Log("PauseButton appelé, menu = " + MenuPause, MenuPause);
         TogglePause();
         MenuPause.SetActive(true);
         if (Hud != null) Hud.SetActive(false);
