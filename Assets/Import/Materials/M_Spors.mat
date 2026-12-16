@@ -27,6 +27,7 @@ Material:
   m_ValidKeywords: []
   m_InvalidKeywords:
   - _NOSNOWLAYER1_ON
+  - _NOSNOWLAYER2_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -201,7 +202,7 @@ Material:
     - _Metallic3: 0
     - _NoSnowLayer0: 0
     - _NoSnowLayer1: 1
-    - _NoSnowLayer2: 0
+    - _NoSnowLayer2: 1
     - _NoSnowLayer3: 0
     - _NumLayersCount: 1
     - _OcclusionStrength: 1
