@@ -48,6 +48,9 @@ public class Rafinery_Upgrade : MonoBehaviour
     public RessourceType TypeToGet => _typeToGet;
     public RessourceType TypeToUse => _typeToUse;
 
+    [Header("Modèles par niveau")]
+    [SerializeField] private List<GameObject> levelModels = new List<GameObject>();
+    private int modelIndex = 0;
 
     [Header("Affichage des Stats")]
     [SerializeField] private TextMeshProUGUI Quality_Rafine;
@@ -62,13 +65,12 @@ public class Rafinery_Upgrade : MonoBehaviour
     [SerializeField] private TextMeshProUGUI NextLevel;
     void Start()
     {
-        _ressourceManager = FindFirstObjectByType<RessourceManager>();
+        UpdateModel();   
+
         _ressourceManager = FindFirstObjectByType<RessourceManager>();
         _rafinery = GetComponent<Rafinery>();
         _typeToGet = _ressourceproduce[qualityGet];
         _rafinery.ApplyUpgrade();
-
-        
 
         DontShowUpgradedQualityStat();
         DontShowUpgradedQuantityStat();
@@ -76,21 +78,33 @@ public class Rafinery_Upgrade : MonoBehaviour
         CloseUpgradePannel();
     }
 
-    
+    private void UpdateModel()
+    {
+        if (levelModels.Count == 0) return;
+
+        int index = Mathf.Clamp(modelIndex, 0, levelModels.Count - 1);
+
+        for (int i = 0; i < levelModels.Count; i++)
+        {
+            if (levelModels[i] != null)
+                levelModels[i].SetActive(i == index);
+        }
+    }
 
     // reduis le nombre de ressources necessaire pouur craft et si ressource arrive a 0 ressource d'en dessous pour craft
-    public void UpgradeRessourcesNeed() 
+    public void UpgradeRessourcesNeed()
     {
         if (currentLevel >= maxLevel) return;
+
+        if (currentLevel >= maxLevel || _qualityLevel >= upQualityCost.Count
+     || qualityGet + 1 >= _ressourceproduce.Count
+     || _ressourceNeedIndex + 1 >= _ressourceNeeded.Count) return;
+
         RessourceNeeded nextLevel = _RessCost[_RessLevel];
 
         if (!_ressourceManager.TrySpend(nextLevel.costs))
         {
             print("pas de sous");
-            return;
-        }
-        if (ressourcesUse <= 1 && _ressourceNeedIndex <= 0)
-        {
             return;
         }
 
@@ -99,19 +113,21 @@ public class Rafinery_Upgrade : MonoBehaviour
             ressourcesUse = 3;
             _ressourceNeedIndex--;
             _typeToUse = _ressourceNeeded[_ressourceNeedIndex];
-
         }
         else
         {
             ressourcesUse--;
         }
+
         currentLevel++;
         _RessLevel++;
-        print(ressourcesUse);
+        modelIndex++;       
+        UpdateModel();      
+
         _rafinery.ApplyUpgrade();
         SetStat();
-        
     }
+
     public void UpgradeQuality()
     {
         if (currentLevel >= maxLevel) return;
@@ -124,17 +140,17 @@ public class Rafinery_Upgrade : MonoBehaviour
             return;
         }
 
-        print("upgradeQuality");
-
         currentLevel++;
         _ressourceNeedIndex++;
         qualityGet++;
         _qualityLevel++;
+        modelIndex++;       
+        UpdateModel();      
+
         _typeToUse = _ressourceNeeded[_ressourceNeedIndex];
         _typeToGet = _ressourceproduce[qualityGet];
         _rafinery.ApplyUpgrade();
         SetStat();
-        
     }
     public void CloseUpgradePannel()
     {
