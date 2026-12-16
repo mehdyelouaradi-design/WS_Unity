@@ -27,6 +27,7 @@ Material:
   m_ValidKeywords: []
   m_InvalidKeywords:
   - _NOSNOWLAYER1_ON
+  - _NOSNOWLAYER2_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -135,7 +136,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SnowTex:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 942c1c33edfa77c4eb25b82459bf9cc2, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SpecGlossMap:
@@ -201,7 +202,7 @@ Material:
     - _Metallic3: 0
     - _NoSnowLayer0: 0
     - _NoSnowLayer1: 1
-    - _NoSnowLayer2: 0
+    - _NoSnowLayer2: 1
     - _NoSnowLayer3: 0
     - _NumLayersCount: 1
     - _OcclusionStrength: 1
@@ -215,20 +216,20 @@ Material:
     - _Smoothness3: 0.5
     - _SmoothnessTextureChannel: 0
     - _SnowAmount: 0.417
-    - _SnowHeightFade: 10
-    - _SnowMaxSlope: 54.6
-    - _SnowMinHeight: -1000
-    - _SnowNormalScale: 0.56
-    - _SnowSmoothness: 0.779
-    - _SnowSoftness: 0.5
-    - _SnowTiling: 0.2
+    - _SnowHeightFade: 12.6
+    - _SnowMaxSlope: 57.6
+    - _SnowMinHeight: -7
+    - _SnowNormalScale: 1.3
+    - _SnowSmoothness: 0.884
+    - _SnowSoftness: 0.307
+    - _SnowTiling: -0.14
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
     - _VoronoiMode: 0
     - _VoronoiScale: -0.95
-    - _VoronoiStrength: 1
+    - _VoronoiStrength: 0
     - _VoronoiTint: 0
     - _VoronoiWorld: 0
     - _WorkflowMode: 1
@@ -238,7 +239,7 @@ Material:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _SnowColor: {r: 0.7216981, g: 1, b: 0.7927539, a: 1}
+    - _SnowColor: {r: 0.86743504, g: 0.9528302, b: 0.8890845, a: 1}
     - _SnowDirection: {r: 0, g: 100, b: 0, a: 100}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
