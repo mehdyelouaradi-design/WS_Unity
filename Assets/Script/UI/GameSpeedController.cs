@@ -1,5 +1,6 @@
 //COUSIN Pierre
 using System;
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -98,9 +99,7 @@ public class GameSpeedController : MonoBehaviour
     public void SetPaused(bool paused)
     {
         IsPaused = paused;
-        if(MenuPause!= null) 
-            MenuPause.SetActive(paused);
-        if(Hud != null) Hud.SetActive(!paused);
+        
         Apply();
     }
 
@@ -157,7 +156,12 @@ public class GameSpeedController : MonoBehaviour
 
         Changed?.Invoke();
     }
-
+    public void PauseButton()
+    {
+        TogglePause();
+        MenuPause.SetActive(true);
+        if (Hud != null) Hud.SetActive(false);
+    }
     private static bool SpacePressed()
     {
 #if ENABLE_INPUT_SYSTEM

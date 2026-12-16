@@ -1,4 +1,4 @@
-//Mehdy EL OUARADI
+//Mehdy EL OUARADI // Cousin Pierre
 using System.Collections.Generic;
 using TMPro;
 using Unity.Jobs;
@@ -44,6 +44,10 @@ public class Upgrade_Tower : MonoBehaviour
     [SerializeField] private TextMeshProUGUI Upgrade_Range_Text;
     [SerializeField] private TextMeshProUGUI NextLevel_text;
 
+    [Header("Modèles par niveau")]
+    [SerializeField] private List<GameObject> levelModels = new List<GameObject>();
+    private int modelIndex = 0;
+
     private float getNextDamage;
     private float getNextRange;
     private float getNextFireRate;
@@ -56,6 +60,8 @@ public class Upgrade_Tower : MonoBehaviour
     private int DefenseLevel = 0;
     void Start()
     {
+        UpdateModel();   // <-- ajouté, en premier
+
         DontShowNextLevelStats();
         ressourceManager = FindFirstObjectByType<RessourceManager>();
         CloseUpgradePannel();
@@ -65,7 +71,18 @@ public class Upgrade_Tower : MonoBehaviour
         print(DefenseLevel);
     }
 
-    
+    private void UpdateModel()
+    {
+        if (levelModels.Count == 0) return;
+
+        int index = Mathf.Clamp(modelIndex, 0, levelModels.Count - 1);
+
+        for (int i = 0; i < levelModels.Count; i++)
+        {
+            if (levelModels[i] != null)
+                levelModels[i].SetActive(i == index);
+        }
+    }
     public void Select(GameObject towerObject)
     {
         
@@ -85,13 +102,13 @@ public class Upgrade_Tower : MonoBehaviour
     }
     public void UpgradeRessourcesDrain()
     {
-        if (CurrentLevel >= MaxLevel)
+        if (CurrentLevel >= MaxLevel || ressourceLevel >= upgradesRessourcesLevel.Count)
         {
             print("nv max");
             return;
         }
         UpgradeRessourceDrain nextLevel = upgradesRessourcesLevel[ressourceLevel];
-        
+
         if (!ressourceManager.TrySpend(nextLevel.upResCosts))
         {
             print("pas de sous");
@@ -99,32 +116,33 @@ public class Upgrade_Tower : MonoBehaviour
         }
         ressourceLevel++;
         CurrentLevel++;
+        modelIndex++;       // <-- ajouté
+        UpdateModel();      // <-- ajouté
+
         TowerToUpgrade.ApplyRessourcesUpgrade(nextLevel);
+        SetStat(null, DefenseLevel);   // <-- ajouté, pour rafraîchir le niveau affiché
     }
 
     public void UpgradeDefenseStats()
     {
-        if (CurrentLevel >= MaxLevel)
+        if (CurrentLevel >= MaxLevel || DefenseLevel >= upgradesStatsLevel.Count)
         {
             return;
         }
 
         UpgradeData nextLevel = upgradesStatsLevel[DefenseLevel];
-       
-        if (DefenseLevel >= MaxLevel) return;
 
         if (!ressourceManager.TrySpend(nextLevel.upStatCosts))
         {
             return;
         }
         DefenseLevel++;
-        
         CurrentLevel++;
-        
+        modelIndex++;       // <-- ajouté
+        UpdateModel();      // <-- ajouté
 
         TowerToUpgrade.ApplyUpgradeDefenseStats(nextLevel);
         SetStat(nextLevel, DefenseLevel);
-
     }
     public void SetStat(UpgradeData data , int index)
     {
