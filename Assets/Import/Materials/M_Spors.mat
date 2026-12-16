@@ -216,20 +216,20 @@ Material:
     - _SmoothnessTextureChannel: 0
     - _SnowAmount: 0.417
     - _SnowHeightFade: 10
-    - _SnowMaxSlope: 35
+    - _SnowMaxSlope: 54.6
     - _SnowMinHeight: -1000
-    - _SnowNormalScale: 1
-    - _SnowSmoothness: 0.35
-    - _SnowSoftness: 0
+    - _SnowNormalScale: 0.56
+    - _SnowSmoothness: 0.779
+    - _SnowSoftness: 0.5
     - _SnowTiling: 0.2
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
     - _VoronoiMode: 0
-    - _VoronoiScale: 8
-    - _VoronoiStrength: 0.244
-    - _VoronoiTint: 0.1
+    - _VoronoiScale: -0.95
+    - _VoronoiStrength: 1
+    - _VoronoiTint: 0
     - _VoronoiWorld: 0
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
