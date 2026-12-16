@@ -66,16 +66,22 @@ public class Upgrade_Tower : MonoBehaviour
     void Start()
     {
         UpdateModel();   // <-- ajouté, en premier
-
+        CloseUpgradePannel();
         DontShowNextLevelStats();
         ressourceManager = FindFirstObjectByType<RessourceManager>();
-        CloseUpgradePannel();
+        
         TowerToUpgrade = GetComponent<Tower>();
         print(CurrentLevel);
         SetStat(getData, 0);
         
     }
-
+    private void Update()
+    {
+        foreach (Canvas c in FindObjectsByType<Canvas>(FindObjectsSortMode.None))
+        {
+            Debug.Log($"Canvas : {c.name} | parent principal : {c.transform.root.name}", c);
+        }
+    }
     private void UpdateModel()
     {
         if (levelModels.Count == 0) return;
@@ -156,9 +162,17 @@ public class Upgrade_Tower : MonoBehaviour
         FireRate_Txt.text = TowerToUpgrade._fireRate.ToString();
         Range_Text.text = TowerToUpgrade.Range.radius.ToString();
         CurrentLevel_Text.text = CurrentLevel.ToString();
-        currentSprite.sprite = _UpgradeCostSprite[spriteIndex];
-        spriteIndex++;
-        if(CurrentLevel < MaxLevel && index < upgradesStatsLevel.Count)
+        if (spriteIndex < _UpgradeCostSprite.Count)
+        {
+            currentSprite.sprite = _UpgradeCostSprite[spriteIndex];
+            spriteIndex++;
+        }
+        else 
+        { 
+            currentSprite = null;
+            UpgradeCostTxt = null;
+        }
+        if (CurrentLevel < MaxLevel && index < upgradesStatsLevel.Count)
         {
             data = upgradesStatsLevel[index];
             float getDamage = TowerToUpgrade._Damage * data.gainDamage;

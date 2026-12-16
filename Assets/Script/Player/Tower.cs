@@ -41,6 +41,7 @@ public class Tower : MonoBehaviour
             Range = GetComponent<SphereCollider>();
             Range.radius = _range;
         }
+
     }
 
 

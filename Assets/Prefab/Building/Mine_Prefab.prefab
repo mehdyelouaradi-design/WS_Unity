@@ -2188,13 +2188,12 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 5247527225202794627}
-  - {fileID: 7291658024985115229}
   - {fileID: 4286442267961806253}
   - {fileID: 5685294656526349963}
   - {fileID: 252709429573631916}
   - {fileID: 6629985557058250827}
   - {fileID: 6376419858363037642}
+  - {fileID: 4116119802933561311}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1689259707145766014
@@ -2296,7 +2295,7 @@ MonoBehaviour:
       amount: 50
     ressourcesValue: 12
   maxLevel: 6
-  upgradePanel: {fileID: 8429839335250921445}
+  upgradePanel: {fileID: 8289242762934135100}
   Ressource_Mined: {fileID: 8814882968193139513}
   Quantity_Mined: {fileID: 1469764426393013708}
   Level: {fileID: 2200264789546642325}
@@ -2656,6 +2655,39 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &8289242762934135100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4116119802933561311}
+  m_Layer: 0
+  m_Name: updatePannel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4116119802933561311
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8289242762934135100}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1613.0076, y: 346.24084, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5247527225202794627}
+  - {fileID: 7291658024985115229}
+  m_Father: {fileID: 2466386554839751912}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8309029597521977880
 GameObject:
   m_ObjectHideFlags: 0
@@ -2829,7 +2861,7 @@ RectTransform:
   - {fileID: 5057920245895181709}
   - {fileID: 3267788311987725445}
   - {fileID: 300301048657236852}
-  m_Father: {fileID: 2466386554839751912}
+  m_Father: {fileID: 4116119802933561311}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -3045,7 +3077,7 @@ RectTransform:
   - {fileID: 2569608529861188750}
   - {fileID: 6596088746737947782}
   - {fileID: 8816793443649752359}
-  m_Father: {fileID: 2466386554839751912}
+  m_Father: {fileID: 4116119802933561311}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}

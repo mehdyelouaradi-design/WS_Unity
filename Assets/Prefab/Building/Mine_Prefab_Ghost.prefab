@@ -1507,7 +1507,7 @@ MonoBehaviour:
   costs:
   - type: 0
     amount: 10
-  statspannel: {fileID: 0}
+  statspannel: {fileID: 1282757798891269907}
 --- !u!1 &7690695924898738834
 GameObject:
   m_ObjectHideFlags: 0

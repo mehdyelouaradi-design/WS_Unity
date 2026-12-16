@@ -9,8 +9,7 @@ public class PauseMenu : MonoBehaviour
 {
     [SerializeField] private GameObject firstButton;
     [SerializeField] private GameObject Codex;
-    [SerializeField] private GameObject Option;
-
+    [SerializeField] private GameObject hud;
 
     private InputAction navigate;
     private InputAction pointerMove;
@@ -38,7 +37,7 @@ public class PauseMenu : MonoBehaviour
     }
     private void OnDisable()
     {
-
+        Debug.Log("Fermé par :\n" + System.Environment.StackTrace, this);
         if (EventSystem.current == null) return;
 
         if (EventSystem.current.TryGetComponent(out InputSystemUIInputModule module))
@@ -72,11 +71,7 @@ public class PauseMenu : MonoBehaviour
     {
         Application.Quit();
     }
-    public void OptionButton()
-    {
-        Option.SetActive(true);
-        gameObject.SetActive(false);
-    }
+
 
     public void CodexButton()
     {
@@ -86,5 +81,7 @@ public class PauseMenu : MonoBehaviour
     public void ContinueButton()
     {
         GameSpeedController.Instance.SetPaused(false);
+        hud.SetActive(true);
+        gameObject.SetActive(false);
     }
 }

@@ -201,16 +201,15 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2748219593033748890}
   - {fileID: 7553372272051437342}
   - {fileID: 7630577294935536402}
-  - {fileID: 1685737204067360942}
   - {fileID: 296900268604180569}
   - {fileID: 7131459785511483251}
   - {fileID: 7390719767463737701}
   - {fileID: 2066197585865672400}
   - {fileID: 7950304008345983743}
   - {fileID: 5042235894060561433}
+  - {fileID: 1687827383134983194}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2406419559835652894
@@ -1231,7 +1230,7 @@ RectTransform:
   m_Children:
   - {fileID: 894585624901402962}
   - {fileID: 750215148475462242}
-  m_Father: {fileID: 2961740069399952594}
+  m_Father: {fileID: 1687827383134983194}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -2729,6 +2728,39 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &6951018917282610984
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1687827383134983194}
+  m_Layer: 0
+  m_Name: pgradePannel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1687827383134983194
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6951018917282610984}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1588.5188, y: 331.86176, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2748219593033748890}
+  - {fileID: 1685737204067360942}
+  m_Father: {fileID: 2961740069399952594}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6983678491565125615
 GameObject:
   m_ObjectHideFlags: 0
@@ -2931,7 +2963,7 @@ MonoBehaviour:
     - type: 5
       amount: 0
   upgradesRessourcesLevel: []
-  upgradePanel: {fileID: 8217935222462377708}
+  upgradePanel: {fileID: 6951018917282610984}
   CurrentLevel: 1
   MaxLevel: 6
   Damage_Txt: {fileID: 2251573369931226576}
@@ -3304,7 +3336,7 @@ RectTransform:
   m_Children:
   - {fileID: 592995258915714137}
   - {fileID: 2502123292240167961}
-  m_Father: {fileID: 2961740069399952594}
+  m_Father: {fileID: 1687827383134983194}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
