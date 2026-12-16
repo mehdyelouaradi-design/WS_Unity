@@ -160,7 +160,7 @@ MonoBehaviour:
   _explosionRadius: 0.1
   _maxExplosionRadius: 3
   explosionDuration: 0.4
-  arc: 1
+  arc: 0
   arcHeight: 3
   explosionDamage: 0.2
   laserDuration: 2
