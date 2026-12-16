@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_laser
-  m_Shader: {fileID: -6465566751694194690, guid: cda9a219f21af574480531aacbbd7706, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: a1da9c20150315b49a5d2eff3930074d, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -57,11 +57,11 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Main_texture:
-        m_Texture: {fileID: 2800000, guid: aa9132aee7c292a49b266868bd31920a, type: 3}
+        m_Texture: {fileID: 2800000, guid: 0e59062196d83ba46901cd3146fcddfa, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Mask:
-        m_Texture: {fileID: 2800000, guid: a08afe01b791f094f8c7db5222a78652, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
