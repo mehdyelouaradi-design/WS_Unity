@@ -28,8 +28,6 @@ public class PlayerHealthPoint : MonoBehaviour
     public void OnDeath()
     {
         
-        speedController.SetPaused(true);
-        AliveCanva.SetActive(false);
         SceneManager.LoadScene("GameOverScene");
         print("dead");
     }
