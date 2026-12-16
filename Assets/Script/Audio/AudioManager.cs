@@ -1,7 +1,8 @@
 // Julien DI BIN //
 
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
+using static Tower;
 
 public class AudioManager : MonoBehaviour
 {
@@ -77,5 +78,6 @@ public class AudioManager : MonoBehaviour
     public void PlayLaserShoot() => PlaySFX(laserShoot, 0.4f);
 
     // Enemies
-    public void PlayEnemyDeath() => PlaySFX(enemyDeath);
+    public void PlayEnemyDeath() => PlaySFX(enemyDeath, 0.5f);
+
 }

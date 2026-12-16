@@ -16,6 +16,7 @@ public class Tower : MonoBehaviour
 
     [Header("Audio")]
     [SerializeField] private ShootSoundType shootSoundType = ShootSoundType.None;
+    public enum ShootSoundType { None, Missile, Laser }
     private Coroutine shootRoutine;
     private List<Transform> _enemies = new List<Transform>();
     private Transform target;
@@ -28,7 +29,6 @@ public class Tower : MonoBehaviour
     [HideInInspector] public float _Damage;
     [HideInInspector] public float _range;
     [HideInInspector] public float _ressourcesDrain;
-    public enum ShootSoundType { None, Missile, Laser }
     void Start()
     {
         upgradeTower = GetComponent<Upgrade_Tower>();
@@ -36,8 +36,8 @@ public class Tower : MonoBehaviour
         _range = _towerData.Range;
         _Damage = _towerData.Damage;
         _ressourcesDrain = _towerData.RessourcesDrain;
-        if (!currencyTower) 
-        { 
+        if (!currencyTower)
+        {
             Range = GetComponent<SphereCollider>();
             Range.radius = _range;
         }
@@ -46,7 +46,7 @@ public class Tower : MonoBehaviour
 
     void Update()
     {
-        
+
     }
     public void OnTriggerEnter(Collider other)
     {
@@ -57,7 +57,7 @@ public class Tower : MonoBehaviour
         if (!_enemies.Contains(other.transform))
             _enemies.Add(other.transform);
 
-        if(shootRoutine == null)
+        if (shootRoutine == null)
             shootRoutine = StartCoroutine(Shoot());
     }
     private void OnTriggerExit(Collider other)
@@ -66,30 +66,30 @@ public class Tower : MonoBehaviour
         _enemies.Remove(other.transform);
     }
     private Transform GetFirstEnemy()
-{
-    Transform best = null;
-    int bestIndex = -1;
-    float bestDist = float.MaxValue;
-
-    foreach (Transform t in _enemies)
     {
-        if (t == null) continue;
+        Transform best = null;
+        int bestIndex = -1;
+        float bestDist = float.MaxValue;
 
-        WayPointFollower f = t.GetComponentInParent<WayPointFollower>();
-        if (f == null) continue;
-
-        float dist = f.DistanceToNextWaypoint();
-
-        if (f.NextWayPointIndex > bestIndex ||
-            (f.NextWayPointIndex == bestIndex && dist < bestDist))
+        foreach (Transform t in _enemies)
         {
-            bestIndex = f.NextWayPointIndex;
-            bestDist = dist;
-            best = t;
+            if (t == null) continue;
+
+            WayPointFollower f = t.GetComponentInParent<WayPointFollower>();
+            if (f == null) continue;
+
+            float dist = f.DistanceToNextWaypoint();
+
+            if (f.NextWayPointIndex > bestIndex ||
+                (f.NextWayPointIndex == bestIndex && dist < bestDist))
+            {
+                bestIndex = f.NextWayPointIndex;
+                bestDist = dist;
+                best = t;
+            }
         }
+        return best;
     }
-    return best;
-}
     IEnumerator Shoot()
     {
         if (currencyTower)
@@ -104,12 +104,14 @@ public class Tower : MonoBehaviour
             target = GetFirstEnemy();
             if (target == null) break;
 
-            
+
             GameObject b = Instantiate(_bullet, _TowerMuzzle.position, Quaternion.identity, gameObject.transform);
             b.GetComponent<Bullet_Manager>().target = target;
 
-            yield return new WaitForSeconds(_fireRate);
             PlayShootSound();
+
+            yield return new WaitForSeconds(_fireRate);
+
         }
         shootRoutine = null;
         target = null;
