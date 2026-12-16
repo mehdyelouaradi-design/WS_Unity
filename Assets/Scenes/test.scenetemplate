@@ -77,8 +77,6 @@ MonoBehaviour:
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: 995b61cb5aefd084e90e5cda1666161e, type: 3}
     instantiationMode: 0
-  - dependency: {fileID: 2800000, guid: 33f292e12c5b53d44ac6da41a4c5b18d, type: 3}
-    instantiationMode: 0
   - dependency: {fileID: 2800000, guid: bc25bf9ffa3c7ff4bab18ccf21eebf13, type: 3}
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: b073b79f1e57aec4a903bd4ed0b321de, type: 3}
@@ -103,6 +101,8 @@ MonoBehaviour:
     instantiationMode: 0
   - dependency: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
     instantiationMode: 1
+  - dependency: {fileID: 2800000, guid: 96faffd86740a8041aa502f3a5dc8d5c, type: 3}
+    instantiationMode: 0
   - dependency: {fileID: 2800000, guid: 549be46a458d3af44af8e3dad85120a9, type: 3}
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: 27cbb0ba91ef5f146baec5772ca7f4fc, type: 3}

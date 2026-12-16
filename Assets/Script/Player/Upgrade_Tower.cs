@@ -43,11 +43,16 @@ public class Upgrade_Tower : MonoBehaviour
     [SerializeField] private TextMeshProUGUI Upgrade_FireRate_Txt;
     [SerializeField] private TextMeshProUGUI Upgrade_Range_Text;
     [SerializeField] private TextMeshProUGUI NextLevel_text;
+    [SerializeField] private TextMeshProUGUI UpgradeCostTxt;
+    [SerializeField] private List<Sprite> _UpgradeCostSprite;
+    [SerializeField] private Image currentSprite;
 
     [Header("Modèles par niveau")]
     [SerializeField] private List<GameObject> levelModels = new List<GameObject>();
+     
     private int modelIndex = 0;
 
+    private int spriteIndex;
     private float getNextDamage;
     private float getNextRange;
     private float getNextFireRate;
@@ -68,7 +73,7 @@ public class Upgrade_Tower : MonoBehaviour
         TowerToUpgrade = GetComponent<Tower>();
         print(CurrentLevel);
         SetStat(getData, 0);
-        print(DefenseLevel);
+        
     }
 
     private void UpdateModel()
@@ -151,7 +156,8 @@ public class Upgrade_Tower : MonoBehaviour
         FireRate_Txt.text = TowerToUpgrade._fireRate.ToString();
         Range_Text.text = TowerToUpgrade.Range.radius.ToString();
         CurrentLevel_Text.text = CurrentLevel.ToString();
-
+        currentSprite.sprite = _UpgradeCostSprite[spriteIndex];
+        spriteIndex++;
         if(CurrentLevel < MaxLevel && index < upgradesStatsLevel.Count)
         {
             data = upgradesStatsLevel[index];

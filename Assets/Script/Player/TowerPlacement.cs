@@ -51,7 +51,7 @@ public class TowerPlacement : MonoBehaviour
         {
             CancelPlacement();
             LeaveSellMode();
-           
+            
                 
             return;
         }
@@ -126,6 +126,7 @@ public class TowerPlacement : MonoBehaviour
                 {
                     occupiedCells.Add(gridPosition, Tower);
                     GetTowerCost cost = GhostPrefab[selectedIndex].GetComponentInChildren<GetTowerCost>(true);
+                    cost.HidePannel();
                     paidCosts[gridPosition] = cost.Costs;
                 }
                     
