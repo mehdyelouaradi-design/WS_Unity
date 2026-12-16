@@ -84,6 +84,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: d48da3b1dd3c44e46a49ba3e019c204e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f63d2c66d6b3e474ab726363510d703d, type: 2}
     - target: {fileID: 919132149155446097, guid: d48da3b1dd3c44e46a49ba3e019c204e, type: 3}
       propertyPath: m_Name
       value: SM_Building_5
@@ -146,6 +150,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: ad1f86f2bf53ed146be333606e264f3f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8b53cb3a780aefb4385eac94d1d3d4fa, type: 2}
     - target: {fileID: 919132149155446097, guid: ad1f86f2bf53ed146be333606e264f3f, type: 3}
       propertyPath: m_Name
       value: SM_Building_4 (1)
@@ -208,6 +216,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: ad1f86f2bf53ed146be333606e264f3f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8b53cb3a780aefb4385eac94d1d3d4fa, type: 2}
     - target: {fileID: 919132149155446097, guid: ad1f86f2bf53ed146be333606e264f3f, type: 3}
       propertyPath: m_Name
       value: SM_Building_4
@@ -270,6 +282,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: a7aec347429a380499acf090cb2793ed, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 483966c3a45df1346b407926765f4eb6, type: 2}
     - target: {fileID: 919132149155446097, guid: a7aec347429a380499acf090cb2793ed, type: 3}
       propertyPath: m_Name
       value: SM_Building_destroyed_4
@@ -332,6 +348,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: ad1f86f2bf53ed146be333606e264f3f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8b53cb3a780aefb4385eac94d1d3d4fa, type: 2}
     - target: {fileID: 919132149155446097, guid: ad1f86f2bf53ed146be333606e264f3f, type: 3}
       propertyPath: m_Name
       value: SM_Building_4 (2)
