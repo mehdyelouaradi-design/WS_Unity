@@ -65,7 +65,7 @@ public class PauseMenu : MonoBehaviour
     public void Retry()
     {
         GameSpeedController.Instance.SetPaused(false);
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        SceneManager.LoadScene("MainMenuScene");
     }
     public void QuitButton()
     {

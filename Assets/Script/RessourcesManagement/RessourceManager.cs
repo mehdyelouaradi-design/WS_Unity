@@ -37,7 +37,7 @@
 
         void Start()
         {
-            _ConcreteNumber = 25;
+            _ConcreteNumber = 200;
             _ConcreteValue.text = _ConcreteNumber.ToString();
             _MoxiteNumber = 0;
             _MoxiteValue.text = _MoxiteNumber.ToString();

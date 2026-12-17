@@ -544,9 +544,93 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: RetryButton
       objectReference: {fileID: 0}
+    - target: {fileID: 5582359599361619117, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: b0712a259d207844b8915cea15e402af, type: 2}
+    - target: {fileID: 5582359599361619117, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -1866569241984063098, guid: b0712a259d207844b8915cea15e402af, type: 2}
+    - target: {fileID: 5582359599361619117, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5691415313496146072, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: 66926a5fa8d31df4cbed9cbeb64de668, type: 3}
+    - target: {fileID: 6244789056221983083, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 4.338805
+      objectReference: {fileID: 0}
+    - target: {fileID: 6244789056221983083, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 4.338805
+      objectReference: {fileID: 0}
+    - target: {fileID: 6244789056221983083, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 4.338805
+      objectReference: {fileID: 0}
+    - target: {fileID: 6438089401970634658, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.94956
+      objectReference: {fileID: 0}
+    - target: {fileID: 6438089401970634658, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6438089401970634658, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7027744106336674025, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: 66926a5fa8d31df4cbed9cbeb64de668, type: 3}
+    - target: {fileID: 7096025433697211806, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 4.338805
+      objectReference: {fileID: 0}
+    - target: {fileID: 7096025433697211806, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 4.338805
+      objectReference: {fileID: 0}
+    - target: {fileID: 7096025433697211806, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 4.338805
+      objectReference: {fileID: 0}
+    - target: {fileID: 7096025433697211806, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -160.6
+      objectReference: {fileID: 0}
     - target: {fileID: 7645392663471900745, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
       propertyPath: m_Name
       value: GameOverScreen
+      objectReference: {fileID: 0}
+    - target: {fileID: 8056320132132552310, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.3447
+      objectReference: {fileID: 0}
+    - target: {fileID: 8056320132132552310, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.3447
+      objectReference: {fileID: 0}
+    - target: {fileID: 8056320132132552310, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.3447
+      objectReference: {fileID: 0}
+    - target: {fileID: 8056320132132552310, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -338.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8056320132132552310, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 159.19998
+      objectReference: {fileID: 0}
+    - target: {fileID: 8658402329644931793, guid: 614f534333bc9824191dbb2acd41df5f, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

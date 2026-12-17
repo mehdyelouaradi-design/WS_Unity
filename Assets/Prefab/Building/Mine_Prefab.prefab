@@ -2255,43 +2255,43 @@ MonoBehaviour:
   - {fileID: 982668176643177578}
   upQuality:
   - UpCosts:
-    - type: 0
-      amount: 50
-  - UpCosts:
     - type: 1
-      amount: 50
+      amount: 10
   - UpCosts:
-    - type: 1
-      amount: 50
+    - type: 2
+      amount: 10
   - UpCosts:
-    - type: 1
-      amount: 50
+    - type: 3
+      amount: 10
   - UpCosts:
-    - type: 1
-      amount: 50
+    - type: 4
+      amount: 10
+  - UpCosts:
+    - type: 5
+      amount: 10
   upQuantity:
   - costs:
     - type: 0
       amount: 50
     ressourcesValue: 2
   - costs:
-    - type: 0
+    - type: 1
       amount: 50
     ressourcesValue: 4
   - costs:
-    - type: 0
+    - type: 2
       amount: 50
     ressourcesValue: 6
   - costs:
-    - type: 0
+    - type: 3
       amount: 50
     ressourcesValue: 8
   - costs:
-    - type: 0
+    - type: 4
       amount: 50
     ressourcesValue: 10
   - costs:
-    - type: 0
+    - type: 5
       amount: 50
     ressourcesValue: 12
   maxLevel: 6

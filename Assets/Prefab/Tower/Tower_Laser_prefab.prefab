@@ -2961,7 +2961,7 @@ MonoBehaviour:
     gainDamage: 1.22
     upStatCosts:
     - type: 5
-      amount: 0
+      amount: 10
   upgradesRessourcesLevel: []
   upgradePanel: {fileID: 6951018917282610984}
   CurrentLevel: 1

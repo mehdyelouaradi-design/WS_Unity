@@ -186,7 +186,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GetTowerCost
   costs:
   - type: 0
-    amount: 10
+    amount: 20
   statspannel: {fileID: 9075016119129496099}
 --- !u!1 &2987957706711334496
 GameObject:
